@@ -38,7 +38,6 @@
       <p>Здесь можно найти друзей, собрать команду или позвать кого-то на показ. Открой анкету, посмотри работы и начни разговор с того, что вам обоим близко.</p>
     </div>
     <div class="weave">
-      <canvas class="thread" aria-hidden="true"></canvas>
       <div class="couple"><span></span><button class="person" type="button"><picture><img alt="" draggable="false"></picture></button><b aria-hidden="true">+</b></div>
       <div class="couple"><button class="person" type="button"><picture><img alt="" draggable="false"></picture></button><span></span></div>
     </div>
@@ -121,6 +120,7 @@
     <div class="note-head">
       <h2>Что написать?</h2>
       <p class="subject"></p>
+      <p class="note-hint">Не обязательно начинать с «привет». Попробуй зацепиться за идею.</p>
     </div>
     <div class="post">
       <p class="message" aria-live="polite"></p>
@@ -133,21 +133,23 @@
 
   <section id="events" aria-labelledby="meets-title">
     <div class="shows">
-      <div class="section-head"><h2 id="meets-title">Увидимся вживую?</h2><p class="status" aria-live="polite">Оторви корешок, чтобы сохранить идею встречи</p></div>
+      <div class="section-head"><h2 id="meets-title">Увидимся вживую?</h2><p class="status" aria-live="polite">Будущие форматы встреч · выбери, что тебе интересно</p></div>
       <div class="feature">
         <div class="ticket">
           <div class="bill" aria-live="polite" aria-atomic="true">
             <div class="edition"><span></span><b></b></div>
+            <div class="ticket-brand" aria-hidden="true">you in? <span>offline club</span></div>
             <h2></h2>
             <p></p>
           </div>
           <button class="tear" type="button">
             <svg viewBox="0 0 160 160" class="seal" aria-hidden="true"></svg>
-            <span class="detach">Оторвать</span>
+            <span class="stub-copy"><strong class="stub-title">Хочу пойти</strong><span class="detach">Оторвать билет ↗</span><small class="stub-hint">Сохранить идею встречи</small></span>
             <span class="bars" aria-hidden="true"></span>
           </button>
         </div>
       </div>
+      <div class="ticket-info"><p>Это идея будущей встречи, а не регистрация на мероприятие.</p><span class="saved-count" aria-live="polite"></span></div>
       <div class="advance">
         <button aria-label="Предыдущее событие">←</button>
         <div class="picks" role="group" aria-label="Форматы будущих встреч">
@@ -196,8 +198,8 @@
           <div class="links" aria-label="Портфолио и соцсети"></div>
           <p class="metadata"></p>
         </div>
-        <div class="intro"><p class="about"></p><dl class="work"></dl></div>
-        <dl class="likes"></dl>
+        <div class="intro"><p class="profile-label">О себе</p><p class="about"></p><dl class="work"></dl></div>
+        <div class="interests-block"><p class="profile-label">Что нас может связать</p><dl class="likes"></dl></div>
       </article>
 </dialog>
 <section id="analytics-consent" class="analytics-consent" aria-label="Настройки аналитики" hidden><div><h2>Cookies и аналитика</h2><p>Разреши Яндекс Метрику, чтобы мы понимали, какие разделы сайта интересны людям. Без твоего согласия счётчик не включается.</p><a href="./privacy.html" target="_blank" rel="noopener">Подробнее</a></div><div class="analytics-actions"><button type="button" data-consent="reject">Не сейчас</button><button type="button" data-consent="accept">Разрешить</button></div></section>

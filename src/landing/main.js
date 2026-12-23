@@ -4,7 +4,7 @@ import {Vortex} from './Vortex'
 import {drawCard} from './cards'
 import {WORKS} from '../works'
 import './style.css'
-import {createThread, drawPoster, stamp} from './ink.js'
+import {stamp} from './ink.js'
 import {briefs} from './briefs.js'
 const ids=['nastya','maria','liza','elnur','lina','vasilisa','nastya-sim'];
 const profiles=ids.map(id=>{
@@ -406,11 +406,10 @@ function draw(ts){
    bend=mix(bend,aim,.09);
    bands.forEach((el,i)=>el.style.setProperty('--shift',(bend*36+sin(walk*.66+i*.63)*13)+'%'));
  }
- if(hasStory&&current<0&&(!reduce.matches||thread.dirty)){
+ if(hasStory&&current<0&&!reduce.matches){
    const box=weave.getBoundingClientRect();
    const pos=reduce.matches?.5:clamp((innerHeight-box.top)/(innerHeight+box.height));
    weave.style.setProperty('--sway',(pos-.5)*min(innerHeight*.32,260)+'px');
-   thread.paint(walk,pos);
  }
 }
 paint(0);
@@ -431,7 +430,6 @@ const examples=[
  {a:4,b:6,roles:['Айдентика','Веб-дизайн'],text:'Лина любит айдентику, Настя Сим делает медиапроект. А если придумать для него обложку, которая меняется в зависимости от того, что ты читаешь?'}
 ];
 const weave=story.querySelector('.weave');
-const thread=createThread(weave.querySelector('canvas'));
 const people=[...weave.querySelectorAll('.person')];
 let pair=0;
 function example(next,animate=true){
@@ -505,7 +503,7 @@ bands.forEach((button,i)=>{
      if(cancel){ev.preventDefault();return}
      setMessage(i,j);
    };
-   content.append(h,p,reply);slide.append(drawPoster(7*j+i+(j===2?3:0)),content);
+   content.append(h,p,reply);slide.append(content);
    return slide;
  });
  strip.replaceChildren(...slides);
@@ -582,8 +580,11 @@ function updateTicket(){
  stub.classList.toggle('kept',keep);
  stub.setAttribute('aria-pressed',String(keep));
  stub.setAttribute('aria-label',(keep?'Убрать из сохранённых':'Оторвать билет и сохранить')+' «'+program[selected].head.join(' ')+'»');
- stub.querySelector('.detach').textContent=keep?'Убрать':'Оторвать';
- shows.querySelector('.status').textContent=keep?'Сохранено в этом браузере':'Оторви корешок, чтобы сохранить идею встречи';
+ stub.querySelector('.stub-title').textContent=keep?'✓ Сохранено':'Хочу пойти';
+ stub.querySelector('.detach').textContent=keep?'Убрать из списка':'Оторвать билет ↗';
+ stub.querySelector('.stub-hint').textContent=keep?'В твоих интересах':'Сохранить идею встречи';
+ shows.querySelector('.status').textContent=keep?'Идея сохранена в этом браузере':'Будущие форматы встреч · выбери, что тебе интересно';
+ shows.querySelector('.saved-count').textContent='Сохранено: '+saved.size+' из '+program.length;
  picks.forEach((b,j)=>{
     const marked=saved.has(program[j].img);
     b.classList.toggle('marked',marked);
