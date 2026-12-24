@@ -217,27 +217,46 @@ for(const el of root.querySelectorAll('.lit')){
   flare.replaceChildren(...Array.from(el.childNodes,n=>n.cloneNode(true)));
   el.append(flare);
 }
-// Only animate the highlighted words that are currently on screen.
+// Follow the real line breaks, including after font loading and resizing.
 const echoes=[...root.querySelectorAll('.echo')].map((el,i)=>{
  const palette=palettes[el.dataset.palette];
  palette.forEach((value,j)=>el.style.setProperty('--tint'+(j+1),value));
- const spot={el,phase:i*2.1,x:.48,y:.51,until:0};
- el.closest('h2').addEventListener('pointermove',e=>{
-   if(reduce.matches||e.pointerType==='touch')return;
+ const spot={el,phase:i*.7,x:.48,y:.51,lines:[]};
+ const range=document.createRange();
+ range.selectNodeContents(el.firstChild);
+ const measure=()=>{
    const box=el.getBoundingClientRect();
-   spot.tx=clamp((e.clientX-box.left)/box.width,.17,.83);
-   spot.ty=clamp((e.clientY-box.top)/box.height,.32,.68);
-   spot.until=performance.now()+1200;
+   const em=parseFloat(getComputedStyle(el).fontSize);
+   // The halo and the masked copy extend half an em on all sides.
+   spot.w=box.width+em;spot.h=box.height+em;spot.pad=em/2;
+   spot.lines=Array.from(range.getClientRects(),r=>({
+     x:(r.left-box.left+em*.7)/spot.w,
+     width:max(0,r.width-em*.4)/spot.w,
+     y:(r.top-box.top+r.height/2+spot.pad)/spot.h
+   }));
+ };
+ new ResizeObserver(measure).observe(el);
+ document.fonts.ready.then(measure);
+ el.addEventListener('pointermove',e=>{
+   if(reduce.matches||!spot.lines.length)return;
+   const box=el.getBoundingClientRect();
+   spot.pointer={x:(e.clientX-box.left+spot.pad)/spot.w,y:(e.clientY-box.top+spot.pad)/spot.h};
  });
+ const release=()=>{spot.pointer=null};
+ el.addEventListener('pointerleave',release);
+ el.addEventListener('pointercancel',release);
+ el.addEventListener('pointerup',e=>{if(e.pointerType==='touch')release()});
  return spot;
 });
-function moveEchoes(ts,dt){
+function moveEchoes(dt){
  for(const spot of echoes){
-   if(!spot.visible)continue;
-   const phase=walk*.71+spot.phase,follow=ts<spot.until;
-   const ease=1-Math.exp(-dt*6);
-   spot.x=mix(spot.x,follow?spot.tx:.5+.25*sin(phase),ease);
-   spot.y=mix(spot.y,follow?spot.ty:.5+.07*cos(phase*1.6),ease);
+   if(!spot.visible||!spot.lines.length)continue;
+   const phase=walk*.32+spot.phase;
+   const line=spot.lines[Math.floor(phase)%spot.lines.length];
+   const sweep=(1-cos(phase*Math.PI))/2;
+   const ease=1-Math.exp(-dt*(spot.pointer?18:5));
+   spot.x=mix(spot.x,spot.pointer?.x??line.x+line.width*sweep,ease);
+   spot.y=mix(spot.y,spot.pointer?.y??line.y,ease);
    spot.el.style.setProperty('--px',spot.x*100+'%');
    spot.el.style.setProperty('--py',spot.y*100+'%');
  }
@@ -426,7 +445,7 @@ function draw(ts){
  if(document.hidden||ts-last<15)return;
  const dt=min(70,ts-last)*.001;last=ts;
  if(!reduce.matches)walk+=dt;
- if(!reduce.matches&&current<0)moveEchoes(ts,dt);
+ if(!reduce.matches&&current<0)moveEchoes(dt);
  if(active&&current<0){
    if(!vx)fallback(dt);
    x=mix(x,tx,.085);y=mix(y,ty,.085);
