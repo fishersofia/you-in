@@ -548,6 +548,18 @@ stub.onclick=()=>{
  },remove||reduce.matches?0:700);
 };
 
+const accessPanel=document.querySelector('#join');
+const accessButton=document.querySelector('.access-toggle');
+function toggleAccess(open){
+ accessButton.setAttribute('aria-expanded',String(open));
+ accessPanel.hidden=!open;
+ if(open)accessPanel.scrollIntoView({block:'nearest',behavior:smoothScroll()});
+}
+accessButton.onclick=()=>toggleAccess(accessPanel.hidden);
+document.querySelector('a[href="#join"]').addEventListener('click',()=>toggleAccess(true));
+if(location.hash==='#join')toggleAccess(true);
+window.addEventListener('hashchange',()=>{if(location.hash==='#join')toggleAccess(true)});
+
 const form=document.querySelector('#request');
 const done=document.querySelector('.sent'),issue=form.querySelector('.problem');
 const nameInput=form.elements.namedItem('name'),email=form.elements.namedItem('email');
