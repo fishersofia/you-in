@@ -128,3 +128,21 @@
 /* Restore the original third footer capsule's generous proportions; its copy was unchanged. */
 .outro-copy{min-height:clamp(92px,10.6vw,190px);font-size:clamp(17px,1.85vw,29px);padding:1em 8%;}
 @media(max-width:740px){.event-ticket-stub{border:1px solid #1515181c;border-top:1px dashed #1717198c;}.event-ticket-main h3{font-size:clamp(39px,10.3vw,52px);}.outro-copy{font-size:15px;min-height:84px;padding:14px 6%;}}
+
+/* An open shutter is one continuous coloured surface, not a coloured header plus a white card. */
+#how[data-variant='3'] .how-deck details{--accordion-surface:#f1f1f2;}
+#how[data-variant='3'] .how-deck details[data-scenario='contact']{--accordion-surface:radial-gradient(ellipse 67% 120% at 43% 42%,#a9f4ab 0%,#a8efd0 46%,#a2d2ed 100%);}
+#how[data-variant='3'] .how-deck details[data-scenario='team']{--accordion-surface:radial-gradient(ellipse 66% 122% at 47% 38%,#ffba82 0%,#efc0ce 47%,#c5b3ef 100%);}
+#how[data-variant='3'] .how-deck details,#how[data-variant='3'] .how-deck details[open]{background:var(--accordion-surface);color:#151518;}
+#how[data-variant='3'] .how-deck details::before{display:none;}
+#how[data-variant='3'] .how-deck details:is([data-scenario='meet'],[data-scenario='contact'],[data-scenario='feedback'],[data-scenario='team']) summary,#how[data-variant='3'] .how-deck details[open] summary{background:transparent;}
+#how[data-variant='3'] .how-deck .benefit{background:transparent;}
+/* Chromatic hover states: shared living gradient rather than purple/grey solid fills. */
+:root{--button-aura:radial-gradient(ellipse 65% 125% at 24% 25%,#c9ff49 0%,#b4f98a 35%,transparent 95%),radial-gradient(ellipse 65% 125% at 94% 78%,#7dddf4 0%,#a0c4fd 58%,#d8b7f5 100%);}
+:root:not([data-theme='dark']) :is(.next,.sign,.swap,.note .copy,.outro .access-toggle,.channels a):is(:hover,:focus-visible){background:var(--button-aura);background-size:135% 145%;color:#151518;border-color:transparent;text-decoration:none;}
+:root:not([data-theme='dark']) :is(.swap,.note .copy,.channels a):is(:hover,:focus-visible)::before{opacity:0;}
+:root:not([data-theme='dark']) .paired .sign:is(:hover,:focus-visible){color:#151518;text-shadow:none;}
+:root:not([data-theme='dark']) #directions .topics-choices button[aria-pressed='false']:is(:hover,:focus-visible){background:var(--button-aura);border-color:transparent;}
+:root:not([data-theme='dark']) #directions .topics-choices button[aria-pressed='false'][data-topic='2']:is(:hover,:focus-visible),:root:not([data-theme='dark']) #directions .topics-choices button[aria-pressed='false'][data-topic='5']:is(:hover,:focus-visible){background:radial-gradient(ellipse 75% 180% at 42% 50%,#ffc2a5,#d4b7ef 65%,#acbff5);}
+@keyframes button-aura-drift{from{background-position:0% 15%;}to{background-position:100% 85%;}}
+@media(prefers-reduced-motion:no-preference){:root:not([data-theme='dark']) :is(.next,.sign,.swap,.note .copy,.outro .access-toggle,.channels a):is(:hover,:focus-visible){animation:button-aura-drift 2.8s ease-in-out infinite alternate;}}
