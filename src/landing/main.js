@@ -14,7 +14,7 @@ const profiles=ids.map(id=>{
 const assets={'nastya-portrait':profiles[0].photos[1],'maria-second':profiles[1].photos[1]};
 const root=document.getElementById('yi-contact');
 const [hero,story,atlas,note,shows]=['.encounter','.story','.atlas','.note','.shows'].map(key=>root.querySelector(key));
-const bands=[...atlas.querySelectorAll('.band')];
+const bands=[...atlas.querySelectorAll('.orb')];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const program=[
    {img:'film',head:['После','титров'],size:9.55,text:'Смотрим короткий метр вместе с режиссёром. Выбираем по одному кадру, к которому хочется вернуться. С них и начинаем разговор.'},
@@ -461,7 +461,7 @@ function setMessage(i,j,v=0){
  topicIndex=i;ideaIndex=j;take=v;
  const item=briefs[i][j];
  clearTimeout(copying);copy.textContent='Скопировать';
- note.style.setProperty('--glow',bands[i].closest('.category').style.getPropertyValue('--m'));
+ note.style.setProperty('--glow',bands[i].style.getPropertyValue('--m'));
  note.querySelector('.subject').textContent='В ответ на «'+item[0]+'»';
  noteTitle.textContent='«'+ru(item[2+v])+'»';
  if(!reduce.matches)noteTitle.animate([{opacity:.1,translate:'0 12px',filter:'blur(7px)'},{opacity:1,translate:'0 0',filter:'blur(0)'}],{duration:430,easing:'ease-out'});
@@ -480,7 +480,12 @@ copy.onclick=async()=>{
 };
 setMessage(1,0);
 
-// One open row, one independent native, touch-friendly rail per discipline.
+// Keep the newly opened heading visible when the previous answer collapses.
+root.querySelectorAll('#how details').forEach(item=>item.addEventListener('toggle',()=>{
+ if(item.open && item.getBoundingClientRect().top<0 && item.contains(document.activeElement))
+   item.scrollIntoView({block:'start',behavior:smoothScroll()});
+}));
+// Each discipline keeps its own position in the horizontal rail.
 atlas.onpointermove=e=>{const r=atlas.getBoundingClientRect();aim=(e.clientX-r.left)/r.width-.5};
 atlas.onpointerleave=()=>aim=0;
 bands.forEach((button,i)=>{
@@ -489,8 +494,7 @@ bands.forEach((button,i)=>{
  const stepper=panel.querySelector('output');
  const [prev,next]=panel.querySelectorAll('.rail-tools button');
  const original=strip.querySelector('p').textContent;
- const open=()=>button.getAttribute('aria-expanded')==='true';
- panel.inert=!open();
+ const open=()=>!panel.hidden;
  let index=0,pan=null,cancel=false;
  const slides=briefs[i].map(([title,description],j)=>{
    const slide=document.createElement('article');
@@ -519,24 +523,13 @@ bands.forEach((button,i)=>{
  };
  paintIndex();
  button.onclick=()=>{
-   const reveal=!open();
-   bands.forEach((b,k)=>{
-     const expanded=k===i&&reveal;
-     b.setAttribute('aria-expanded',String(expanded));
-     document.getElementById(b.getAttribute('aria-controls')).inert=!expanded;
+   if(open())return;
+   bands.forEach(b=>{
+     b.setAttribute('aria-pressed',String(b===button));
+     document.getElementById(b.getAttribute('aria-controls')).hidden=b!==button;
    });
-   if(reveal){
-     setMessage(i,index);
-     // Keep the selected heading in sight as an earlier row collapses.
-     {
-       const settle=()=>{
-         if(!open())return;
-         const r=button.getBoundingClientRect();
-         if(r.top<0||r.bottom+panel.scrollHeight>innerHeight)button.scrollIntoView({block:'start',behavior:smoothScroll()});
-       };
-       setTimeout(settle,reduce.matches?0:490);
-     }
-   }
+   jump(index,true);
+   if(!reduce.matches)panel.animate([{opacity:.4,translate:'0 9px'},{opacity:1,translate:'0 0'}],{duration:280});
  };
  prev.onclick=()=>jump(index-1);
  next.onclick=()=>jump(index+1);
@@ -544,7 +537,7 @@ bands.forEach((button,i)=>{
    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();jump(index+(e.key==='ArrowLeft'?-1:1))}
  };
  strip.onscroll=()=>{
-   if(pan||stepWidth()<1)return;
+   if(!open()||pan||stepWidth()<1)return;
    const current=clamp(Math.round(strip.scrollLeft/stepWidth()),0,slides.length-1);
    if(current!==index){
      index=current;paintIndex();if(open())setMessage(i,index);
@@ -570,7 +563,7 @@ bands.forEach((button,i)=>{
  strip.onpointercancel=()=>{pan=null;strip.classList.remove('dragging')};
  let width=strip.clientWidth;
  new ResizeObserver(()=>{
-   if(width!==strip.clientWidth){width=strip.clientWidth;jump(index,true)}
+   if(width!==strip.clientWidth){width=strip.clientWidth;if(open())jump(index,true)}
  }).observe(strip);
 });
 
