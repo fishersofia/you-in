@@ -16,7 +16,9 @@ import './scroll-guide.css'
 import './how-deck.css'
 import './accordion-variants.css'
 import './final-polish.css'
+import './acid-palette.css'
 import {briefs} from './briefs.js'
+if(new URLSearchParams(location.search).get('palette')==='acid')document.documentElement.dataset.colorway='acid';
 const ids=['nastya','maria','liza','elnur','lina','vasilisa','nastya-sim','olga'];
 const profiles=ids.map(id=>{
  const p=WORKS.find(w=>w.brand===({nastya:'Настя',maria:'Мария',liza:'Лиза',elnur:'Эльнур',lina:'Лина',vasilisa:'Василиса','nastya-sim':'Настя Сим',olga:'Ольга'})[id]);

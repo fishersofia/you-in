@@ -1,0 +1,50 @@
+/* Optional art-direction study, ?palette=acid. White paper, chromatic optical ink.
+   Existing layout, profiles and interactions are unchanged. */
+:root[data-colorway='acid']{
+ --acid-lime:#dfff00;--acid-cyan:#00c6cc;--acid-green:#28db77;--acid-orange:#ff8e08;--acid-red:#ff493a;--acid-pink:#f22678;
+ --acid-cool:radial-gradient(ellipse 66% 180% at 28% 8%,#e6ff00 0%,#bcf42e 27%,#41d985 54%,#04c4cb 90%);
+ --acid-warm:radial-gradient(ellipse 68% 165% at 41% 18%,#ffe43f 0%,#ffac24 32%,#ff684c 64%,#f63e80 100%);
+ --acid-blue:radial-gradient(ellipse 68% 180% at 20% 33%,#bfeeff 2%,#32c7e8 38%,#7b90ed 74%,#b889e9 99%);
+ --acid-pinkblue:radial-gradient(ellipse 75% 170% at 29% 12%,#ff84af 0%,#ee73cc 34%,#a7a5fd 76%,#4bd8e9);
+ --acid-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.94' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.10'/%3E%3C/svg%3E");
+ --button-aura:var(--acid-cool);
+}
+:root[data-colorway='acid'] #how[data-variant='3'] .how-deck details[data-scenario='contact']{
+ --accordion-surface:var(--acid-grain),radial-gradient(ellipse 55% 128% at 35% 32%,#e6ff0b 0%,#c2f849 29%,#4bdd8d 62%,#00c6cc 100%);
+ background-size:160px 160px,100% 100%;
+}
+:root[data-colorway='acid'] #how[data-variant='3'] .how-deck details[data-scenario='team']{
+ --accordion-surface:var(--acid-grain),radial-gradient(ellipse 55% 125% at 53% 44%,#ffe265 0%,#ffac36 36%,#ff7047 63%,#fa417e 100%);
+ background-size:160px 160px,100% 100%;
+}
+:root[data-colorway='acid'] .story{--pair-a:#dfff00;--pair-b:#13d9aa;--pair-c:#00bed5;}
+:root[data-colorway='acid'] .story[data-example='1']{--pair-a:#ffe14d;--pair-b:#ff9741;--pair-c:#fa4e91;}
+:root[data-colorway='acid'] .story[data-example='2']{--pair-a:#c5fa40;--pair-b:#00d6cb;--pair-c:#55aaf1;}
+:root[data-colorway='acid'] .story .story-connection strong{color:#151518;}
+:root[data-colorway='acid'] #directions{--topic-accent:var(--acid-cool);}
+:root[data-colorway='acid'] #directions[data-current-topic='1']{--topic-accent:var(--acid-blue);}
+:root[data-colorway='acid'] #directions[data-current-topic='2']{--topic-accent:var(--acid-warm);}
+:root[data-colorway='acid'] #directions[data-current-topic='3']{--topic-accent:var(--acid-cool);}
+:root[data-colorway='acid'] #directions[data-current-topic='4']{--topic-accent:var(--acid-blue);}
+:root[data-colorway='acid'] #directions[data-current-topic='5']{--topic-accent:var(--acid-pinkblue);}
+:root[data-colorway='acid'] #directions[data-current-topic='6']{--topic-accent:var(--acid-pinkblue);}
+:root[data-colorway='acid']:not([data-theme='dark']) #directions .topics-choices button[data-topic][aria-pressed='true']{background:var(--topic-accent);color:#151518;}
+:root[data-colorway='acid']:not([data-theme='dark']) #directions .topics-choices button[data-topic='2'][aria-pressed='false']:is(:hover,:focus-visible),:root[data-colorway='acid']:not([data-theme='dark']) #directions .topics-choices button[data-topic='5'][aria-pressed='false']:is(:hover,:focus-visible){background:var(--acid-warm);}
+:root[data-colorway='acid'] .outro .access-toggle{background:#dfff00;}
+:root[data-colorway='acid'] .outro .access-toggle:is(:hover,:focus-visible){background:var(--acid-cool);}
+:root[data-colorway='acid'] #join{background:var(--acid-grain),radial-gradient(ellipse 52% 145% at 19% 0%,#e5ff2e 0%,#c9f53c 35%,transparent 98%),radial-gradient(ellipse 75% 120% at 100% 95%,#08c4cf 0%,#50e2bc 51%,transparent 95%),#ffeabd;background-size:160px 160px,100% 100%,100% 100%;}
+/* Only colour on the ticket faces; the white perforated stub remains white. */
+:root[data-colorway='acid'] .event-poster[data-event='film']{--e-core:#eaff00;--e-left:#b4ff3c;--e-right:#00d3d0;--e-deep:#28dc8b;}
+:root[data-colorway='acid'] .event-poster[data-event='draft']{--e-core:#bc0959;--e-left:#cc045a;--e-right:#5020aa;--e-deep:#3a116d;}
+:root[data-colorway='acid'] .event-poster[data-event='studio']{--e-core:#0757da;--e-left:#263ad0;--e-right:#0072c2;--e-deep:#143d9c;}
+:root[data-colorway='acid'] .event-poster[data-event='sound']{--e-core:#f5ff00;--e-left:#ffda13;--e-right:#ff7640;--e-deep:#ffa959;}
+:root[data-colorway='acid'] .event-poster[data-event='festival']{--e-core:#ff74ac;--e-left:#fa76cc;--e-right:#38d4e6;--e-deep:#aa9ff6;}
+/* Each profile remains a unique chromatic sheet; readability stays with dark ink. */
+:root[data-colorway='acid'][data-gradient='live']:not([data-theme='dark']) [data-look='wave']{--sheet:#26d9bd;--sheet-hot:#dfff00;--sheet-hi:#e2ff55;--sheet-accent:#8de84b;--sheet-depth:#72ddf4;--sheet-lo:#40d0b1;--fg:#111417;}
+:root[data-colorway='acid'][data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='maria']{--sheet:#f078b4;--sheet-hot:#ff7958;--sheet-hi:#ffb8a2;--sheet-accent:#f86db1;--sheet-depth:#a987f3;--sheet-lo:#e88fc8;--fg:#17121a;}
+:root[data-colorway='acid'][data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='liza']{--sheet:#64abf2;--sheet-hot:#55e1ec;--sheet-hi:#98eff5;--sheet-accent:#8bc8f0;--sheet-depth:#8290f2;--sheet-lo:#83bff2;--fg:#121a23;}
+:root[data-colorway='acid'][data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='elnur']{--sheet:#2aceb3;--sheet-hot:#8eff50;--sheet-hi:#bbff8e;--sheet-accent:#36da9a;--sheet-depth:#29c7e5;--sheet-lo:#44cfab;--fg:#131a16;}
+:root[data-colorway='acid'][data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='lina']{--sheet:#ff995a;--sheet-hot:#ffe83b;--sheet-hi:#ffcc5f;--sheet-accent:#ff9a60;--sheet-depth:#fa658e;--sheet-lo:#fbb16c;--fg:#21140c;}
+:root[data-colorway='acid'][data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='vasilisa']{--sheet:#9c9bf3;--sheet-hot:#fba1e9;--sheet-hi:#fac4ed;--sheet-accent:#d9acff;--sheet-depth:#5ccbe9;--sheet-lo:#a6b5f3;--fg:#171521;}
+:root[data-colorway='acid'][data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='nastya-sim']{--sheet:#6dd4e7;--sheet-hot:#fc9ddc;--sheet-hi:#ffc2f0;--sheet-accent:#b3b0f9;--sheet-depth:#51cbdc;--sheet-lo:#9bbcf4;--fg:#161723;}
+:root[data-colorway='acid'][data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='olga']{--sheet:#ff9b70;--sheet-hot:#ffeb3f;--sheet-hi:#ffce7c;--sheet-accent:#ff7862;--sheet-depth:#ef62ab;--sheet-lo:#ffa477;--fg:#21140e;}
