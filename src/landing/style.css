@@ -29,9 +29,9 @@ button svg{pointer-events:none}
 
 /* Live colour field and photo-driven type from the original carousel. */
 #people{height:calc(100svh + 6 * clamp(170px,35svh,455px))}
-.encounter{height:100svh;min-height:360px;position:sticky;top:0;isolation:isolate;overflow:clip;--px:67%;--py:45%;--tint1:#ff6d1c;--tint2:#ff0aaf;--tint3:#ffad32;background:#bbb8f6;transition:color .42s .14s}
+.encounter{height:100svh;min-height:360px;position:sticky;top:0;isolation:isolate;overflow:clip;--px:67%;--py:45%;--tint1:#ff6d1c;--tint2:#ff0aaf;--tint3:#ffad32;background:#fff;transition:color .42s .14s}
 .field,.tint{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.field{transform:scale(1.08);filter:blur(1.2vw)}
+.field{opacity:0;transform:scale(1.08);filter:blur(1.2vw)}
 .tint{background:linear-gradient(#0c0829a6,transparent 24%,transparent 49%,#100d28a1 77%,#100d28ad);opacity:0;transition:opacity .7s}
 .paired .tint{opacity:1}
 .paired{color:#fffdf7}
@@ -56,7 +56,12 @@ button svg{pointer-events:none}
 .phonewrap{display:none}
 .lit{position:relative;display:inline-block;isolation:isolate}
 .lit em{font:inherit}
-.line .lit{color:#110f12;line-height:1.01}
+.line .lit{color:#110f12;line-height:1.01;--radius:2.1em}
+.line .lit:before{
+ content:"";position:absolute;inset:-.5em;z-index:-1;
+ background:radial-gradient(ellipse 2.45em 1.65em at var(--px) var(--py),var(--tint2),var(--tint1) 40%,transparent 78%);
+ filter:blur(.28em);opacity:.28;pointer-events:none
+}
 .match .lit{--tint1:#f478e4;--tint2:#c4ff58;--tint3:#b393ff;--radius:1.2em}
 .lit .flare{position:absolute;inset:-.5em;margin:0;font:inherit;line-height:inherit;letter-spacing:inherit;font-variation-settings:inherit;padding:.5em;word-spacing:inherit;color:white;pointer-events:none;mask-image:radial-gradient(ellipse var(--radius,1.7em) 39% at var(--px) var(--py),#000 38%,#000c 55%,transparent 99%);-webkit-text-stroke:.013em var(--tint2);text-shadow:0 0 .026em #fff,0 0 .064em var(--tint2),0 0 .084em var(--tint2),0 0 .105em var(--tint2),0 0 .14em var(--tint1),0 0 .17em var(--tint1),0 0 .23em var(--tint1),0 0 .27em var(--tint3);filter:saturate(1.52) blur(.025em)}
 .lit .flare{opacity:.9}
@@ -177,7 +182,7 @@ html:has(dialog[open]){overflow:hidden}
 /* Continuous editorial flow */
 .story,.atlas,.shows,.note{position:relative}
 /* Double portrait. Roles stay large, with face-safe photos. */
-.story{background:#131217;color:#faf8f5;isolation:isolate;overflow:clip;--splash:#d6fc82;padding:5vw 0}
+.story{background:white;color:var(--ink);isolation:isolate;overflow:clip;--splash:#d6fc82;padding:5vw 0}
 
 @keyframes float{to{translate:-17% -9%;scale:1.13}}
 .storytext,.storyfoot{margin:0 var(--side);display:flex;align-items:flex-start;justify-content:space-between;gap:5vw}
@@ -208,10 +213,6 @@ html:has(dialog[open]){overflow:hidden}
 .advance>button:hover{background:var(--ink);color:white;border-color:var(--ink)}
 .note,.invitation{font-size:var(--body)}
 .note{display:grid;grid-template-columns:33% 1fr;gap:6%;padding:clamp(70px,9.6vw,225px) var(--side);isolation:isolate}
-.note{background:#e1d8ff;--glow:#ffb6c8;overflow:clip}
-.note:before,.note:after{content:'';position:absolute;inset:5% -5%;z-index:-1;background:radial-gradient(ellipse 35% 65%,#effeb9 8%,var(--glow) 47%,transparent 80%);filter:blur(2.2vw);animation:swell 10s ease-in-out alternate infinite}
-.note:after{animation-delay:-10s;opacity:.56;scale:.9}
-@keyframes swell{from{translate:-18% 6%;rotate:-26deg}to{translate:17% -8%;rotate:22deg}}
 .note h2{font-size:clamp(30px,3.7vw,80px)}
 .note .subject{margin-top:1.07em;color:var(--soft)}
 .message{font-size:clamp(29px,3.7vw,78px);font-weight:545;letter-spacing:-.047em;word-spacing:.03em;line-height:1.08;text-wrap:pretty}
@@ -335,21 +336,20 @@ html:has(dialog[open]){overflow:hidden}
 @media(max-width:600px){.analytics-consent{flex-direction:column;gap:12px;padding:18px}.analytics-actions{flex-direction:row;justify-content:stretch}.analytics-actions button{flex:1}}
 
 /* December refinement: use contrast, type and spacing instead of decorative art. */
-.story{background:#161619}
+#how,.shows{background:white}
 .weave{padding-block:clamp(35px,4.2vw,86px)}
 .couple b{animation:none}
 .storyfoot{padding-top:clamp(20px,2.4vw,48px)}
-.note{background:#18181c;color:#f8f8f1;min-height:clamp(390px,39vw,720px);align-items:center;padding-block:clamp(64px,7vw,136px)}
-.note:before,.note:after{display:none}
+.note{background:white;color:var(--ink);align-items:start;padding-block:clamp(32px,3vw,60px) clamp(58px,6vw,124px)}
 .note-head{align-self:start}
-.note .subject{color:#d8fd84;font-weight:650}
-.note-hint{margin-top:1.1em;color:#b9b9be;max-width:22em;font-size:clamp(15px,1.3vw,23px)}
-.note .post{border-left:1px solid #ffffff33;padding-left:clamp(22px,3.5vw,68px)}
-.note .copy{background:#d8fd84;color:#141418}
-.note .copy:hover{background:#fff;color:#141418}
-.note .shuffle{color:#ededeb}
+.note .subject{color:var(--ink);font-weight:550}
+.note-hint{margin-top:1.1em;color:var(--soft);max-width:22em;font-size:clamp(15px,1.3vw,23px)}
+.note .post{min-width:0}
+.note .copy{background:linear-gradient(110deg,#ddfc92,color-mix(in srgb,var(--glow,#ffb6c8) 54%,white));color:#141418}
+.note .copy:hover{background:var(--ink);color:white}
+.note .shuffle{color:inherit}
 .note .message{font-size:clamp(29px,3.5vw,70px)}
-.shows{background:#f4f4ef;padding-top:clamp(48px,5vw,112px)}
+.shows{padding-top:clamp(48px,5vw,112px)}
 .ticket{grid-template-columns:minmax(0,76%) minmax(0,24%);min-height:clamp(350px,34vw,710px)}
 .bill{border-radius:0;padding:clamp(22px,2.75vw,55px) clamp(24px,3.3vw,66px);gap:clamp(16px,1.5vw,28px)}
 .bill:before{opacity:.7;animation:none;filter:blur(2.4vw)}
@@ -397,8 +397,8 @@ html:has(dialog[open]){overflow:hidden}
 @media(max-width:740px){
  .weave{padding-block:9vw}
  .storyfoot{padding-top:20px}
- .note{min-height:0;padding-block:54px}
- .note .post{border-left:0;border-top:1px solid #ffffff33;padding:22px 0 0;margin-top:26px}
+ .note{padding-block:8px 48px}
+ .note .post{margin-top:32px}
  .note .message{margin-top:0;font-size:clamp(26px,6.8vw,37px)}
  .ticket{grid-template-columns:1fr;min-height:0}
  .bill{padding:22px 18px;min-height:330px;gap:18px}

@@ -65,6 +65,8 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const pinned=detail.querySelector('.snapshot'),portrait=pinned.querySelector('img'),arrows=pinned.querySelector('.gallery');
  const wave=new Float32Array(W),curv=new Float32Array(W);
  function paint(t){
+   canvas.style.opacity=String(1-(1-blend)**2);
+   if(!blend)return;
    const out=frame.data;
    for(let i=0;i<W;i++){
      const u=i/W;
