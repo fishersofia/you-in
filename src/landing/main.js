@@ -17,9 +17,9 @@ import './how-deck.css'
 import './accordion-variants.css'
 import './final-polish.css'
 import {briefs} from './briefs.js'
-const ids=['nastya','maria','liza','elnur','lina','vasilisa','nastya-sim'];
+const ids=['nastya','maria','liza','elnur','lina','vasilisa','nastya-sim','olga'];
 const profiles=ids.map(id=>{
- const p=WORKS.find(w=>w.brand===({nastya:'Настя',maria:'Мария',liza:'Лиза',elnur:'Эльнур',lina:'Лина',vasilisa:'Василиса','nastya-sim':'Настя Сим'})[id]);
+ const p=WORKS.find(w=>w.brand===({nastya:'Настя',maria:'Мария',liza:'Лиза',elnur:'Эльнур',lina:'Лина',vasilisa:'Василиса','nastya-sim':'Настя Сим',olga:'Ольга'})[id]);
  return {...p,img:id,quarterTurn:id==="vasilisa",photos:p.photos||[p.img]};
 });
 const assets={'nastya-portrait':profiles[0].photos[1],'maria-second':profiles[1].photos[1]};
@@ -170,7 +170,7 @@ function fillProfile(i,idx){
    find('.profession').classList.toggle('long-role',p.title.length>20);
    find('.links').replaceChildren(...(p.socialLinks||[]).map(l=>link(l.label,l.url)));
    const age=p.age?p.age+(p.age===21?' год':p.age>=22&&p.age<=24?' года':' лет'):'';
-   const work=p.experience&&(p.experience.endsWith('курс')?p.experience:p.experience+' в сфере');
+   const work=p.experience&&(p.experience.endsWith('курс')||p.experience==='Начинающий дизайнер'?p.experience:p.experience+' в сфере');
    find('.metadata').textContent=[p.city,age,work].filter(Boolean).join(' · ');
    find('.about').textContent=ru(p.text);
 
@@ -182,8 +182,8 @@ function fillProfile(i,idx){
      'Лампы для российского бренда декоративных предметов интерьера и мебели',
      p.project,p.project,'Лендинг для учебного проекта','Медиапроект и сайт для продажи артефакта'
    ];
-   fill(find('.work'),[['Текущий проект',titles[i]],['В поиске',p.openTo]]);
-   fill(find('.likes'),[['Любимая музыка',p.music,'music',p.musicUrl],['Любимая игра',p.game],['Любимый фильм',p.film],['Формат общения',p.format,'comms'],['Интересы',p.interests,'hobbies'],['Знак зодиака',p.zodiac,'zodiac']]);
+   fill(find('.work'),[['Текущий проект',titles[i]||p.project],['В поиске',p.openTo]]);
+   fill(find('.likes'),[['Любимая музыка',p.music,'music',p.musicUrl],['Любимая игра',p.game],['Любимые дизайнеры',p.designers],[p.img==='olga'?'Любимое кино':'Любимый фильм',p.film],['Формат общения',p.format,'comms'],['Интересы',p.interests,'hobbies'],['Знак зодиака',p.zodiac,'zodiac']]);
    setPhoto(idx);
  }
  function moveProfile(dir){
@@ -240,7 +240,7 @@ function fillProfile(i,idx){
  eventRail.addEventListener('keydown',e=>{if(e.target!==eventRail||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();eventRail.scrollBy({left:(e.key==='ArrowRight'?1:-1)*eventRail.clientWidth*.68,behavior:smoothScroll()});});
 const stage=hero.querySelector('.stage'), names=hero.querySelector('.names');
 const match=hero.querySelector('.match'), letter=hero.querySelector('.letter');
-const covers=[1,1,0,0,0,0,0];
+const covers=[1,1,0,0,0,0,0,0];
 const faces=profiles.map((person,i)=>{
  const btn=document.createElement('button'),img=new Image();
  btn.type='button';
@@ -252,7 +252,7 @@ const faces=profiles.map((person,i)=>{
  profileNav.querySelector('.faces').append(btn);
  return btn;
 });
-const palettes=[['#ff6d1c','#ff0aaf','#ffad32'],['#6742ff','#ff349a','#e476ff'],['#4765ff','#11ceff','#4fffbb'],['#6547ff','#9a54ff','#7b9aff'],['#ee2f4b','#fe7528','#ff3b96'],['#4b7df9','#16efba','#00d1ff'],['#066bd9','#00dd97','#1ae6d7']];
+const palettes=[['#ff6d1c','#ff0aaf','#ffad32'],['#6742ff','#ff349a','#e476ff'],['#4765ff','#11ceff','#4fffbb'],['#6547ff','#9a54ff','#7b9aff'],['#ee2f4b','#fe7528','#ff3b96'],['#4b7df9','#16efba','#00d1ff'],['#066bd9','#00dd97','#1ae6d7'],['#ff642e','#e82a87','#a398fd']];
 document.querySelectorAll('[data-cover]').forEach(im=>im.src=assets[im.dataset.cover]);
 for(const el of root.querySelectorAll('.lit')){
   const flare=document.createElement('span');
@@ -347,8 +347,8 @@ function fallback(dt){
  onFrame(mix(currentStep,goal,reduce.matches?1:1-Math.exp(-6*dt)));
  const h=stage.clientHeight,w=stage.clientWidth;
  backup.forEach((el,i)=>{
-   const k=(i-currentStep+7)%7,a=2.75+k*Math.PI*2/7+(reduce.matches?0:walk*.05);
-   const size=min(w*.225,h*.222)*(1-.37*k/7);
+   const count=profiles.length,k=(i-currentStep+count)%count,a=2.75+k*Math.PI*2/count+(reduce.matches?0:walk*.05);
+   const size=min(w*.225,h*.222)*(1-.37*k/count);
    el.style.width=size+'px';
    el.style.left=(w*.5+(w*.46-size*.51)*cos(a))+'px';
    el.style.top=(h*.5-(h*.5-size*.71-75)*sin(a))+'px';
@@ -468,7 +468,7 @@ addEventListener('keydown',e=>{
  if(e.target.closest('select,button,a'))return;
  if(!paired&&e.key==='Enter'){e.preventDefault();show(Math.round(getStep()))}
  if(!paired&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){
-   e.preventDefault();setStep((Math.round(getStep())+(['ArrowDown','ArrowRight'].includes(e.key)?1:-1)+7)%7,smoothScroll())
+   e.preventDefault();setStep((Math.round(getStep())+(['ArrowDown','ArrowRight'].includes(e.key)?1:-1)+profiles.length)%profiles.length,smoothScroll())
  }
 });
 const io=new IntersectionObserver(entries=>{

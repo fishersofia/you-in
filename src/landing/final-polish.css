@@ -215,3 +215,6 @@
  #how .how-deck .scenario-path li{font-weight:550;white-space:normal;}
 }
 @media(max-width:740px){#how .how-deck .scenario-path{font-size:12px;}}
+/* Eight people in the carousel; keep the existing navigation compact. */
+#people{height:calc(100svh + 7 * clamp(110px,20svh,260px));}
+@media(max-width:740px){.faces button{width:min(7.3vw,40px);}.faces{gap:5px;}}

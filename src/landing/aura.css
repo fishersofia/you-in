@@ -185,3 +185,5 @@
  color:inherit;background:color-mix(in oklab,var(--sheet) 54%,#ffffff42);border:1px solid #ffffff9c;
 }
 :root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'] :is(.exit,.profile-nav>button):hover {background:color-mix(in oklab,var(--sheet-hi) 75%,white)}
+/* Olga — warm acid peach opening into violet, contrasting her monochrome cover. */
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='olga'] {--sheet:#ddb0ee;--sheet-hot:#ffad78;--sheet-hi:#ffcead;--sheet-accent:#f5acdf;--sheet-depth:#b1bdf6;--sheet-lo:#d8a3c9;--fg:#231a28;}
