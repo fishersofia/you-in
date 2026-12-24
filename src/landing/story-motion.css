@@ -1,0 +1,93 @@
+/* The second screen is a kinetic equation: two people, one connection. */
+.story {--pair-a:#b7ec53;--pair-b:#60dce4;--pair-c:#9a7ee9;--pair-ink:#111112}
+.story[data-example='1'] {--pair-a:#ffb27b;--pair-b:#ff83b4;--pair-c:#ab8bf2}
+.story[data-example='2'] {--pair-a:#95e8bd;--pair-b:#8ebcff;--pair-c:#d8a4ff}
+.story .weave {position:relative}
+.story .couple b {
+ display:grid;place-items:center;flex:none;width:.9em;height:.9em;border-radius:50%;font-weight:500;font-size:.78em;
+ background:radial-gradient(ellipse at 30% 25%,var(--pair-a),transparent 65%),radial-gradient(ellipse at 82% 72%,var(--pair-c),transparent 72%),var(--pair-b);
+ color:var(--pair-ink);line-height:1;
+}
+.story .person picture {box-shadow:0 0 0 4px color-mix(in oklab,var(--pair-b) 68%,white);transition:box-shadow .3s,scale .4s}
+.story .couple+.couple .person picture {box-shadow:0 0 0 4px color-mix(in oklab,var(--pair-c) 64%,white)}
+.story .person:focus-visible picture,.story .person:hover picture {scale:1.04}
+.story-connection {position:absolute;right:var(--side);top:clamp(45px,7vw,130px);display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;width:clamp(160px,17.5vw,340px)}
+.story-connection span {font-size:clamp(12px,1.05vw,18px);font-weight:500;color:var(--soft)}
+.story-connection strong {font:700 clamp(20px,2.4vw,48px)/1.04 var(--display-face);letter-spacing:-.025em;text-wrap:balance}
+.story .storyfoot p {max-width:43em}
+@media(prefers-reduced-motion:no-preference){
+ .story [data-story-queued] {visibility:hidden}
+}
+@media(max-width:980px){
+ .story-connection {top:auto;bottom:0;position:relative;right:auto;width:auto;margin-top:4px;gap:4px;justify-self:end}
+ .story .weave {padding-bottom:8px}
+}
+@media(max-width:740px){
+ .story .couple b {font-size:.72em}
+ .story .person picture,.story .couple+.couple .person picture {box-shadow:0 0 0 3px color-mix(in oklab,var(--pair-b) 68%,white)}
+ .story .weave {gap:6vw}
+ .story-connection {justify-self:start;margin-top:6px;flex-direction:row;align-items:baseline;gap:9px;flex-wrap:wrap}
+ .story-connection strong {font-size:20px}
+}
+@media(max-width:740px){
+ .story[data-example='2'] .couple:first-child {font-size:10.1vw;gap:3vw}
+ .story[data-example='2'] .couple:first-child .person picture {width:22vw}
+}
+/* Clean portraits, plain typographic joining mark. */
+.story .couple b {background:none;border-radius:0;color:var(--ink);width:.65em;height:.85em;font-size:.72em;font-weight:400}
+.story .person picture,.story .couple+.couple .person picture {box-shadow:none;transition:scale .4s}
+.story[data-scroll-motion] [data-scroll-reveal] {
+ opacity:var(--reveal,1);
+ translate:calc((1 - var(--reveal,1))*var(--reveal-x,0px)) calc((1 - var(--reveal,1))*var(--reveal-y,0px));
+ filter:blur(calc((1 - var(--reveal,1))*2px));
+ will-change:translate,opacity;
+}
+.story[data-scroll-motion] [data-scroll-reveal]:focus-visible {opacity:1;translate:none;filter:none}
+@media(prefers-reduced-motion:reduce){.story [data-scroll-reveal]{opacity:1;translate:none;filter:none}}
+/* A full, stationary reading beat after the scroll reveal. */
+@media(min-width:741px) and (min-height:560px) {
+ .story {height:calc(100svh + 23svh);min-height:0;padding:0;overflow:visible}
+ .story-panel {height:100svh;position:sticky;top:0;display:flex;flex-direction:column;justify-content:space-between;overflow:clip;padding:clamp(24px,4.1svh,54px) 0}
+ .story .storytext h2 {font-size:clamp(26px,min(3.12vw,5.6svh),61px)}
+ .story .weave {flex:1;align-content:center;gap:clamp(10px,2.1svh,24px);padding-block:clamp(18px,3svh,40px)}
+ :root[data-font='system'] .story .couple,.story .couple {font-size:min(8.6vw,13.3svh)}
+ :root[data-font='system'] .story .couple+.couple,.story .couple+.couple {font-size:min(7vw,11.7svh)}
+ .story .person picture {width:min(12.5vw,20.4svh)}
+ .story .storyfoot {padding-top:clamp(10px,1.9svh,24px)}
+ .story-connection {top:clamp(34px,10svh,110px)}
+}
+/* Cinematic section hand-offs: the previous scene dissolves as the next is assembled. */
+@media(min-width:741px) and (min-height:560px) {
+ .story {height:calc(100svh + 45svh)}
+ #yi-contact[data-scene-motion] .encounter {opacity:var(--scene-out,1)}
+ #yi-contact[data-scene-motion] .story-panel {opacity:var(--scene-out,1)}
+}
+@media(prefers-reduced-motion:no-preference){
+ #yi-contact[data-scene-motion] .topics h2,#yi-contact[data-scene-motion] .topics-bottom{
+ opacity:var(--scene-reveal,1);translate:0 calc((1 - var(--scene-reveal,1))*28px)
+ }
+ #yi-contact[data-scene-motion] .topics-choices button{
+ opacity:var(--scene-reveal,1);
+ transform:translateY(calc((1 - var(--scene-reveal,1))*-80px)) rotate(calc(var(--tilt) + (1 - var(--scene-reveal,1))*-12deg));
+ }
+ #yi-contact[data-scene-motion] .topics-choices button:focus-visible{opacity:1;transform:rotate(var(--tilt))}
+}
+/* The point of connection travels out from the pairing, then settles in perspective. */
+.story[data-scroll-motion] .story-connection[data-scroll-reveal] {
+ translate:none;transform-origin:0 50%;
+ transform:perspective(760px) translate3d(var(--bounce-x,0px),var(--bounce-y,0px),var(--bounce-z,0px)) rotateY(var(--bounce-r,0deg)) scale(var(--bounce-scale,1));
+ filter:none;will-change:transform,opacity;
+}
+@media(prefers-reduced-motion:reduce){.story .story-connection{transform:none!important;opacity:1!important}}
+/* The remaining sections also reveal as the reader scrolls, never on page load. */
+@media(prefers-reduced-motion:no-preference){
+ html[data-scene-motion] [data-scene-part]{opacity:var(--scene-reveal,1);translate:0 calc((1 - var(--scene-reveal,1))*35px);will-change:opacity,translate;}
+ html[data-scene-motion] [data-scene-part]:focus-visible,html[data-scene-motion] [data-scene-part]:focus-within{opacity:1;translate:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ html[data-scene-motion] .note :is(h2,.subject,.note-hint)[data-scene-part]{translate:calc((1 - var(--scene-reveal,1))*-42px) calc((1 - var(--scene-reveal,1))*18px)}
+ html[data-scene-motion] .note .message[data-scene-part]{translate:calc((1 - var(--scene-reveal,1))*72px) calc((1 - var(--scene-reveal,1))*26px)}
+ html[data-scene-motion] .shows .feature[data-scene-part]{translate:calc((1 - var(--scene-reveal,1))*52px) calc((1 - var(--scene-reveal,1))*40px)}
+ html[data-scene-motion] .outro .channels a[data-scene-part]{translate:0 calc((1 - var(--scene-reveal,1))*68px)}
+ html[data-scene-motion] [data-scene-part]:focus-visible,html[data-scene-motion] [data-scene-part]:focus-within{opacity:1;translate:none}
+}

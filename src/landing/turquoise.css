@@ -1,0 +1,4 @@
+/* Colour experiment only: replace the white canvas, preserve cards and gradient artwork. */
+:root[data-theme='turquoise'] { --paper: #a4e9df; --soft: #304841; }
+:root[data-theme='turquoise'] :is(.encounter,.story,.topics,#how,.note,.shows) { background-color: var(--paper); }
+:root[data-theme='turquoise'] #how details:not([open]) summary:hover { background: #bdf2ea; }

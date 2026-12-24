@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>You In?</title>
 <meta name="theme-color" content="#f4f4ef">
+<script>document.documentElement.dataset.gradient=new URLSearchParams(location.search).get("gradient")==="original"?"original":"live";document.documentElement.dataset.font=({condensed:"condensed",original:"original",system:"system"})[new URLSearchParams(location.search).get("font")]||"system";document.documentElement.dataset.theme=({dark:"dark",light:"light",white:"light",turquoise:"turquoise"})[new URLSearchParams(location.search).get("theme")]||"light";document.querySelector('meta[name="theme-color"]').content=({dark:"#0a0a0d",light:"#ffffff",turquoise:"#a4e9df"})[document.documentElement.dataset.theme];</script>
 <meta name="description" content="You In? — соцсеть для творческих людей. Знакомься по общим интересам, находи соавторов и выбирай встречи.">
 <script type="module" src="/src/landing/main.js"></script>
 </head>
@@ -33,6 +34,7 @@
   </section>
 
   <section id="about" class="story" aria-label="О проекте">
+    <div class="story-panel">
     <div class="storytext">
       <h2><span class="lit echo" data-palette="1">Соцсеть, где творческие люди находят друг друга</span></h2>
       <p>Здесь можно найти друзей, собрать команду или позвать кого-то на показ. Открой анкету, посмотри работы и начни разговор с того, что вам обоим близко.</p>
@@ -40,10 +42,12 @@
     <div class="weave">
       <div class="couple"><span></span><button class="person" type="button"><picture><img alt="" draggable="false"></picture></button><b aria-hidden="true">+</b></div>
       <div class="couple"><button class="person" type="button"><picture><img alt="" draggable="false"></picture></button><span></span></div>
+      <div class="story-connection"><span>Точка пересечения</span><strong></strong></div>
     </div>
     <div class="storyfoot">
       <p class="possibility" aria-live="polite"></p>
       <button type="button" class="swap">Ещё пара</button>
+    </div>
     </div>
   </section>
 
@@ -83,23 +87,47 @@
   </section>
 
   <section id="how" aria-labelledby="how-title">
-    <div class="section-head"><h2 id="how-title">Как это работает?</h2></div>
-    <details name="how" open>
-      <summary>Найди своих</summary>
-      <div class="benefit"><h3>По профессии или любимой игре?</h3><div><p>Мария проектирует мебель, Настя снимает кино. Обе любят Disco Elysium. В анкете рядом с портфолио есть любимые игры, фильмы и музыка. Иногда именно с них проще начать разговор.</p><a href="#about">Что ещё их связывает? ↗</a></div></div>
-    </details>
-    <details name="how">
-      <summary>Покажи черновик</summary>
-      <div class="benefit"><h3>Вместо «ну как тебе?»</h3><div><p>Выбери человека, чей взгляд тебе интересен, и задай один вопрос о работе. Например, покажи обложку музыканту и спроси, какой трек он ожидает услышать.</p><a href="#message">Посмотреть пример сообщения ↓</a></div></div>
-    </details>
-    <details name="how">
-      <summary>Собери команду</summary>
-      <div class="benefit"><h3>У тебя есть кадры. У кого есть звук?</h3><div><p>Загляни в соседнюю сферу. В анкете видно, над чем человек работает и кого ищет. Послушай его треки по ссылке и предложи вместе озвучить одну сцену.</p><a href="#directions">Выбрать направление ↗</a></div></div>
-    </details>
-    <details name="how">
-      <summary>Встретьтесь вживую</summary>
-      <div class="benefit"><h3>Уже есть план на вечер</h3><div><p>Можно начать с показа короткого метра или вместе напечатать плакат. В афише собраны идеи будущих встреч. Оторви корешок билета, чтобы сохранить понравившийся формат на этом устройстве.</p><a href="#events">К афише ↓</a></div></div>
-    </details>
+    <div class="how-panel">
+      <div class="section-head"><h2 id="how-title">Как это работает?</h2><p>Четыре способа найти своих.</p></div>
+      <div class="how-deck" aria-label="Выбери свою ситуацию">
+        <details name="how" data-scenario="meet" open>
+          <summary><span class="shutter-meta"><small>Общие интересы</small></span><span class="shutter-title">Найди своих</span><span class="shutter-action" aria-hidden="true"><span></span></span></summary>
+          <div class="benefit">
+            <h3>Один интерес — уже повод познакомиться.</h3>
+            <p>Выбери человека, с&nbsp;которым хочется обсуждать идеи, смотреть кино или просто гулять. Не&nbsp;всё должно начинаться с&nbsp;совместного проекта.</p>
+            <div class="interest-duo" aria-label="Пример общего интереса: короткий метр"><span>Например, одна точка пересечения</span><p>Ты любишь смотреть кино.<br>Он снимает короткий метр.</p></div>
+            <a href="#about">Найти точку пересечения <span aria-hidden="true">↗</span></a>
+          </div>
+        </details>
+        <details name="how" data-scenario="contact">
+          <summary><span class="shutter-meta"><small>Первый контакт</small></span><span class="shutter-title">Начни разговор</span><span class="shutter-action" aria-hidden="true"><span></span></span></summary>
+          <div class="benefit">
+            <h3>Есть за что зацепиться.</h3>
+            <p>В&nbsp;анкете можно найти конкретную тему для первого сообщения.</p>
+            <div class="interest-duo"><span>Например</span><p>«Увидела твой зин. Давай обменяемся рефами?»</p></div>
+            <a href="#message">Ещё примеры сообщений <span aria-hidden="true">↗</span></a>
+          </div>
+        </details>
+        <details name="how" data-scenario="feedback">
+          <summary><span class="shutter-meta"><small>Обратная связь</small></span><span class="shutter-title">Покажи черновик</span><span class="shutter-action" aria-hidden="true"><span></span></span></summary>
+          <div class="benefit">
+            <h3>Не обязательно ждать, пока всё будет идеально.</h3>
+            <p>Вместо общего «как тебе?» можно получить предметный взгляд на&nbsp;работу, которая ещё меняется.</p>
+            <div class="interest-duo"><span>Вместо «как тебе?»</span><p>«Какая обложка точнее передаёт настроение трека?»</p></div>
+            <a href="#message">Посмотреть примеры <span aria-hidden="true">↗</span></a>
+          </div>
+        </details>
+        <details name="how" data-scenario="team">
+          <summary><span class="shutter-meta"><small>Совместные проекты</small></span><span class="shutter-title">Собери команду</span><span class="shutter-action" aria-hidden="true"><span></span></span></summary>
+          <div class="benefit">
+            <h3>У тебя есть идея. У другого — то, чего тебе не хватает.</h3>
+            <p>Найдите общий интерес и&nbsp;попробуйте сделать что-то маленькое вместе.</p>
+            <div class="interest-duo"><span>Начни с небольшой пробы</span><p>«У меня есть идея для съёмки. Давай попробуем вместе?»</p></div>
+            <a href="#directions">Найти соавтора <span aria-hidden="true">↗</span></a>
+          </div>
+        </details>
+      </div>
+    </div>
   </section>
 
   <section id="message" class="note" aria-label="Как начать разговор">
@@ -120,36 +148,21 @@
   <section id="events" aria-labelledby="meets-title">
     <div class="shows">
       <div class="section-head"><h2 id="meets-title">Увидимся вживую?</h2><p class="status" aria-live="polite">Будущие форматы встреч · выбери, что тебе интересно</p></div>
-      <div class="feature">
-        <div class="ticket">
-          <div class="bill" aria-live="polite" aria-atomic="true">
-            <div class="edition"><span></span><b></b></div>
-            <div class="ticket-brand" aria-hidden="true">you in? <span>offline club</span></div>
-            <h2></h2>
-            <p></p>
-          </div>
-          <button class="tear" type="button">
-            <svg viewBox="0 0 160 160" class="seal" aria-hidden="true"></svg>
-            <span class="stub-copy"><strong class="stub-title">Хочу пойти</strong><span class="detach">Оторвать билет ↗</span><small class="stub-hint">Сохранить идею встречи</small></span>
-            <span class="bars" aria-hidden="true"></span>
-          </button>
-        </div>
-      </div>
-      <div class="ticket-info"><p>Это идея будущей встречи, а не регистрация на мероприятие.</p><span class="saved-count" aria-live="polite"></span></div>
-      <div class="advance">
-        <button aria-label="Предыдущее событие">←</button>
-        <div class="picks" role="group" aria-label="Форматы будущих встреч">
-          <button aria-pressed="true">Кинопоказ</button>
-          <button aria-pressed="false">Встреча</button>
-          <button aria-pressed="false">Воркшоп</button>
-          <button aria-pressed="false">Прослушивание</button>
-          <button aria-pressed="false">Фестиваль</button>
-        </div>
-        <button aria-label="Следующее событие">→</button>
-      </div>
+      <div class="event-rail" tabindex="0" role="region" aria-label="Будущие форматы встреч. Листай вбок"></div>
+      <div class="event-info"><p>Будущие форматы, не регистрация на мероприятие.</p><span>Листай вбок ↔</span><span class="saved-count" aria-live="polite"></span></div>
     </div>
   </section>
 
+
+  <section id="manifesto" class="manifesto" aria-label="Финальная мысль You In?">
+    <div class="manifesto-panel">
+      <h2 class="manifesto-leadline">Иногда всё начинается с «а давай?»</h2>
+      <button type="button" class="manifesto-surface" aria-label="Открыть финальную фразу" aria-pressed="false">
+        <span class="manifesto-statement"><span>«У меня есть идея»</span><span class="manifesto-arr">↓</span><span>«У нас получилось»</span></span>
+        <span class="manifesto-cover cover-one" aria-hidden="true"></span><span class="manifesto-cover cover-two" aria-hidden="true"></span><span class="manifesto-cover cover-three" aria-hidden="true"></span>
+      </button>
+    </div>
+  </section>
 
 </main>
 <footer class="outro" id="socials">
@@ -158,7 +171,7 @@
     <a href="https://t.me/youinappforfriends" target="_blank" rel="noopener">Telegram</a>
     <a href="https://dzen.ru/id/6b2b2942bbbf7e0dc899f067" target="_blank" rel="noopener">Дзен</a>
   </nav>
-  <h2 class="outro-title">Есть идея? <span aria-hidden="true"><img alt="" data-cover="nastya-portrait"><img alt="" data-cover="maria-second"></span> Ты в деле?</h2>
+  <h2 class="outro-title"><span class="ink-words">Есть идея?</span> <span aria-hidden="true"><img alt="" data-cover="nastya-portrait"><img alt="" data-cover="maria-second"></span> <span class="ink-words">Ты в деле?</span></h2>
   <p class="outro-copy">В you in? знакомятся, чтобы вместе снять клип, <br>выпустить зин или просто сходить на выставку.</p>
   <div class="outro-controls">
     <span class="outro-logo">you in?</span>
@@ -183,27 +196,39 @@
 
 <dialog id="profile" aria-labelledby="yi-who">
   <article class="detail">
-        <button class="exit" aria-label="Закрыть анкету"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19" stroke="currentColor" stroke-width="1.7"/></svg></button>
+    <button class="exit" aria-label="Закрыть анкету"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19" stroke="currentColor" stroke-width="1.7"/></svg></button>
+    <div class="profile-bubble">
       <div class="profile-cover">
         <div class="snapshot">
           <img alt="" draggable="false">
           <div class="gallery">
-            <button aria-label="Предыдущая фотография">←</button>
+            <button type="button" aria-label="Предыдущая фотография">←</button>
             <span aria-live="polite"></span>
-            <button aria-label="Следующая фотография">→</button>
+            <button type="button" aria-label="Следующая фотография">→</button>
           </div>
         </div>
+
       </div>
-      <div class="profile-body">
+      <div class="profile-info">
+        <div class="profile-body">
         <div class="identity">
           <h2 id="yi-who" aria-live="polite"></h2>
           <p class="profession"></p>
           <p class="metadata"></p>
           <div class="links" aria-label="Портфолио и соцсети"></div>
         </div>
-        <div class="intro"><h3 class="profile-label">О себе</h3><p class="about"></p><dl class="work"></dl></div>
-        <div class="interests-block"><h3 class="profile-label">Что нас может связать</h3><dl class="likes"></dl></div>
+          <div class="profile-tabs" role="group" aria-label="Раздел анкеты"><button type="button" aria-pressed="true">О себе</button><button type="button" aria-pressed="false">Интересы</button></div>
+          <div class="intro"><h3 class="profile-label">О себе</h3><p class="about"></p><dl class="work"></dl></div>
+          <div class="interests-block"><h3 class="profile-label">Что нас может связать</h3><dl class="likes"></dl></div>
+        </div>
+
       </div>
+    </div>
+        <nav class="profile-nav" aria-label="Другие анкеты">
+          <button type="button" class="profile-prev" aria-label="Предыдущая анкета"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="faces"></span>
+          <button type="button" class="profile-next" aria-label="Следующая анкета"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </nav>
   </article>
 </dialog>
 <section id="analytics-consent" class="analytics-consent" aria-label="Настройки аналитики" hidden><div><h2>Cookies и аналитика</h2><p>Разреши Яндекс Метрику, чтобы мы понимали, какие разделы сайта интересны людям. Без твоего согласия счётчик не включается.</p><a href="./privacy.html" target="_blank" rel="noopener">Подробнее</a></div><div class="analytics-actions"><button type="button" data-consent="reject">Не сейчас</button><button type="button" data-consent="accept">Разрешить</button></div></section>

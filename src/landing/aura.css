@@ -1,0 +1,187 @@
+/* A moving, soft-focus colour field; no change to the white page or typography. */
+:root[data-gradient='live']:not([data-theme='dark']) {
+ --wash: radial-gradient(ellipse 38% 94% at 70% 2%,#b4ff6b 0%,#b4ff6b00 100%),
+         radial-gradient(ellipse 54% 120% at 93% 75%,#00d8e8b0,#00d8e800 80%),
+         radial-gradient(ellipse 55% 100% at 7% 91%,#dc9cf6af,transparent 92%),
+         radial-gradient(ellipse 33% 78% at 38% 10%,#ff89bfa6,transparent 95%),#eaf3f0;
+}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'] {
+ --aura-core:#baff4b; --aura-rim:#00d4e9; --aura-depth:#7d6cf9; --aura-accent:#ef8ad1;
+ --aura-pearl:#f5fff5;
+}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='maria'] {--aura-core:#ff9fc5;--aura-rim:#ff725e;--aura-depth:#aa7afb;--aura-accent:#a5d9ff;--aura-pearl:#fff4eb}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='liza'] {--aura-core:#c7aaff;--aura-rim:#f17ed5;--aura-depth:#536fef;--aura-accent:#f9bd78;--aura-pearl:#faf5ff}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='elnur'] {--aura-core:#7fffd7;--aura-rim:#19d3ef;--aura-depth:#2175d8;--aura-accent:#b7e85c;--aura-pearl:#ecfbff}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='lina'] {--aura-core:#ffc9a1;--aura-rim:#fa7ea7;--aura-depth:#b18efb;--aura-accent:#53d2ff;--aura-pearl:#fff6f0}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='vasilisa'] {--aura-core:#dcff7f;--aura-rim:#70efbf;--aura-depth:#6ba8ff;--aura-accent:#c89cff;--aura-pearl:#f6fff4}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='nastya-sim'] {--aura-core:#b7b6ff;--aura-rim:#76e6ff;--aura-depth:#9874f9;--aura-accent:#ff81b6;--aura-pearl:#f8f5ff}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave']::before {
+ inset:-14%;
+ background:
+ radial-gradient(ellipse 36% 34% at 70% 12%,var(--aura-core) 0%,var(--aura-core) 24%,transparent 85%),
+ radial-gradient(ellipse 50% 46% at 59% 12%,var(--aura-rim) 0%,var(--aura-rim) 25%,transparent 82%),
+ radial-gradient(ellipse 40% 55% at 20% 26%,var(--aura-depth) 0%,var(--aura-depth) 15%,transparent 87%),
+ radial-gradient(ellipse 30% 44% at 10% 76%,var(--aura-accent) 0%,transparent 90%);
+ filter:saturate(1.14) blur(14px);
+ translate:calc(var(--dx,0%)*.18) calc(var(--dy,0%)*.16);
+ transition:translate .7s cubic-bezier(.2,.7,.2,1);
+}
+/* A clean reading zone below the title: retain the same two-column profile. */
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave']::after {
+ content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse 55% 54% at 87% 86%,#fff 28%,#ffffffbb 67%,transparent 100%);
+}
+:root[data-gradient='live']:not([data-theme='dark']) .ticket {
+ --aurora-core:#baff4b;--aurora-edge:#20dbea;--aurora-deep:#5164e8;--aurora-warm:#ff92c4;--aurora-paper:#edf9f5;
+ --pigment:radial-gradient(ellipse 45% 65% at 74% 24%,var(--aurora-core),transparent 88%),radial-gradient(ellipse 55% 100% at 96% 55%,var(--aurora-edge),transparent 86%),radial-gradient(ellipse 60% 70% at 86% 87%,var(--aurora-deep),transparent 90%),radial-gradient(ellipse 65% 50% at 15% 100%,var(--aurora-warm),transparent 90%),var(--aurora-paper);
+}
+:root[data-gradient='live']:not([data-theme='dark']) .ticket:has([data-event='draft']) {--aurora-core:#ffc3ab;--aurora-edge:#ff698e;--aurora-deep:#7248dc;--aurora-warm:#a9ddff;--aurora-paper:#fff5ed}
+:root[data-gradient='live']:not([data-theme='dark']) .ticket:has([data-event='studio']) {--aurora-core:#c3aaff;--aurora-edge:#fa83e2;--aurora-deep:#6e62ed;--aurora-warm:#ffb476;--aurora-paper:#f6f1ff}
+:root[data-gradient='live']:not([data-theme='dark']) .ticket:has([data-event='sound']) {--aurora-core:#7dffcc;--aurora-edge:#0ee2ed;--aurora-deep:#2263c8;--aurora-warm:#c5b9ff;--aurora-paper:#edfbff}
+:root[data-gradient='live']:not([data-theme='dark']) .ticket:has([data-event='festival']) {--aurora-core:#ffe06f;--aurora-edge:#ffa07b;--aurora-deep:#b36cf5;--aurora-warm:#f78ada;--aurora-paper:#fdf4ff}
+:root[data-gradient='live']:not([data-theme='dark']) [data-ticket='01'] .bill {background:var(--aurora-paper)}
+:root[data-gradient='live']:not([data-theme='dark']) [data-ticket='01'] .bill::before {
+ content:'';position:absolute;inset:-18%;z-index:-1;pointer-events:none;
+ background:var(--pigment);filter:saturate(1.19) blur(18px);
+ mask-image:linear-gradient(100deg,#0008 0%,#0009 32%,#000 62%);
+}
+@keyframes yi-aura-flow {
+ 0% { transform:translate(-3%,0) scale(1.02) rotate(-3deg) }
+ 36% { transform:translate(3.5%,-2.5%) scale(1.1) rotate(2deg) }
+ 70% { transform:translate(-1%,2%) scale(1.055) rotate(-2deg) }
+ 100% { transform:translate(4%,3%) scale(1.12) rotate(3deg) }
+}
+@media(prefers-reduced-motion:no-preference){
+ :root[data-gradient='live']:not([data-theme='dark']) [data-look='wave']::before {animation:yi-aura-flow 14s ease-in-out infinite alternate;will-change:transform}
+ :root[data-gradient='live']:not([data-theme='dark']) [data-ticket='01'] .bill::before {animation:yi-aura-flow 11s ease-in-out infinite alternate;will-change:transform}
+}
+@media(prefers-reduced-motion:reduce){
+ :root[data-gradient='live'] [data-look='wave']::before,:root[data-gradient='live'] [data-ticket='01'] .bill::before {animation:none;transition:none}
+}
+@media(max-width:740px){
+ :root[data-gradient='live']:not([data-theme='dark']) [data-look='wave']::before {background:radial-gradient(ellipse 42% 31% at 75% 31%,var(--aura-core) 12%,transparent 89%),radial-gradient(ellipse 58% 36% at 59% 24%,var(--aura-rim) 20%,transparent 92%),radial-gradient(ellipse 54% 44% at 13% 14%,var(--aura-depth),transparent 95%),radial-gradient(ellipse 38% 32% at 2% 48%,var(--aura-accent),transparent 96%)}
+ :root[data-gradient='live']:not([data-theme='dark']) [data-look='wave']::after{background:linear-gradient(180deg,transparent 18%,#fff0 34%,#ffffffa1 56%,#fff 83%)}
+}
+/* Translucent tonal controls: inherit the colour of the specific profile. */
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'] .profile-tabs {gap:8px}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'] .profile-tabs button {
+ border-radius:100px;padding:.48em .86em;color:#222329;
+ background:color-mix(in oklab,var(--aura-core) 23%,white 77%);
+ border:1px solid color-mix(in oklab,var(--aura-edge) 20%,transparent);
+ font-size:clamp(15px,1.35vw,18px);font-weight:600;line-height:1.12;
+ text-decoration:none;transition:background .26s;
+}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'] .profile-tabs button[aria-pressed='true'] {
+ color:#121116;text-decoration:none;background:color-mix(in oklab,var(--aura-core) 55%,white 45%);
+ border-color:color-mix(in oklab,var(--aura-depth) 22%,transparent);
+}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'] .profile-tabs button:hover {background:color-mix(in oklab,var(--aura-core) 46%,white)}
+:root[data-gradient='live']:not([data-theme='dark']) [data-ticket='01'] .bill::before {
+ background:radial-gradient(ellipse 20% 30% at 87% 58%,var(--aurora-deep) 4%,color-mix(in oklab,var(--aurora-deep) 80%,var(--aurora-edge)) 22%,var(--aurora-edge) 45%,transparent 92%),var(--pigment);
+}
+/* Full-colour cards: one hue per person, with tonal gradients rather than a white fade. */
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'] {
+ --sheet:#a8e94a;--sheet-hi:#d3ff79;--sheet-lo:#6acb31;--fg:#14200d;--base:var(--sheet);--hot:var(--sheet-hi);
+ background:var(--sheet);color:var(--fg);
+}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='maria'] {--sheet:#a9223b;--sheet-hi:#ce3047;--sheet-lo:#831b35;--fg:#fff6f4}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='liza'] {--sheet:#2547be;--sheet-hi:#3763d9;--sheet-lo:#192e8f;--fg:#f7f8ff}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='elnur'] {--sheet:#167b59;--sheet-hi:#198d68;--sheet-lo:#0c5e46;--fg:#f3fff9}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='lina'] {--sheet:#e8a746;--sheet-hi:#ffc967;--sheet-lo:#d58d32;--fg:#241709}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='vasilisa'] {--sheet:#c4a0ee;--sheet-hi:#e2cbff;--sheet-lo:#a783d9;--fg:#21142c}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='nastya-sim'] {--sheet:#6637a2;--sheet-hi:#8151be;--sheet-lo:#492677;--fg:#fcf7ff}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave']::before {
+ inset:-16%;
+ background:radial-gradient(ellipse 40% 62% at 80% 24%,var(--sheet-hi) 0%,transparent 97%),radial-gradient(ellipse 54% 68% at 28% 78%,var(--sheet-lo) 0%,transparent 99%),radial-gradient(ellipse 34% 50% at 9% 13%,var(--sheet-hi),transparent 94%),var(--sheet);
+ filter:blur(22px);opacity:1;
+}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave']::after {display:none}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'] :is(.identity,.profile-body,.profile-info,.profile-cover,.profile-bubble,.profile-nav) {background:transparent;color:inherit}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'] .profile-tabs button {
+ color:inherit;background:color-mix(in oklab,var(--sheet) 90%,var(--fg));border:1px solid transparent;
+}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'] .profile-tabs button[aria-pressed='true'] {
+ color:inherit;background:var(--sheet-lo);border-color:color-mix(in oklab,var(--fg) 50%,transparent);
+}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'] .profile-tabs button:hover {background:color-mix(in oklab,var(--sheet) 75%,var(--sheet-hi))}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'] :is(.exit,.profile-nav>button) {background:color-mix(in oklab,var(--sheet) 83%,var(--fg));color:inherit;border:1px solid color-mix(in oklab,var(--fg) 28%,transparent)}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'] :is(.exit,.profile-nav>button):hover {background:var(--sheet-hi);color:inherit}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'] .faces [aria-pressed='true'] {outline-color:var(--fg)}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'] dt {opacity:.9}
+/* Faster fluid motion with distinct light and shadow pools; the entire card remains coloured. */
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'] {--sheet-hot:#efff53;--sheet-accent:#3ac85a;--sheet-depth:#69b82c}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='maria'] {--sheet-hot:#e23956;--sheet-accent:#d82c66;--sheet-depth:#69132e}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='liza'] {--sheet-hot:#4074ec;--sheet-accent:#394dcb;--sheet-depth:#112579}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='elnur'] {--sheet-hot:#209f77;--sheet-accent:#087e7a;--sheet-depth:#07563e}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='lina'] {--sheet:#efa34d;--sheet-hot:#ffdc58;--sheet-accent:#fa704c;--sheet-depth:#dc6b34}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='vasilisa'] {--sheet-hot:#f4c2ff;--sheet-accent:#87adf6;--sheet-depth:#b17cdb}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='nastya-sim'] {--sheet-hot:#9052d1;--sheet-accent:#674dc7;--sheet-depth:#3c1f71}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave']::before {
+ inset:-21%;filter:blur(22px) saturate(1.12);
+ background:
+ radial-gradient(ellipse 26% 42% at 74% 20%,var(--sheet-hot) 0%,var(--sheet-hi) 28%,transparent 90%),
+ radial-gradient(ellipse 34% 54% at 87% 78%,var(--sheet-accent) 0%,transparent 94%),
+ radial-gradient(ellipse 42% 53% at 37% 71%,var(--sheet-depth) 0%,var(--sheet-lo) 40%,transparent 99%),
+ radial-gradient(ellipse 34% 42% at 18% 16%,var(--sheet-hot) 0%,transparent 94%),var(--sheet);
+ translate:calc(var(--dx,0%)*.28) calc(var(--dy,0%)*.23);
+}
+@keyframes yi-aura-fluid {
+ 0% {transform:translate(-7%,-6%) rotate(-9deg) scale(1.02)}
+ 25% {transform:translate(9%,-1%) rotate(5deg) scale(1.13)}
+ 55% {transform:translate(2%,11%) rotate(13deg) scale(1.05)}
+ 80% {transform:translate(-10%,5%) rotate(-3deg) scale(1.13)}
+ 100% {transform:translate(-7%,-6%) rotate(-9deg) scale(1.02)}
+}
+@media(prefers-reduced-motion:no-preference){
+ :root[data-gradient='live']:not([data-theme='dark']) [data-look='wave']::before {animation:yi-aura-fluid 7.5s ease-in-out infinite;will-change:transform}
+}
+/* More defined colour pools move independently within each dominant hue. */
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'] {--sheet-hot:#eaff49;--sheet-accent:#1bc48c}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='lina'] {--sheet-hot:#ffe83c;--sheet-accent:#ff4c4e;--sheet-depth:#e96b2b}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='liza'] {--sheet-hot:#287ff0;--sheet-accent:#3543dd}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='vasilisa'] {--sheet-hot:#f6a9ff;--sheet-accent:#7c9ff7}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave']::before {
+ background:radial-gradient(ellipse 31% 45% at 75% 25%,var(--sheet-hot) 0%,var(--sheet-hot) 15%,var(--sheet-hi) 38%,transparent 86%),radial-gradient(ellipse 36% 45% at 88% 70%,var(--sheet-accent) 0%,var(--sheet-accent) 25%,transparent 82%),radial-gradient(ellipse 48% 59% at 34% 77%,var(--sheet-depth) 0%,var(--sheet-lo) 40%,transparent 93%),radial-gradient(ellipse 28% 42% at 15% 20%,var(--sheet-hot) 0%,transparent 90%),var(--sheet);
+}
+@media(prefers-reduced-motion:no-preference){:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave']::before{animation-duration:6s}}
+
+/* Soft-focus chromatic surfaces, the same family as the accordion.
+   One continuous colour sheet per person, a luminous centre and a contrasting pastel rim. */
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'] {
+ --sheet:#a4cbf0;--sheet-hot:#77ed96;--sheet-hi:#9cf3ab;--sheet-accent:#9fe3d0;--sheet-depth:#aed2f4;--sheet-lo:#88d9bd;--fg:#15191d;
+ --base:var(--sheet);--hot:var(--sheet-hi);background:var(--sheet);color:var(--fg);
+}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='maria'] {--sheet:#c6b5ed;--sheet-hot:#ff9ccf;--sheet-hi:#ffc0de;--sheet-accent:#dcb7ed;--sheet-depth:#acd6ee;--sheet-lo:#db9bc7;--fg:#211725}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='liza'] {--sheet:#a8b9ed;--sheet-hot:#72c6f3;--sheet-hi:#a2dcff;--sheet-accent:#b9b7e9;--sheet-depth:#b8d8f6;--sheet-lo:#9eb8e8;--fg:#141a27}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='elnur'] {--sheet:#8ebfd1;--sheet-hot:#62dfb3;--sheet-hi:#9aeec7;--sheet-accent:#8ad4d0;--sheet-depth:#a5d4ed;--sheet-lo:#75c9b0;--fg:#11241f}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='lina'] {--sheet:#c4b6ec;--sheet-hot:#ffaf6e;--sheet-hi:#ffc698;--sheet-accent:#e4b7dc;--sheet-depth:#b4d9f4;--sheet-lo:#e7ad9a;--fg:#211725}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='vasilisa'] {--sheet:#b7d6ed;--sheet-hot:#e5b4f8;--sheet-hi:#f1c8f7;--sheet-accent:#bcb5ee;--sheet-depth:#a4dce5;--sheet-lo:#b9b8e8;--fg:#1c1830}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='nastya-sim'] {--sheet:#d9afe6;--sheet-hot:#9be6f5;--sheet-hi:#bbecf7;--sheet-accent:#eab6e5;--sheet-depth:#b4b3ee;--sheet-lo:#c4cef0;--fg:#1b1b2c}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave']::before {
+ inset:0;opacity:1;filter:none;translate:none;transform:none;
+ background:
+ radial-gradient(ellipse 65% 102% at 58% 54%,var(--sheet-hot) 0%,var(--sheet-hi) 26%,var(--sheet-accent) 66%,transparent 100%),
+ radial-gradient(ellipse 62% 100% at 93% 7%,var(--sheet-depth),transparent 91%),
+ var(--sheet);
+ background-size:116% 122%,112% 116%;background-position:0 0,0 0;
+ box-shadow:inset 0 0 28px 12px color-mix(in srgb,var(--sheet) 76%,transparent);
+}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave']::after {display:none}
+@keyframes yi-soft-surface {0%{background-position:0% 0%,0% 0%}100%{background-position:100% 100%,100% 15%}}
+@media(prefers-reduced-motion:no-preference){
+ :root[data-gradient='live']:not([data-theme='dark']) [data-look='wave']::before {animation:yi-soft-surface 7s ease-in-out infinite alternate;will-change:background-position}
+}
+@media(prefers-reduced-motion:reduce){
+ :root[data-gradient='live']:not([data-theme='dark']) [data-look='wave']::before{animation:none;transition:none}
+}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'] .profile-tabs button {
+ color:inherit;background:color-mix(in oklab,var(--sheet) 60%,transparent);border:1px solid #ffffff66;
+}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'] .profile-tabs button[aria-pressed='true'] {
+ background:color-mix(in oklab,var(--sheet-lo) 66%,#ffffff65);border-color:color-mix(in oklab,var(--fg) 32%,transparent);
+}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'] .profile-tabs button:hover {background:color-mix(in oklab,var(--sheet-hi) 60%,transparent)}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'] :is(.exit,.profile-nav>button) {
+ color:inherit;background:color-mix(in oklab,var(--sheet) 54%,#ffffff42);border:1px solid #ffffff9c;
+}
+:root[data-gradient='live']:not([data-theme='dark']) [data-look='wave'] :is(.exit,.profile-nav>button):hover {background:color-mix(in oklab,var(--sheet-hi) 75%,white)}

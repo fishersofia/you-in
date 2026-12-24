@@ -1,0 +1,30 @@
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/cyrillic-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/cyrillic-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/cyrillic-600.css';
+@import '@fontsource/inter/latin-700.css';
+@import '@fontsource/inter/cyrillic-700.css';
+/* iOS-style system typography; use the platform font on Apple devices and Inter elsewhere. */
+:root[data-font='system'] {
+ --display-face:-apple-system,BlinkMacSystemFont,'Inter',Arial,sans-serif;
+ font-family:var(--display-face);font-weight:400;letter-spacing:-.012em;
+}
+:root[data-font='system'] :is(.brand b,.outro-logo) {font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.085em;font-weight:500}
+:root[data-font='system'] :is(.line,.match h2,.storytext h2,.section-head h2,.note h2,.topics h2,.invitation h2,.outro-title,.topics-choices button,.channels a,#how summary,.benefit h3,.bill h2) {
+ font-family:var(--display-face);font-weight:700;letter-spacing:-.027em;word-spacing:normal;-webkit-text-stroke:0;line-height:1.02;
+}
+:root[data-font='system'] .line .lit {font-weight:inherit;letter-spacing:inherit;line-height:.96}
+:root[data-font='system'] .match h2 {line-height:.96}
+:root[data-font='system'] .topics {font-family:var(--display-face)}
+:root[data-font='system'] .couple {font-family:var(--display-face);letter-spacing:-.025em;font-weight:600}
+:root[data-font='system'] .detail {font-family:var(--display-face);font-weight:400;letter-spacing:-.01em}
+:root[data-font='system'] #profile [data-look='wave'] .identity h2 {
+ font-family:var(--display-face);font-weight:700;letter-spacing:-.028em;line-height:1.01;word-spacing:normal;-webkit-text-stroke:0;
+}
+:root[data-font='system'] [data-look='wave'] .profession {font-weight:600;letter-spacing:-.025em}
+:root[data-font='system'] [data-look='wave'] :is(.metadata,.links,.profile-tabs button,.detail dt,.detail dd,.about) {letter-spacing:-.01em}
+:root[data-font='system'] [data-look='wave'] .work dd {font-weight:500}
+:root[data-font='system'] .serial {font-family:var(--display-face);font-weight:700;letter-spacing:-.045em}
+@media(max-width:740px){:root[data-font='system'] #profile [data-look='wave'] .identity h2 {font-size:min(11cqw,48px)}:root[data-font='system'] #profile [data-look='wave'] .identity .long-name {font-size:min(9.5cqw,41px)}}

@@ -1,0 +1,44 @@
+/* Reuse the exact luminous ink from the opening screen, with a single shared focus. */
+@property --ink-alpha {syntax:'<number>';inherits:true;initial-value:0}
+[data-ink-guided] {--guide-pink:var(--guide-color-2,#ff0aaf);--guide-orange:var(--guide-color-1,#ff6d1c);--guide-gold:var(--guide-color-3,#ffad32)}
+#yi-contact[data-guide='on'] [data-ink-guided],body:has(#yi-contact[data-guide='on']) .outro [data-ink-guided] {
+ position:relative;isolation:isolate;
+}
+/* Native text is unchanged. The exact same line layout is lit with the original hero mask. */
+#yi-contact[data-guide='on'] [data-ink-guided][data-ink-copy]::after,body:has(#yi-contact[data-guide='on']) .outro [data-ink-guided][data-ink-copy]::after {
+ content:attr(data-ink-copy);position:absolute;inset:0;display:block;box-sizing:border-box;pointer-events:none;user-select:none;
+ padding:inherit;margin:0;border:0;font:inherit;line-height:inherit;letter-spacing:inherit;word-spacing:inherit;
+ font-variation-settings:inherit;font-feature-settings:inherit;font-kerning:inherit;text-wrap:inherit;text-align:inherit;
+ white-space:inherit;word-break:inherit;overflow-wrap:inherit;text-indent:inherit;text-transform:inherit;
+ color:white;-webkit-text-stroke:.013em var(--guide-pink);text-shadow:0 0 .026em #fff,0 0 .064em var(--guide-pink),0 0 .084em var(--guide-pink),0 0 .105em var(--guide-pink),0 0 .14em var(--guide-orange),0 0 .17em var(--guide-orange),0 0 .23em var(--guide-orange),0 0 .27em var(--guide-gold);
+ mask-image:radial-gradient(ellipse 1.88em 1.06em at var(--ink-x,50%) var(--ink-y,50%),#000 34%,#000b 57%,transparent 100%);
+ filter:saturate(1.52) blur(.025em);opacity:var(--ink-alpha);z-index:1;
+}
+#yi-contact[data-guide='on'] [data-ink-guided]::before,body:has(#yi-contact[data-guide='on']) .outro [data-ink-guided]::before {
+ content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse 2.45em 1.65em at var(--ink-x,50%) var(--ink-y,50%),var(--guide-pink),var(--guide-orange) 40%,transparent 78%);
+ filter:blur(.28em);opacity:calc(var(--ink-alpha)*.28);
+}
+/* In mixed-content elements, clip the light to the existing glyphs rather than mirror an incompatible layout. */
+#yi-contact[data-guide='on'] [data-ink-guided]:not([data-ink-copy]),body:has(#yi-contact[data-guide='on']) .outro [data-ink-guided]:not([data-ink-copy]) {
+ background-image:radial-gradient(ellipse 1.88em 1.06em at var(--ink-x,50%) var(--ink-y,50%),color-mix(in srgb,white calc(var(--ink-alpha)*100%),currentColor),color-mix(in srgb,var(--guide-pink) calc(var(--ink-alpha)*100%),currentColor) 40%,transparent 99%),linear-gradient(currentColor,currentColor);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+#yi-contact[data-guide='on'] .storytext .echo .flare {display:none}
+#yi-contact[data-guide='on'] .storytext .echo:not([data-ink-guided])::before {display:none}
+.outro-title .ink-words {display:block}
+@media(prefers-reduced-motion:reduce){
+ #yi-contact[data-guide='on'] [data-ink-guided],body:has(#yi-contact[data-guide='on']) .outro [data-ink-guided]{background:none;-webkit-text-fill-color:currentColor}
+ #yi-contact[data-guide='on'] [data-ink-guided]::before,#yi-contact[data-guide='on'] [data-ink-guided]::after,body:has(#yi-contact[data-guide='on']) .outro [data-ink-guided]::before,body:has(#yi-contact[data-guide='on']) .outro [data-ink-guided]::after{display:none}
+ #yi-contact[data-guide='on'] .storytext .echo .flare{display:block}
+}
+
+/* As the next screen enters, let its ink take over instead of showing two equally bright spots. */
+#yi-contact[data-guide='on'] .encounter .line .lit .flare{opacity:calc(.9*var(--hero-guide,1))}
+#yi-contact[data-guide='on'] .encounter .line .lit::before{opacity:calc(.28*var(--hero-guide,1))}
+/* Keep this dense, flat typographic screen crisp: illuminate its real glyphs. */
+#yi-contact[data-guide='on'] #directions [data-ink-guided]{
+ background-image:radial-gradient(ellipse 2.35em 1.28em at var(--ink-x,50%) var(--ink-y,50%),color-mix(in srgb,var(--guide-pink) calc(var(--ink-alpha)*100%),currentColor) 0%,color-mix(in srgb,var(--guide-orange) calc(var(--ink-alpha)*100%),currentColor) 42%,transparent 98%),linear-gradient(currentColor,currentColor);
+ background-repeat:no-repeat;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+#yi-contact[data-guide='on'] #directions [data-ink-guided]::after{display:none;content:none;}
+@media(prefers-reduced-motion:reduce){#yi-contact[data-guide='on'] #directions [data-ink-guided]{background:none;-webkit-text-fill-color:currentColor}}

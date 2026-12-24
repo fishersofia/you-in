@@ -1,0 +1,55 @@
+/* Optional dark art direction. The light site remains available at ?theme=light. */
+.event-art{display:none}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#0b0b0e;--ink:#f7f6f7;--soft:#b6b4c0;--rule:#ffffff24;--iris:#9f8cff;--lime:#dfff79;--mist:#bdaaff;--wash:radial-gradient(ellipse 42% 100% at 80% 75%,#1d6b536b,transparent 90%),radial-gradient(ellipse 45% 95% at 20% 5%,#703eae80,transparent 90%),linear-gradient(120deg,#171429,#231c38 54%,#142a29);--bright-wash:linear-gradient(115deg,#c1fae3,#dfff79 60%,#b5a9ff);background:#0b0b0e;color:#f7f6f7}
+:root[data-theme="dark"] body{background:#0b0b0e;color:var(--ink)}
+:root[data-theme="dark"] ::selection{background:var(--lime);color:#141414}
+:root[data-theme="dark"] :is(a,button,input):focus-visible{outline-color:#dfff79}
+:root[data-theme="dark"] .encounter{background:radial-gradient(ellipse 29% 24% at 51% 76%,#7d9d3922,transparent 95%),radial-gradient(ellipse 31% 31% at 49% 49%,#623da52b,transparent 95%),#08080b;color:#f7f6f7}
+:root[data-theme="dark"] .line .lit{color:#fbfbff}
+:root[data-theme="dark"] .line .lit:before,:root[data-theme="dark"] .echo:before{opacity:.42}
+:root[data-theme="dark"] .sign{color:#f7f6f7;border-color:#eeeeef77;background:#11111944}
+:root[data-theme="dark"] :is(.pill,.next,.swap){background:#dfff79;color:#15151a}
+:root[data-theme="dark"] :is(.pill,.next,.swap):hover{background:#bcedb4;color:#15151a}
+:root[data-theme="dark"] .next .duo img{box-shadow:0 0 0 1.4px #dfff79}
+:root[data-theme="dark"] :is(.story,.topics,#how,.shows,.note){background:#0b0b0e;color:#f7f6f7}
+:root[data-theme="dark"] .note{background:radial-gradient(ellipse 33% 70% at 68% 50%,#49308038,transparent 100%),#0b0b0e}
+:root[data-theme="dark"] :is(.topics h2,.topics-bottom>p,.topics-description,.note .subject){color:#f7f6f7}
+:root[data-theme="dark"] .topics-choices button{background:#19191f;border-color:#e4e0ff49;color:#f7f6f7}
+:root[data-theme="dark"] .topics-choices button:hover{background:#2b2737;color:#fff}
+:root[data-theme="dark"] .topics-choices button[aria-pressed=true]{background:var(--bright-wash);color:#15151a;border-color:transparent}
+:root[data-theme="dark"] :is(.channels a,.access-toggle,.swap,.note .copy,.topics-choices button[aria-pressed=true])::before{background:var(--bright-wash)}
+:root[data-theme="dark"] :is(.swap,.note .copy,.topics-choices button[aria-pressed=true]):is(:hover,:focus-visible){color:#15151a}
+:root[data-theme="dark"] #how details:not([open]) summary:hover{background:#1b1924}
+:root[data-theme="dark"] #how details[open]{background:var(--wash);color:#f7f6f7}
+:root[data-theme="dark"] .benefit a{color:#dfff79}
+:root[data-theme="dark"] .advance>button:hover{background:#dfff79;color:#15151a;border-color:#dfff79}
+:root[data-theme="dark"] .picks .marked{color:#dfff79}
+:root[data-theme="dark"] .picks button:before{background:#ffffff33}
+:root[data-theme="dark"] .picks button[aria-pressed=true]:before{background:#dfff79}
+:root[data-theme="dark"] .outro{background:#0b0b0e}
+:root[data-theme="dark"] .access-toggle{color:#16161a;background:#fff}
+:root[data-theme="dark"] #join{background:var(--wash);color:#f7f6f7;--soft:#d0ceda}
+:root[data-theme="dark"] #request input{border-color:#f7f6f799;color:#fff}
+:root[data-theme="dark"] #request .consent input{accent-color:#dfff79}
+:root[data-theme="dark"] .problem{color:#ffb3c2}
+/* Keep the selected profile composition, but make the information pane smoky glass. */
+:root[data-theme="dark"] #profile::backdrop{background:#090910b5;backdrop-filter:blur(19px)}
+/* Main event artwork: original abstract vector, never in the detachable stub. */
+:root[data-theme="dark"] .ticket{min-height:clamp(380px,33vw,730px)}
+:root[data-theme="dark"] .bill{--art-a:#8471ee;--art-b:#dfff79;--event-glow:#6b4fbe95;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,31%);grid-template-rows:auto auto 1fr auto;align-content:space-between;align-items:center;background:radial-gradient(ellipse 57% 92% at 79% 60%,var(--event-glow),transparent 90%),linear-gradient(135deg,#20192e,#32305b 55%,#143635);color:#fff;border-radius:20px 0 0 20px;gap:clamp(13px,1.5vw,25px);overflow:hidden}
+:root[data-theme="dark"] .bill[data-event="draft"]{--art-a:#8edfcf;--art-b:#dfff79;--event-glow:#347e646f}
+:root[data-theme="dark"] .bill[data-event="studio"]{--art-a:#f8adc9;--art-b:#9c85f5;--event-glow:#9c507d6f}
+:root[data-theme="dark"] .bill[data-event="sound"]{--art-a:#7bd9fc;--art-b:#c2aaff;--event-glow:#3c85b77a}
+:root[data-theme="dark"] .bill[data-event="festival"]{--art-a:#dfff79;--art-b:#ac8bff;--event-glow:#7769b37a}
+:root[data-theme="dark"] .bill .edition{grid-column:1/-1;border-color:#fff4}
+:root[data-theme="dark"] .ticket-brand{grid-area:2/1}
+:root[data-theme="dark"] .bill h2{grid-area:3/1;font-size:min(calc(var(--size)*.66),7.4vw);margin:0;align-self:center;text-wrap:pretty}
+:root[data-theme="dark"] .bill p{grid-area:4/1/-1/-1;max-width:48em;color:#f0edf7}
+:root[data-theme="dark"] .event-art{display:block;grid-area:2/2/4/3;width:100%;height:auto;max-height:100%;align-self:center;filter:drop-shadow(0 10px 24px #15132077)}
+.event-glyph{display:none}.bill[data-event="film"] .event-film,.bill[data-event="draft"] .event-draft,.bill[data-event="studio"] .event-studio,.bill[data-event="sound"] .event-sound,.bill[data-event="festival"] .event-festival{display:block}
+:root[data-theme="dark"] .tear{border-radius:0 20px 20px 0;background:#17171b;color:white;justify-content:center;gap:clamp(20px,4vw,82px);border-color:#fff6}
+:root[data-theme="dark"] .tear .seal{display:none}
+:root[data-theme="dark"] .tear.kept{background:#dfff79;color:#17171b;border-color:#17171b88}
+:root[data-theme="dark"] .tear.kept .stub-hint{color:#38372f}
+:root[data-theme="dark"] .ripping .bill:after{background:linear-gradient(-45deg,#0b0b0e 28%,transparent 29%),linear-gradient(-135deg,#0b0b0e 28%,transparent 29%);background-size:7px 13px}
+@media(max-width:740px){:root[data-theme="dark"] .ticket{min-height:0}:root[data-theme="dark"] .bill{grid-template-columns:minmax(0,1fr) minmax(0,33%);padding:22px 18px;min-height:320px;gap:14px;border-radius:16px 16px 0 0}:root[data-theme="dark"] .bill h2{font-size:calc(var(--size)*.85)}:root[data-theme="dark"] .bill p{font-size:15px}:root[data-theme="dark"] .tear{border-radius:0 0 16px 16px;justify-content:space-between;gap:14px}:root[data-theme="dark"] .tear .bars{width:24%}:root[data-theme="dark"] .ripping .bill:after{background:linear-gradient(-45deg,#0b0b0e 28%,transparent 29%),linear-gradient(45deg,#0b0b0e 28%,transparent 29%);background-size:13px 7px}}

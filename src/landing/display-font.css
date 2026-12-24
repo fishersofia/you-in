@@ -1,0 +1,24 @@
+@font-face {
+  font-family: 'Sofia Display';
+  src: url('./fonts/SofiaSansExtraCondensed.ttf') format('truetype');
+  font-weight: 1 1000;
+  font-style: normal;
+  font-display: swap;
+}
+/* Condensed display typography only; keep body, navigation and identity mark unchanged. */
+:root[data-font='condensed'] :is(.line,.match h2,.storytext h2,.section-head h2,.note h2,.topics h2,.invitation h2,.outro-title,.topics-choices button,.channels a,#how summary,.benefit h3,.bill h2,.identity h2) {
+  font-family: 'Sofia Display', 'Arial Narrow', Arial, sans-serif;
+  font-weight: 680;
+  letter-spacing: -.018em;
+  word-spacing: .025em;
+  -webkit-text-stroke: 0;
+  line-height: .98;
+}
+:root[data-font='condensed'] .line .lit { line-height: .91; letter-spacing: inherit; font-weight: inherit; }
+:root[data-font='condensed'] .match h2 { line-height: .91; }
+:root[data-font='condensed'] :is(.topics-choices button,.channels a,#how summary) { line-height: 1; }
+:root[data-font='condensed'] .identity h2 { letter-spacing: -.012em; }
+@media (min-width: 761px) {
+  :root[data-font='condensed'] .line { font-size: min(8.4vw,13.4svh); }
+  :root[data-font='condensed'] .match h2 { font-size: min(9.3vw,13.3svh); }
+}

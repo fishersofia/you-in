@@ -100,6 +100,8 @@ class Card {
   tex: THREE.CanvasTexture
   base: Float32Array
   k = -1
+  fan = 0
+  leaves: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>[] = []
   hover = 0
   glint = 2
   alpha = 0
@@ -141,6 +143,29 @@ class Card {
       },
     })
     this.mesh = new THREE.Mesh(geo, mat)
+    // Two translucent prints share the portrait's bent geometry, but never its hit area.
+    for (let j = 0; j < 2; j++) {
+      const ink = new THREE.ShaderMaterial({
+        vertexShader: cardVert, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+        uniforms: { tint: mat.uniforms.uBack, opacity: {value: 0}, layer: {value: j} },
+        fragmentShader: `
+          varying vec2 vUv;
+          uniform vec3 tint;
+          uniform float opacity, layer;
+          void main(){
+            vec2 q=abs((vUv-.5)*vec2(.72,1.)) - vec2(.298,.438);
+            float edge=length(max(q,0.))-.062;
+            float a=1.-smoothstep(-.003,.003,edge);
+            vec3 highlight=mix(vec3(.86,1.,.28),vec3(.75,.85,1.),layer);
+            vec3 col=mix(tint,highlight,smoothstep(.04,1.1,vUv.x*.62+vUv.y*.64));
+            gl_FragColor=vec4(col,a*opacity);
+          }`
+      })
+      const leaf = new THREE.Mesh(geo,ink)
+      leaf.renderOrder=-1-j
+      this.mesh.add(leaf)
+      this.leaves.push(leaf)
+    }
     this.mesh.frustumCulled = false
   }
 
@@ -184,6 +209,7 @@ export class Vortex {
   private raf = 0
   private last = 0
   private running = false
+  private paused = false
   private visible = true
   private io: IntersectionObserver
   private ro: ResizeObserver
@@ -275,7 +301,7 @@ export class Vortex {
   setHover(i: number) {
     if (i === this.hovered) return
     this.hovered = i
-    if (i >= 0 && !this.reduced) this.cards[i].glint = -0.4
+    // Keep hover clean: no extra prints or light flashes behind the portrait.
   }
 
   setSlot(el: HTMLElement | null) {
@@ -343,8 +369,13 @@ export class Vortex {
   }
 
   // Render only while the hero is on screen and the tab is visible.
+  setPaused(paused: boolean) {
+    this.paused = paused
+    this.sync()
+  }
+
   private sync = () => {
-    const should = this.visible && document.visibilityState === 'visible'
+    const should = !this.paused && this.visible && document.visibilityState === 'visible'
     if (should && !this.running) {
       this.running = true
       this.last = performance.now()
@@ -565,6 +596,19 @@ export class Vortex {
       u.uHover.value = c.hover
       u.uGlint.value = c.glint
       u.uCore.value.copy(this.core)
+      const amount = 0
+      c.fan += (amount-c.fan)*(1-Math.exp(-dt*10))
+      const spread = reduced ? 0 : c.fan*(1-meet)*(1-ov)
+      for (let j=0;j<c.leaves.length;j++){
+        const leaf=c.leaves[j]
+        leaf.visible=spread>.015
+        if(!leaf.visible)continue
+        const side=j===0?1:-1
+        leaf.position.set(side*.24*spread,.035*spread,-.12*(1+j))
+        leaf.rotation.set(-.08*spread,side*.14*spread,-side*.29*spread)
+        leaf.material.uniforms.opacity.value=c.alpha*.94*Math.min(1,spread*3)
+      }
+      c.mesh.scale.multiplyScalar(1+spread*.075)
       c.mesh.visible = c.alpha > 0.002
       c.mesh.renderOrder = ov > 0.001 ? 5 : meet > .05 && i < 2 ? 2 : 0
       c.mesh.material.depthTest = ov < 0.02 && !(meet > .05 && i < 2)
@@ -580,6 +624,7 @@ export class Vortex {
     this.io.disconnect()
     document.removeEventListener('visibilitychange', this.sync)
     for (const c of this.cards) {
+      for(const leaf of c.leaves) leaf.material.dispose()
       c.mesh.geometry.dispose()
       c.mesh.material.dispose()
       c.tex.dispose()
