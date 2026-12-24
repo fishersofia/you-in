@@ -15,7 +15,6 @@ import './story-motion.css'
 import './scroll-guide.css'
 import './how-deck.css'
 import './accordion-variants.css'
-import './manifesto.css'
 import './final-polish.css'
 import {briefs} from './briefs.js'
 const ids=['nastya','maria','liza','elnur','lina','vasilisa','nastya-sim'];
@@ -206,21 +205,33 @@ function fillProfile(i,idx){
  }
  arrows.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>movePhoto(i?1:-1));
  swipe(pinned,movePhoto);
- // Compact event posters, in a genuine horizontal rail. Each future format is saved locally.
+ // Collectible event tickets. The main sheet and the perforated stub remain separate.
  const eventRail=shows.querySelector('.event-rail');
  const eventKinds=['Кинопоказ','Встреча','Воркшоп','Прослушивание','Фестиваль'];
  const saved=new Set();try{for(const id of JSON.parse(localStorage.getItem('yi:ideas')||'[]'))if(program.some(p=>p.img===id))saved.add(id)}catch{}
  const eventButtons=[];
  program.forEach((entry,i)=>{
-  const card=document.createElement('article');card.className='event-poster';card.dataset.event=entry.img;
+  const card=document.createElement('article');card.className='event-poster event-ticket';card.dataset.event=entry.img;
+  const ticketMain=document.createElement('div');ticketMain.className='event-ticket-main';
+  const top=document.createElement('div');top.className='event-ticket-top';
+  const brand=document.createElement('span');brand.className='event-ticket-brand';brand.textContent='you in?';
   const label=document.createElement('span');label.className='event-kind';label.textContent=eventKinds[i];
+  top.append(brand,label);
   const heading=document.createElement('h3');heading.textContent=entry.head.join(' ');
   const description=document.createElement('p');description.textContent=ru(entry.text);
-  const button=document.createElement('button');button.type='button';button.className='event-save';button.dataset.event=entry.img;
-  button.addEventListener('click',()=>{if(saved.has(entry.img))saved.delete(entry.img);else saved.add(entry.img);try{localStorage.setItem('yi:ideas',JSON.stringify([...saved]));}catch{}syncSavedEvents();});
-  card.append(label,heading,description,button);eventRail.append(card);eventButtons.push(button);
+  ticketMain.append(top,heading,description);
+  const button=document.createElement('button');button.type='button';button.className='event-save event-ticket-stub';button.dataset.event=entry.img;
+  const stubType=document.createElement('span');stubType.className='stub-type';stubType.textContent='offline club';
+  const stubLabel=document.createElement('strong');stubLabel.className='ticket-action';
+  const stubHint=document.createElement('span');stubHint.className='ticket-hint';
+  button.append(stubType,stubLabel,stubHint);
+  button.addEventListener('click',()=>{
+   const keep=saved.has(entry.img);if(keep)saved.delete(entry.img);else saved.add(entry.img);
+   if(!keep&&!reduce.matches){button.getAnimations().forEach(a=>a.cancel());button.animate([{transform:'translate(0,0) rotate(0)'},{transform:innerWidth>740?'translate(13px,0) rotate(3deg)':'translate(0,12px) rotate(1.8deg)',offset:.64},{transform:innerWidth>740?'translateX(5px)':'translateY(4px)'}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'});}
+   try{localStorage.setItem('yi:ideas',JSON.stringify([...saved]));}catch{}syncSavedEvents();});
+  card.append(ticketMain,button);eventRail.append(card);eventButtons.push(button);
  });
- function syncSavedEvents(){eventButtons.forEach((b,i)=>{const keep=saved.has(program[i].img);b.setAttribute('aria-pressed',String(keep));b.textContent=keep?'Сохранено ✓':'Хочу пойти ↗';b.setAttribute('aria-label',(keep?'Убрать из сохранённых: ':'Сохранить идею встречи: ')+program[i].head.join(' '));});shows.querySelector('.saved-count').textContent='Сохранено: '+saved.size+' из '+program.length;}
+ function syncSavedEvents(){eventButtons.forEach((b,i)=>{const keep=saved.has(program[i].img);b.setAttribute('aria-pressed',String(keep));b.closest('.event-ticket').classList.toggle('kept',keep);b.querySelector('.ticket-action').textContent=keep?'Сохранено ✓':'Хочу пойти';b.querySelector('.ticket-hint').textContent=keep?'Убрать из списка':'Оторвать билет ↗';b.setAttribute('aria-label',(keep?'Убрать из сохранённых: ':'Оторвать и сохранить билет: ')+program[i].head.join(' '));});shows.querySelector('.saved-count').textContent='Сохранено: '+saved.size+' из '+program.length;}
  syncSavedEvents();
  let eventDrag=null;
  eventRail.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0||e.target.closest('button'))return;eventDrag={id:e.pointerId,x:e.clientX,l:eventRail.scrollLeft};eventRail.setPointerCapture(e.pointerId);eventRail.classList.add('dragging');});
@@ -702,16 +713,6 @@ bands.forEach((button,i)=>{
    setMessage(i,0);
  };
 });
-// A fixed phrase on white. The gradient shapes are opaque moving covers: uncovered paper reveals the words.
-const manifesto=root.querySelector('#manifesto'),manifestoSurface=manifesto.querySelector('.manifesto-surface');
-let manifestoFrame=0,manifestoManual=false,manifestoLastY=scrollY,manifestoProgress=0;
-function setManifestoProgress(p){manifestoProgress=clamp(p);manifesto.style.setProperty('--reveal',manifestoProgress.toFixed(3));manifestoSurface.setAttribute('aria-pressed',String(manifestoProgress>.96));}
-function setupManifesto(){const pin=!reduce.matches&&innerHeight>=540;manifesto.toggleAttribute('data-pinned',pin);return pin;}
-function moveManifesto(){manifestoFrame=0;const pin=setupManifesto(),y=scrollY;if(Math.abs(y-manifestoLastY)>2){manifestoManual=false;manifesto.classList.remove('manifesto-click');manifestoLastY=y;}if(manifestoManual)return;if(!pin){setManifestoProgress(reduce.matches?1:0);return;}const offset=manifesto.getBoundingClientRect().top,travel=Math.max(1,manifesto.offsetHeight-manifesto.querySelector('.manifesto-panel').offsetHeight);setManifestoProgress(sceneEase(clamp(-offset/travel)));}
-function queueManifesto(){if(!manifestoFrame)manifestoFrame=requestAnimationFrame(moveManifesto);}
-manifestoSurface.addEventListener('click',()=>{manifestoManual=true;manifestoLastY=scrollY;manifesto.classList.add('manifesto-click');setManifestoProgress(manifestoProgress>.5?0:1);});
-window.addEventListener('scroll',queueManifesto,{passive:true});window.addEventListener('resize',queueManifesto);reduce.addEventListener?.('change',queueManifesto);setupManifesto();if(reduce.matches)setManifestoProgress(1);
-
 // Scroll-linked scene transitions, inspired by the pinned cinematic sections in the reference.
 const atlasTitle=atlas.querySelector('h2'),atlasBottom=atlas.querySelector('.topics-bottom');
 const extraScenes=[
