@@ -387,14 +387,14 @@ html:has(dialog[open]){overflow:hidden}
 .ticket-brand span{font:550 clamp(13px,1vw,18px)/1 Manrope,sans-serif;letter-spacing:0}
 .bill h2{font-size:min(calc(var(--size)*.91),10vw);margin-block:auto}
 .bill p{font-size:clamp(16px,1.45vw,27px);max-width:35em}
-.tear{border-radius:0;background:#fff3ec;color:var(--ink);padding:clamp(20px,2.2vw,44px);justify-content:space-between;border-color:#17171966;gap:12px}
+.tear{border-radius:0;background:#17171b;color:#f5f4ed;padding:clamp(20px,2.2vw,44px);justify-content:space-between;border-color:#f5f4ed80;gap:12px}
 .tear .seal{max-width:clamp(62px,9vw,154px);align-self:center}
 .stub-copy{display:flex;flex-direction:column;align-items:center;gap:.65em;text-align:center;width:100%}
 .stub-title{font-size:clamp(17px,1.85vw,34px);line-height:1.07;font-weight:630;letter-spacing:-.04em}
-.detach{background:var(--ink);color:white;font-size:clamp(13px,1.12vw,20px);padding:.8em .9em;white-space:normal;text-align:center}
-.stub-hint{font-size:clamp(12px,.98vw,17px);font-weight:520;color:var(--soft)}
+.detach{background:#dcfc94;color:#131316;font-size:clamp(13px,1.12vw,20px);padding:.8em .9em;white-space:normal;text-align:center}
+.stub-hint{font-size:clamp(12px,.98vw,17px);font-weight:520;color:#c1c1c6}
 .tear .bars{height:clamp(24px,3.2vw,56px);opacity:.75}
-.tear.kept{background:var(--lilac);color:#151518;border-color:#15151880}
+.tear.kept{background:#d9f990;color:#151518;border-color:#15151880}
 .kept .detach{background:#19191c;color:white}
 .kept .stub-hint{color:#32342a}
 .ticket-info{margin:12px var(--side) 0;display:flex;justify-content:space-between;align-items:baseline;gap:1em;font-size:clamp(13px,1.02vw,18px);color:var(--soft)}
@@ -409,7 +409,7 @@ html:has(dialog[open]){overflow:hidden}
  .ticket{grid-template-columns:1fr;min-height:0}
  .bill{padding:22px 18px;min-height:330px;gap:18px}
  .bill h2{font-size:calc(var(--size)*1.24)}
- .tear{padding:18px;flex-direction:row;gap:12px;border-left:0;border-top:1.6px dashed #17171966}
+ .tear{padding:18px;flex-direction:row;gap:12px;border-left:0;border-top:1.6px dashed #f5f4ed80}
  .tear .seal{width:17%;max-width:70px}
  .stub-copy{width:auto;flex:1}
  .stub-title{font-size:20px}
