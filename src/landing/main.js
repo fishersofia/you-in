@@ -608,7 +608,10 @@ function updateStoryScroll(){
  const vh=innerHeight;
  const positions=new Map();
  const staged=innerWidth>740&&vh>=560;
- const scene=clamp((vh*.96-story.getBoundingClientRect().top)/(vh*.96));
+ const storyTop=story.getBoundingClientRect().top;
+ const scene=clamp((vh*.96-storyTop)/(vh*.96));
+ const held=staged?clamp(-storyTop/Math.max(1,story.offsetHeight-vh)):0;
+ story.style.setProperty('--pair-travel',(Math.sin(held*Math.PI)*30).toFixed(2)+'px');
  const phases=[0,.08,.18,.29,.39,.48,.55,.63,.68,.74];
  for(const [index,[el,anchor,delay]] of revealItems.entries()){
   if(!positions.has(anchor))positions.set(anchor,anchor.getBoundingClientRect().top);
@@ -634,6 +637,7 @@ window.addEventListener('scroll',queueStoryScroll,{passive:true});window.addEven
 reduce.addEventListener?.('change',queueStoryScroll);
 updateStoryScroll();
 story.querySelector('.swap').onclick=()=>example((pair+1)%examples.length);
+swipe(weave,delta=>example((pair+delta+examples.length)%examples.length));
 
 const noteTitle=note.querySelector('.message'),copy=note.querySelector('.copy');
 let topicIndex=1,ideaIndex=0,take=0,copying;
@@ -703,6 +707,28 @@ for(const rail of how.querySelectorAll('.scenario-rail')){
 
 const choices=atlas.querySelector('.topics-choices');
 const descriptions=atlas.querySelectorAll('.topics-description');
+const crossings=[
+ {related:1,idea:'Вместе придумать визуальный мир короткого метра.'},
+ {related:3,idea:'Снять клип на ещё не выпущенный трек.'},
+ {related:1,idea:'Собрать образ и снять авторский эдиториал.'},
+ {related:4,idea:'Превратить звучание в движущуюся графику.'},
+ {related:0,idea:'Оживить айдентику в короткой анимации.'},
+ {related:0,idea:'Собрать иллюстрированный зин вместе.'},
+ {related:2,idea:'Придумать визуальную историю о стиле.'}
+];
+const topicCrossing=atlas.querySelector('.topic-crossing'),topicLink=atlas.querySelector('.topic-link');
+function showCrossing(i,animate=true){
+ const match=crossings[i],label=bands[match.related].textContent.trim();
+ atlas.dataset.currentTopic=String(i);
+ topicLink.querySelector('.topic-related').textContent=label;
+ topicCrossing.querySelector('.topic-idea').textContent=ru(match.idea);
+ topicLink.onclick=()=>bands[match.related].click();
+ if(animate&&!reduce.matches){
+  topicCrossing.getAnimations().forEach(a=>a.cancel());
+  topicCrossing.animate([{opacity:.3,transform:'translateX(15px)'},{opacity:1,transform:'none'}],{duration:460,easing:'cubic-bezier(.2,.8,.2,1)'});
+ }
+}
+showCrossing(0,false);
 bands.forEach((button,i)=>{
  button.onclick=()=>{
    if(button.getAttribute('aria-pressed')==='true')return;
@@ -711,6 +737,7 @@ bands.forEach((button,i)=>{
      descriptions[j].setAttribute('aria-hidden',String(j!==i));
    });
    setMessage(i,0);
+   showCrossing(i);
  };
 });
 // Scroll-linked scene transitions, inspired by the pinned cinematic sections in the reference.

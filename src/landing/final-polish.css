@@ -146,3 +146,72 @@
 :root:not([data-theme='dark']) #directions .topics-choices button[aria-pressed='false'][data-topic='2']:is(:hover,:focus-visible),:root:not([data-theme='dark']) #directions .topics-choices button[aria-pressed='false'][data-topic='5']:is(:hover,:focus-visible){background:radial-gradient(ellipse 75% 180% at 42% 50%,#ffc2a5,#d4b7ef 65%,#acbff5);}
 @keyframes button-aura-drift{from{background-position:0% 15%;}to{background-position:100% 85%;}}
 @media(prefers-reduced-motion:no-preference){:root:not([data-theme='dark']) :is(.next,.sign,.swap,.note .copy,.outro .access-toggle,.channels a):is(:hover,:focus-visible){animation:button-aura-drift 2.8s ease-in-out infinite alternate;}}
+
+/* Art direction: intersections, not more decoration. A single luminous colour surface
+   marks a meaningful link between two interests throughout the page. */
+.story{--intersection-surface:radial-gradient(ellipse 82% 148% at 18% 29%,var(--pair-a),transparent 78%),radial-gradient(ellipse 79% 145% at 88% 77%,var(--pair-c),transparent 83%),var(--pair-b);}
+.story .story-connection{width:max-content;max-width:33vw;top:auto;bottom:50%;right:clamp(45px,12vw,225px);gap:8px;z-index:2;transform-origin:left center;}
+.story .story-connection strong{display:block;background:var(--intersection-surface);padding:.38em .65em .4em;color:#141416;border-radius:99px;font-size:clamp(22px,2.9vw,45px);line-height:1.05;letter-spacing:-.035em;white-space:nowrap;}
+.story .story-connection>span{padding-left:.25em;color:#323238;}
+.story .couple b{opacity:.8;}
+.story .person{transition:rotate .55s var(--ease),translate .55s var(--ease);}
+.story .person:hover,.story .person:focus-visible{rotate:0deg;translate:0 -7px;}
+.story .person picture{border-radius:12%;}
+@media(prefers-reduced-motion:no-preference){
+ .story .story-connection strong{background-size:135% 145%;animation:button-aura-drift 5s ease-in-out infinite alternate;}
+ .story .couple:first-child .person{rotate:calc(-4deg + (1 - var(--reveal,1))*-8deg);}
+ .story .couple:nth-child(2) .person{rotate:calc(4deg + (1 - var(--reveal,1))*8deg);}
+}
+@media(max-width:980px){
+ .story .story-connection{max-width:100%;position:relative;bottom:auto;right:auto;top:auto;width:max-content;justify-self:end;}
+ .story .story-connection strong{font-size:clamp(20px,3vw,32px);}
+}
+@media(max-width:740px){.story .story-connection{justify-self:start;gap:6px;align-items:center;}.story .story-connection strong{font-size:20px;padding:.35em .55em;}}
+
+/* Give the directions an actual next discovery: select a related discipline and see a
+   plausible collaboration. The active sticker and its match share their colour. */
+#directions{--topic-accent:radial-gradient(ellipse 74% 190% at 50% 48%,#9cf3a7,#a9d4ee 92%);}
+#directions[data-current-topic='1']{--topic-accent:radial-gradient(ellipse 74% 190% at 50% 48%,#b5f3db,#a5c5f0 92%);}
+#directions[data-current-topic='2']{--topic-accent:radial-gradient(ellipse 74% 190% at 50% 48%,#ffbd94,#d2b7e9 92%);}
+#directions[data-current-topic='3']{--topic-accent:radial-gradient(ellipse 74% 190% at 50% 48%,#dff6a3,#bcb7ee 92%);}
+#directions[data-current-topic='4']{--topic-accent:radial-gradient(ellipse 74% 190% at 50% 48%,#d1c2f7,#b4d5ef 92%);}
+#directions[data-current-topic='5']{--topic-accent:radial-gradient(ellipse 74% 190% at 50% 48%,#f5b9d8,#bcbff1 92%);}
+#directions[data-current-topic='6']{--topic-accent:radial-gradient(ellipse 74% 190% at 50% 48%,#afeaf2,#c9b8ef 92%);}
+#directions .topics-stage{gap:clamp(30px,4.5vw,75px);}
+#directions .topics-bottom{grid-template-columns:minmax(0,.34fr) minmax(0,.97fr) minmax(0,.9fr);gap:clamp(12px,2.1vw,30px);align-items:start;}
+#directions .topics-bottom>p{font-size:clamp(14px,1.15vw,18px);font-weight:600;}
+#directions .topics-description{font-size:clamp(15px,1.35vw,23px);font-weight:400;line-height:1.38;}
+.topic-crossing{display:grid;justify-items:start;gap:9px;min-width:0;}
+.topic-crossing>span{font-size:clamp(13px,1.05vw,17px);color:var(--soft);}
+.topic-link{display:flex;align-items:center;justify-content:space-between;gap:1.5em;padding:.5em .8em;background:var(--topic-accent);border-radius:99px;font-weight:650;line-height:1.2;color:#151518;max-width:100%;text-align:left;font-size:clamp(14px,1.25vw,20px);}
+.topic-link:hover{filter:saturate(1.45);}
+.topic-crossing .topic-idea{font-size:clamp(15px,1.35vw,23px);line-height:1.3;max-width:24em;}
+@media(prefers-reduced-motion:no-preference){
+ :root:not([data-theme='dark']) #directions .topics-choices button{transition:transform .5s var(--ease),background .25s,color .25s,border-color .25s;}
+ :root:not([data-theme='dark']) #directions .topics-choices button:is(:hover,:focus-visible){transform:translateY(-7px) rotate(0deg);z-index:5;}
+ :root:not([data-theme='dark']) #directions .topics-choices button:active{transform:translateY(-2px) rotate(0);}
+}
+@media(max-width:760px){#directions .topics-bottom{grid-template-columns:1fr;gap:10px;}.topic-crossing{margin-top:12px;gap:7px;}#directions .topics-description,.topic-crossing .topic-idea{font-size:16px;}}
+
+/* The accordions explain an actual user journey, with a small typographic sequence.
+   No more nested bubbles: the steps sit directly on the same background. */
+#how .how-deck .scenario-path{grid-column:1/-1;grid-row:4;display:flex;align-items:center;flex-wrap:wrap;gap:clamp(8px,1.25vw,20px);list-style:none;padding:0;margin:clamp(5px,1.1vh,12px) 0 0;font-weight:600;font-size:clamp(13px,1.18vw,18px);line-height:1.25;letter-spacing:-.02em;}
+#how .how-deck .scenario-path li{display:flex;align-items:center;gap:clamp(8px,1.25vw,20px);}
+#how .how-deck .scenario-path li+li::before{content:'↗';font-size:1.2em;font-weight:400;}
+@media(prefers-reduced-motion:no-preference){
+ #how .how-deck details[open] .scenario-path li{animation:scenario-trace .5s var(--ease) both;}
+ #how .how-deck details[open] .scenario-path li:nth-child(2){animation-delay:.15s;}
+ #how .how-deck details[open] .scenario-path li:nth-child(3){animation-delay:.3s;}
+ @keyframes scenario-trace{from{opacity:0;translate:-10px 0}to{opacity:1;translate:none}}
+}
+@media(max-width:740px){#how .how-deck .scenario-path{display:flex;flex-wrap:wrap;font-size:13px;gap:5px 10px;margin-top:5px;}#how .how-deck .scenario-path li{gap:8px;}}
+@media(min-width:981px) and (prefers-reduced-motion:no-preference){
+ .story .couple:first-child{translate:var(--pair-travel,0px) 0;}
+ .story .couple:nth-child(2){translate:calc(-1 * var(--pair-travel,0px)) 0;}
+ .story .story-connection strong{translate:calc(-.65 * var(--pair-travel,0px)) 0;}
+}
+@media(min-width:741px){
+ #how .how-deck .scenario-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;font-size:clamp(14px,1.42vw,22px);max-width:900px;gap:clamp(12px,2vw,26px);}
+ #how .how-deck .scenario-path li{font-weight:550;white-space:normal;}
+}
+@media(max-width:740px){#how .how-deck .scenario-path{font-size:12px;}}
