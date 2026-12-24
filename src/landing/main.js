@@ -165,7 +165,6 @@ function fillProfile(i,idx){
  swipe(pinned,movePhoto);
  const bill=shows.querySelector('.bill'),feature=shows.querySelector('.feature');
  const picks=[...shows.querySelectorAll('.picks button')];
- const paperColors=[['#c0daf7','#ff8ace','#fff05c'],['#e0fa91','#fc89c3','#ff785e'],['#ffb1c6','#98bcff','#9dffca'],['#c8b6ff','#ff7f50','#faf993'],['#96dec2','#faf59a','#f2a7e6']];
  const stub=feature.querySelector('.tear');
  const saved=new Set();
  try{for(const id of JSON.parse(localStorage.getItem('yi:ideas')||'[]'))if(program.some(p=>p.img===id))saved.add(id)}catch{}
@@ -177,7 +176,6 @@ function fillProfile(i,idx){
    updateTicket();
    stamp(stub.querySelector('.seal'),i);
    picks.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
-   ['--paper','--beam','--edge'].forEach((n,j)=>shows.style.setProperty(n,paperColors[i][j]));
    shows.style.setProperty('--size',entry.size+'vw');
    bill.querySelector('.edition span').textContent=picks[i].textContent;
    bill.querySelector('.edition b').textContent='0'+(i+1)+' / 05';
@@ -199,13 +197,6 @@ function fillProfile(i,idx){
      if(picks.includes(e.target))picks[selected].focus({preventScroll:true});
    }
  };
- feature.onpointermove=e=>{
-   if(reduce.matches)return;
-   const r=feature.getBoundingClientRect();
-   feature.style.setProperty('--roll',((e.clientX-r.left)/r.width-.5)*25+'%');
-   feature.style.setProperty('--lift',((e.clientY-r.top)/r.height-.5)*13+'%');
- };
- feature.onpointerleave=()=>{feature.style.removeProperty('--roll');feature.style.removeProperty('--lift')};
 const stage=hero.querySelector('.stage'), names=hero.querySelector('.names');
 const match=hero.querySelector('.match'), letter=hero.querySelector('.letter');
 const covers=[1,1,0,0,0,0,0];
@@ -498,7 +489,6 @@ let pair=0;
 function example(next,animate=true){
  pair=next;
  const e=examples[pair];
- story.style.setProperty('--splash',['#d6fc82','#ffbc9f','#a9ecff'][pair]);
  story.querySelector('.possibility').textContent=ru(e.text);
  people.forEach((person,k)=>{
    const index=k?e.b:e.a,p=profiles[index],cover=covers[index];
@@ -524,7 +514,6 @@ function setMessage(i,j,v=0){
  topicIndex=i;ideaIndex=j;take=v;
  const item=briefs[i][j];
  clearTimeout(copying);copy.textContent='Скопировать';
- note.style.setProperty('--glow',bands[i].style.getPropertyValue('--m'));
  note.querySelector('.subject').textContent=ru(item[0]+' · '+item[1]);
  noteTitle.textContent='«'+ru(item[2+v])+'»';
  if(!reduce.matches)noteTitle.animate([{opacity:.1,translate:'0 12px',filter:'blur(7px)'},{opacity:1,translate:'0 0',filter:'blur(0)'}],{duration:430,easing:'ease-out'});
@@ -548,15 +537,6 @@ root.querySelectorAll('#how details').forEach(item=>item.addEventListener('toggl
  if(item.open && item.getBoundingClientRect().top<0 && item.contains(document.activeElement))
    item.scrollIntoView({block:'start',behavior:smoothScroll()});
 }));
-// Let the moving light follow the pointer inside the selected control.
-for(const button of [...bands,copy]){
- button.addEventListener('pointermove',e=>{
-   if(reduce.matches||e.pointerType==='touch'||button.getAttribute('aria-pressed')==='false')return;
-   const box=button.getBoundingClientRect();
-   button.style.setProperty('--track',((e.clientX-box.left)/box.width-.5)*44+'%');
- });
- button.addEventListener('pointerleave',()=>button.style.removeProperty('--track'));
-}
 const choices=atlas.querySelector('.topics-choices');
 const descriptions=atlas.querySelectorAll('.topics-description');
 bands.forEach((button,i)=>{
