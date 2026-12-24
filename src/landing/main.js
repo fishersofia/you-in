@@ -548,6 +548,15 @@ root.querySelectorAll('#how details').forEach(item=>item.addEventListener('toggl
  if(item.open && item.getBoundingClientRect().top<0 && item.contains(document.activeElement))
    item.scrollIntoView({block:'start',behavior:smoothScroll()});
 }));
+// Let the moving light follow the pointer inside the selected control.
+for(const button of [...bands,copy]){
+ button.addEventListener('pointermove',e=>{
+   if(reduce.matches||e.pointerType==='touch'||button.getAttribute('aria-pressed')==='false')return;
+   const box=button.getBoundingClientRect();
+   button.style.setProperty('--track',((e.clientX-box.left)/box.width-.5)*44+'%');
+ });
+ button.addEventListener('pointerleave',()=>button.style.removeProperty('--track'));
+}
 const choices=atlas.querySelector('.topics-choices');
 const descriptions=atlas.querySelectorAll('.topics-description');
 bands.forEach((button,i)=>{
