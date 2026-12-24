@@ -170,6 +170,7 @@
 <dialog id="profile" aria-labelledby="yi-who">
   <article class="detail">
         <button class="exit" aria-label="Закрыть анкету"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19" stroke="currentColor" stroke-width="1.7"/></svg></button>
+      <div class="profile-cover">
         <div class="snapshot">
           <img alt="" draggable="false">
           <div class="gallery">
@@ -184,9 +185,12 @@
           <div class="links" aria-label="Портфолио и соцсети"></div>
           <p class="metadata"></p>
         </div>
-        <div class="intro"><p class="profile-label">О себе</p><p class="about"></p><dl class="work"></dl></div>
-        <div class="interests-block"><p class="profile-label">Что нас может связать</p><dl class="likes"></dl></div>
-      </article>
+      </div>
+      <div class="profile-body">
+        <div class="intro"><h3 class="profile-label">О себе</h3><p class="about"></p><dl class="work"></dl></div>
+        <div class="interests-block"><h3 class="profile-label">Что нас может связать</h3><dl class="likes"></dl></div>
+      </div>
+  </article>
 </dialog>
 <section id="analytics-consent" class="analytics-consent" aria-label="Настройки аналитики" hidden><div><h2>Cookies и аналитика</h2><p>Разреши Яндекс Метрику, чтобы мы понимали, какие разделы сайта интересны людям. Без твоего согласия счётчик не включается.</p><a href="./privacy.html" target="_blank" rel="noopener">Подробнее</a></div><div class="analytics-actions"><button type="button" data-consent="reject">Не сейчас</button><button type="button" data-consent="accept">Разрешить</button></div></section>
 </body></html>

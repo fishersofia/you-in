@@ -116,11 +116,28 @@ let x=0,y=0,tx=0,ty=0,walk=0,spot=-1,current=-1,page=0,paired=false;
    arrows.hidden=len<2;
    arrows.querySelector('span').textContent=(page+1)+' / '+len;
  }
+const cover=detail.querySelector('.profile-cover');
+const profileColors=[
+ ['#ffa3c6','#9486ff','#ffdb84'],['#92caff','#b786ff','#ffb9cf'],
+ ['#94e7c7','#70bcff','#e1ff86'],['#ffb779','#ff859b','#c6bdff'],
+ ['#c7adff','#ff85c6','#a8f4fc'],['#ffab98','#a08cff','#fff496'],
+ ['#9ee3ff','#81e9b9','#ffa6d8']
+];
+detail.onpointermove=e=>{
+ if(reduce.matches||e.pointerType==='touch')return;
+ const r=detail.getBoundingClientRect();
+ cover.style.setProperty('--dx',((e.clientX-r.left)/r.width-.5)*56+'%');
+ cover.style.setProperty('--dy',((e.clientY-r.top)/r.height-.5)*56+'%');
+};
+function resetGlow(){
+ cover.style.removeProperty('--dx');cover.style.removeProperty('--dy');
+}
+detail.onpointerleave=resetGlow;
 function fillProfile(i,idx){
    const p=profiles[i];if(!p)return;
-
    current=i;
-   detail.style.setProperty('--accent', ['#ffb693','#bcb0ff','#98dbff','#bcc4fc','#ffb0bb','#a3dfcf','#a9ecdb'][i]);
+   resetGlow();
+   ['--accent','--bloom','--light'].forEach((key,n)=>cover.style.setProperty(key,profileColors[i][n]));
    const find=sel=>detail.querySelector(sel);
    find('h2').textContent=p.fullName;
    find('.profession').textContent=p.title;
@@ -129,6 +146,7 @@ function fillProfile(i,idx){
    const work=p.experience&&(p.experience.endsWith('курс')?p.experience:p.experience+' в сфере');
    find('.metadata').textContent=[p.city,age,work].filter(Boolean).map(t=>t.replaceAll(' ','\u00a0')).join(' · ');
    find('.about').textContent=ru(p.text);
+   find('.intro h3').textContent=p.text?'О себе':'Проект и планы';
    const titles=[
      'Подготовка к съёмкам короткого метра',
      'Капсульная коллекция мебели для гостиной',
@@ -136,7 +154,7 @@ function fillProfile(i,idx){
      p.project,p.project,'Лендинг для учебного проекта','Медиапроект и сайт для продажи артефакта'
    ];
    fill(find('.work'),[['Текущий проект',titles[i]],['В поиске',p.openTo]]);
-   fill(find('.likes'),[['Любимая музыка',p.music,'music',p.musicUrl],['Любимая игра',p.game],['Любимый фильм',p.film],['Формат общения',p.format,'comms'],['Интересы',p.interests,'hobbies'],['Знак зодиака',p.zodiac,'sign']]);
+   fill(find('.likes'),[['Любимая музыка',p.music,'music',p.musicUrl],['Любимая игра',p.game],['Любимый фильм',p.film],['Формат общения',p.format,'comms'],['Интересы',p.interests,'hobbies'],['Знак зодиака',p.zodiac,'zodiac']]);
    setPhoto(idx);
  }
  function movePhoto(dir){
