@@ -506,9 +506,14 @@ html:has(dialog[open]){overflow:hidden}
   padding: .23em .53em .25em;
   min-height: 44px;
   max-width: 100%;
-  border: 1.5px solid #171719;
+  border: 1px solid #171719;
   border-radius: 999px;
-  background: #fff;
+  background:
+    radial-gradient(ellipse 42% 125% at 70% 85%, var(--light), transparent 96%),
+    radial-gradient(ellipse 44% 130% at 32% 10%, var(--m), transparent),
+    var(--edge);
+  background-size: 112% 100%;
+  background-position: 50% 50%;
   color: #171719;
   font: inherit;
   font-weight: 500;
@@ -516,15 +521,15 @@ html:has(dialog[open]){overflow:hidden}
   line-height: inherit;
   text-transform: inherit;
   transform: rotate(var(--tilt));
-  transition: background-color .18s ease, color .18s ease;
+  transition: background-position .45s ease, color .18s ease;
 }
-.topics-choices button[data-order="1"] { --tilt: -7deg; --arrival: 185ms; }
-.topics-choices button[data-order="2"] { --tilt: 2deg; --arrival: 90ms; }
-.topics-choices button[data-order="4"] { --tilt: 4deg; --arrival: 115ms; }
-.topics-choices button[data-order="5"] { --tilt: -4deg; --arrival: 280ms; }
-.topics-choices button[data-order="6"] { --tilt: 2deg; --arrival: 45ms; }
-.topics-choices button[data-order="7"] { --tilt: -3deg; --arrival: 220ms; }
-.topics-choices button[data-order="8"] { --tilt: 6deg; --arrival: 315ms; }
+.topics-choices button[data-order="1"] { --edge: #c8bcff; --light: #ffdd93; --tilt: -7deg; --arrival: 185ms; }
+.topics-choices button[data-order="2"] { --edge: #ffbde0; --light: #ffe4ac; --tilt: 2deg; --arrival: 90ms; }
+.topics-choices button[data-order="4"] { --edge: #a7c7ff; --light: #ffd3b9; --tilt: 4deg; --arrival: 115ms; }
+.topics-choices button[data-order="5"] { --edge: #ffbf95; --light: #fff5ad; --tilt: -4deg; --arrival: 280ms; }
+.topics-choices button[data-order="6"] { --edge: #99e6da; --light: #e5f7ff; --tilt: 2deg; --arrival: 45ms; }
+.topics-choices button[data-order="7"] { --edge: #ffc19e; --light: #ffdef0; --tilt: -3deg; --arrival: 220ms; }
+.topics-choices button[data-order="8"] { --edge: #d7baff; --light: #deff92; --tilt: 6deg; --arrival: 315ms; }
 @media (min-width: 761px) {
   /* Same heading role; a wider desktop composition can carry a larger scale. */
   .topics-choices { font-size: min(4.38vw,84px); }
@@ -538,7 +543,7 @@ html:has(dialog[open]){overflow:hidden}
   .topics-row:nth-child(1) { margin-left: 2%; }
   .topics-row:nth-child(2) { margin-left: 8%; }
 }
-.topics-choices button:hover { background: #ececea; z-index: 1; }
+.topics-choices button:hover { background-position: 100% 50%; z-index: 1; }
 .topics-choices button[aria-pressed="true"] { background: #171719; color: #fff; z-index: 2; }
 .topics-choices button:focus-visible { z-index: 3; outline-color: #111; }
 @media (prefers-reduced-motion: no-preference) {
