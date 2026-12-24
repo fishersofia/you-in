@@ -18,7 +18,7 @@ import './accordion-variants.css'
 import './final-polish.css'
 import './acid-palette.css'
 import {briefs} from './briefs.js'
-if(new URLSearchParams(location.search).get('palette')==='acid')document.documentElement.dataset.colorway='acid';
+if(new URLSearchParams(location.search).get('palette')!=='soft')document.documentElement.dataset.colorway='acid';
 const ids=['nastya','maria','liza','elnur','lina','vasilisa','nastya-sim','olga'];
 const profiles=ids.map(id=>{
  const p=WORKS.find(w=>w.brand===({nastya:'Настя',maria:'Мария',liza:'Лиза',elnur:'Эльнур',lina:'Лина',vasilisa:'Василиса','nastya-sim':'Настя Сим',olga:'Ольга'})[id]);
@@ -75,7 +75,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const W=canvas.width,H=canvas.height,frame=ctx.createImageData(W,H);
  const cta=hero.querySelector('.next'),headline=hero.querySelector('.line');
  const overlay=document.querySelector('#profile'), detail=overlay.querySelector('.detail');
- const pinned=detail.querySelector('.snapshot'),portrait=pinned.querySelector('img'),arrows=pinned.querySelector('.gallery');
+ const pinned=detail.querySelector('.snapshot'),portrait=pinned.querySelector('img'),arrows=detail.querySelector('.gallery');
  const wave=new Float32Array(W),curv=new Float32Array(W);
  function paint(t){
    canvas.style.opacity=String(1-(1-blend)**2);
@@ -133,17 +133,34 @@ let x=0,y=0,tx=0,ty=0,walk=0,spot=-1,current=-1,page=0,paired=false;
    portrait.style.setProperty('--crop',crop);
    portrait.style.setProperty('--mobile-crop',mobileCrop[p.img]?.[page]||crop);
    arrows.hidden=len<2;
-   arrows.querySelector('span').textContent='Фото '+(page+1)+' из '+len;
+   arrows.querySelector('.gallery-status').textContent='Фото '+(page+1)+' из '+len;
+   arrows.querySelector('.photo-steps').replaceChildren(...Array.from({length:len},(_,i)=>{const step=document.createElement('i');step.classList.toggle('active',i===page);return step;}));
  }
 
 const concept=new URLSearchParams(location.search).get('profile');
 detail.dataset.look=['press','index'].includes(concept)?concept:'wave';
 detail.classList.toggle('tight',new URLSearchParams(location.search).get('spacing')==='tight');
 const tabs=[...detail.querySelectorAll('.profile-tabs button')];
+let fitFrame=0;
+function queueProfileFit(){cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(fitProfile);}
+function fitProfile(){
+ if(!overlay.open)return;
+ detail.classList.remove('fit-compact','fit-tight','fit-scroll');
+ if(detail.dataset.section==='project'&&!matchMedia('(max-width:740px), (max-height:600px)').matches){
+  detail.dataset.section='about';tabs.forEach((t,i)=>t.setAttribute('aria-pressed',String(i===0)));
+ }
+ // Keep the entire active tab in the available panel at ordinary viewport sizes.
+ const over=()=>profileBody.scrollHeight>profileBody.clientHeight+2;
+ if(over())detail.classList.add('fit-compact');
+ if(over())detail.classList.add('fit-tight');
+ if(over())detail.classList.add('fit-scroll');
+}
+window.addEventListener('resize',queueProfileFit,{passive:true});
 function setSection(index){
- detail.dataset.section=index?'likes':'about';
+ detail.dataset.section=['about','likes','project'][index]||'about';
  tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',String(index===i)));
  profileBody.scrollTop=0;
+ queueProfileFit();
 }
 tabs.forEach((tab,i)=>tab.onclick=()=>setSection(i));
 detail.onpointermove=e=>{
@@ -187,6 +204,7 @@ function fillProfile(i,idx){
    fill(find('.work'),[['Текущий проект',titles[i]||p.project],['В поиске',p.openTo]]);
    fill(find('.likes'),[['Любимая музыка',p.music,'music',p.musicUrl],['Любимая игра',p.game],['Любимые дизайнеры',p.designers],[p.img==='olga'?'Любимое кино':'Любимый фильм',p.film],['Формат общения',p.format,'comms'],['Интересы',p.interests,'hobbies'],['Знак зодиака',p.zodiac,'zodiac']]);
    setPhoto(idx);
+   queueProfileFit();
  }
  function moveProfile(dir){
    if(current<0)return;
@@ -377,6 +395,7 @@ function show(i,trigger=stage){
  const rect=trigger===stage?vx?.bounds(i):trigger.querySelector('img')?.getBoundingClientRect();
  fillProfile(i,covers[i]);
  overlay.showModal();
+ queueProfileFit();
  vx?.setPaused(true);
  overlay.scrollTop=detail.scrollTop=profileBody.scrollTop=0;
  exit.focus({preventScroll:true});
