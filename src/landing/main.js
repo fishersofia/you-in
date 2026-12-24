@@ -217,6 +217,31 @@ for(const el of root.querySelectorAll('.lit')){
   flare.replaceChildren(...Array.from(el.childNodes,n=>n.cloneNode(true)));
   el.append(flare);
 }
+// Only animate the highlighted words that are currently on screen.
+const echoes=[...root.querySelectorAll('.echo')].map((el,i)=>{
+ const palette=palettes[el.dataset.palette];
+ palette.forEach((value,j)=>el.style.setProperty('--tint'+(j+1),value));
+ const spot={el,phase:i*2.1,x:.48,y:.51,until:0};
+ el.closest('h2').addEventListener('pointermove',e=>{
+   if(reduce.matches||e.pointerType==='touch')return;
+   const box=el.getBoundingClientRect();
+   spot.tx=clamp((e.clientX-box.left)/box.width,.17,.83);
+   spot.ty=clamp((e.clientY-box.top)/box.height,.32,.68);
+   spot.until=performance.now()+1200;
+ });
+ return spot;
+});
+function moveEchoes(ts,dt){
+ for(const spot of echoes){
+   if(!spot.visible)continue;
+   const phase=walk*.71+spot.phase,follow=ts<spot.until;
+   const ease=1-Math.exp(-dt*6);
+   spot.x=mix(spot.x,follow?spot.tx:.5+.25*sin(phase),ease);
+   spot.y=mix(spot.y,follow?spot.ty:.5+.07*cos(phase*1.6),ease);
+   spot.el.style.setProperty('--px',spot.x*100+'%');
+   spot.el.style.setProperty('--py',spot.y*100+'%');
+ }
+}
 const sheets=profiles.map(p=>drawCard(p,null,0));
 const maxStep=profiles.length-1;
 const track=hero.parentElement;
@@ -390,15 +415,18 @@ const io=new IntersectionObserver(entries=>{
    if(e.target===hero)active=e.isIntersecting;
 
    if(e.target===story)hasStory=e.isIntersecting;
+   const echo=echoes.find(spot=>spot.el===e.target);
+   if(echo)echo.visible=e.isIntersecting;
 
  }
 });
-[hero,story].forEach(el=>io.observe(el));
+[hero,story,...echoes.map(spot=>spot.el)].forEach(el=>io.observe(el));
 function draw(ts){
  requestAnimationFrame(draw);
  if(document.hidden||ts-last<15)return;
  const dt=min(70,ts-last)*.001;last=ts;
  if(!reduce.matches)walk+=dt;
+ if(!reduce.matches&&current<0)moveEchoes(ts,dt);
  if(active&&current<0){
    if(!vx)fallback(dt);
    x=mix(x,tx,.085);y=mix(y,ty,.085);
