@@ -17,6 +17,7 @@ import './how-deck.css'
 import './accordion-variants.css'
 import './final-polish.css'
 import './acid-palette.css'
+import './foil-tickets.css'
 import {briefs} from './briefs.js'
 if(new URLSearchParams(location.search).get('palette')!=='soft')document.documentElement.dataset.colorway='acid';
 const ids=['nastya','maria','liza','elnur','lina','vasilisa','nastya-sim','olga'];
@@ -30,11 +31,11 @@ const [hero,story,atlas,note,shows]=['.encounter','.story','.atlas','.note','.sh
 const bands=[...atlas.querySelectorAll('[data-topic]')].sort((a,b)=>a.dataset.topic-b.dataset.topic);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const program=[
-   {img:'film',head:['Титры?','Не конец.'],text:'Смотрим короткий метр с автором, потом выбираем кадр, который зацепил. Не обязательно быть режиссёром, чтобы поговорить о кино.'},
-   {img:'draft',head:['Не финальная','версия'],text:'Приноси то, что ещё не готово: эскиз, первую сборку или обложку. Вместо общего «нравится?» обсудим один конкретный вопрос.'},
-   {img:'studio',head:['Два цвета,','один принт'],text:'Печатаем постер вдвоём: один цвет твой, второй чужой. Забираешь экземпляр, которого больше ни у кого нет.'},
-   {img:'sound',head:['Демо','на повторе'],text:'Слушаем по минуте незаконченных треков. Если слышишь, что туда хочется добавить, это повод познакомиться.'},
-   {img:'festival',head:['Без плана','на вечер'],text:'Днём идём на выставку, вечером слушаем музыку. По дороге можно обменяться скетчами, контактами и идеями.'}
+   {img:'film',head:['После','титров'],text:'Смотрим короткий метр и остаёмся на разговор. Обсудим, почему один кадр запомнился сильнее остальных, и услышим, как его увидел кто-то другой.',agenda:'Показ / обсуждение / знакомство',take:'Любимый кадр или фильм',who:'Кино, фото, дизайн',kind:'Кинопоказ',note:'Не обязательно быть режиссёром.'},
+   {img:'draft',head:['Не на','оценку'],text:'Встреча для работ, которые ещё не готовы. Принеси эскиз, первую сборку или сомнительную идею. Вместе разберём, что работает, а что хочется попробовать иначе.',agenda:'Эскизы / вопросы / обратная связь',take:'Незаконченная работа',who:'Любое направление',kind:'Разбор черновиков',note:'Без оценок. Только честный взгляд.'},
+   {img:'studio',head:['Тираж','на двоих'],text:'Создаём постеры в парах: одна идея, два разных визуальных языка. Смешиваем формы и цвета, печатаем маленький тираж и меняемся экземплярами.',agenda:'Пары / печать / обмен тиражами',take:'Референс или набросок',who:'Графика, иллюстрация, фото',kind:'Воркшоп',note:'Один экземпляр останется у тебя.'},
+   {img:'sound',head:['Демо','до релиза'],text:'Слушаем незавершённые треки и обсуждаем, какой образ возникает. Возможно, из одного звука вырастет совместный клип, обложка или новая версия песни.',agenda:'Демо / визуальные ассоциации / идеи',take:'Демо или любимый трек',who:'Музыка, motion, кино',kind:'Слушательская сессия',note:'Слушать тоже можно просто так.'},
+   {img:'festival',head:['Встречаемся','у входа'],text:'Выбираем выставку, идём вместе и сравниваем впечатления. После можно продолжить разговор за кофе, обменяться находками или придумать что-нибудь своё.',agenda:'Выставка / впечатления / кофе',take:'Любопытство',who:'Все, кому интересно искусство',kind:'Выход в город',note:'Приходи, даже если никого не знаешь.'}
  ];
  root.querySelectorAll('button:not([type])').forEach(el=>el.type='button');
  root.lang='ru';
@@ -227,7 +228,8 @@ function fillProfile(i,idx){
  swipe(pinned,movePhoto);
  // Collectible event tickets. The main sheet and the perforated stub remain separate.
  const eventRail=shows.querySelector('.event-rail');
- const eventKinds=['Кинопоказ','Встреча','Воркшоп','Прослушивание','Фестиваль'];
+ const foilTickets=new URLSearchParams(location.search).get('tickets')!=='classic';
+ if(foilTickets)eventRail.dataset.ticketStyle='foil';
  const saved=new Set();try{for(const id of JSON.parse(localStorage.getItem('yi:ideas')||'[]'))if(program.some(p=>p.img===id))saved.add(id)}catch{}
  const eventButtons=[];
  program.forEach((entry,i)=>{
@@ -235,19 +237,27 @@ function fillProfile(i,idx){
   const ticketMain=document.createElement('div');ticketMain.className='event-ticket-main';
   const top=document.createElement('div');top.className='event-ticket-top';
   const brand=document.createElement('span');brand.className='event-ticket-brand';brand.textContent='you in?';
-  const label=document.createElement('span');label.className='event-kind';label.textContent=eventKinds[i];
+  const label=document.createElement('span');label.className='event-kind';label.textContent=entry.kind;
   top.append(brand,label);
   const heading=document.createElement('h3');heading.textContent=entry.head.join(' ');
   const description=document.createElement('p');description.textContent=ru(entry.text);
   ticketMain.append(top,heading,description);
+  if(foilTickets){
+   const code=document.createElement('span');code.className='event-format-code';code.textContent='MEET / '+String(i+1).padStart(2,'0');
+   const agenda=document.createElement('div');agenda.className='event-ticket-agenda';const agendaLabel=document.createElement('span'),agendaText=document.createElement('strong');agendaLabel.textContent='В программе';agendaText.textContent=ru(entry.agenda);agenda.append(agendaLabel,agendaText);
+   const meta=document.createElement('dl');meta.className='event-ticket-meta';
+   for(const [name,value] of [['С собой',entry.take],['Кому',entry.who]]){const row=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=ru(value);row.append(dt,dd);meta.append(row);}
+   const note=document.createElement('p');note.className='event-ticket-note';note.textContent=ru(entry.note);
+   ticketMain.append(agenda,meta,note);top.append(code);
+  }
   const button=document.createElement('button');button.type='button';button.className='event-save event-ticket-stub';button.dataset.event=entry.img;
-  const stubType=document.createElement('span');stubType.className='stub-type';stubType.textContent='offline club';
+  const stubType=document.createElement('span');stubType.className='stub-type';stubType.textContent=foilTickets?'YOU IN? / OFFLINE':'offline club';
   const stubLabel=document.createElement('strong');stubLabel.className='ticket-action';
   const stubHint=document.createElement('span');stubHint.className='ticket-hint';
   button.append(stubType,stubLabel,stubHint);
   button.addEventListener('click',()=>{
    const keep=saved.has(entry.img);if(keep)saved.delete(entry.img);else saved.add(entry.img);
-   if(!keep&&!reduce.matches){button.getAnimations().forEach(a=>a.cancel());button.animate([{transform:'translate(0,0) rotate(0)'},{transform:innerWidth>740?'translate(13px,0) rotate(3deg)':'translate(0,12px) rotate(1.8deg)',offset:.64},{transform:innerWidth>740?'translateX(5px)':'translateY(4px)'}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'});}
+   if(!keep&&!reduce.matches){button.getAnimations().forEach(a=>a.cancel());button.animate([{transform:'translate(0,0) rotate(0)'},{transform:innerWidth>740&&!foilTickets?'translate(13px,0) rotate(3deg)':'translate(0,12px) rotate(1.8deg)',offset:.64},{transform:innerWidth>740&&!foilTickets?'translateX(5px)':'translateY(4px)'}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'});}
    try{localStorage.setItem('yi:ideas',JSON.stringify([...saved]));}catch{}syncSavedEvents();});
   card.append(ticketMain,button);eventRail.append(card);eventButtons.push(button);
  });

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 420" preserveAspectRatio="none">
+ <defs><mask id="cut"><rect width="360" height="420" rx="18" fill="white"/>
+ <g fill="black"><circle cx="48" cy="0" r="11"/><circle cx="92" cy="0" r="11"/><circle cx="136" cy="0" r="11"/><circle cx="180" cy="0" r="11"/><circle cx="224" cy="0" r="11"/><circle cx="268" cy="0" r="11"/><circle cx="312" cy="0" r="11"/><circle cx="0" cy="103" r="12"/><circle cx="360" cy="103" r="12"/><circle cx="0" cy="420" r="12"/><circle cx="360" cy="420" r="12"/></g>
+ </mask></defs><rect width="360" height="420" fill="white" mask="url(#cut)"/>
+</svg>
