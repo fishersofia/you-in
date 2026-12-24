@@ -104,3 +104,27 @@
  .event-ticket-stub .stub-type{display:none;}.event-ticket-stub .ticket-action{font-size:19px;}.event-ticket-stub .ticket-hint{font-size:12px;}
  .event-ticket-stub:hover,.event-ticket.kept .event-ticket-stub{translate:0 4px;}
 }
+/* Final scale: the accordion fills a desktop screen, while body content remains proportionate. */
+@media(min-width:741px) and (min-height:670px){
+ #how[data-scroll-deck]{--how-panel-height:100svh;}
+ #how[data-variant='3'] .how-deck .benefit{padding-block:clamp(20px,3.4svh,40px);column-gap:6vw;}
+ #how .how-deck summary,#how .how-deck details[open] summary,#how .how-deck details:not([open]) summary{min-height:clamp(59px,9.8svh,88px);font-size:clamp(29px,3.4vw,54px);}
+ #how .how-deck .benefit h3{font-size:clamp(28px,3.35vw,53px);}
+ #how .how-deck .interest-duo>p{font-size:clamp(27px,3vw,48px);}
+ #how .how-deck .benefit>p{font-size:clamp(17px,1.65vw,26px);}
+}
+/* Each ticket gets a distinct, high-contrast print palette. Plain white paper stubs stay uncoloured. */
+.event-poster[data-event='film'] {--e-core:#d7ff23;--e-left:#a8f64c;--e-right:#29d7ea;--e-deep:#75d1f5;--e-text:#111314;}
+.event-poster[data-event='draft'] {--e-core:#a215a0;--e-left:#cc2474;--e-right:#4727a4;--e-deep:#34146f;--e-text:#fff;}
+.event-poster[data-event='studio'] {--e-core:#004eef;--e-left:#2c3fc5;--e-right:#0094cf;--e-deep:#1243b4;--e-text:#fff;}
+.event-poster[data-event='sound'] {--e-core:#f8ff36;--e-left:#ffe35b;--e-right:#ff914d;--e-deep:#ffb198;--e-text:#181414;}
+.event-poster[data-event='festival'] {--e-core:#ff72bc;--e-left:#f5a4e8;--e-right:#75eaff;--e-deep:#b5b6fb;--e-text:#171419;}
+.event-ticket-main{color:var(--e-text);background:radial-gradient(ellipse 76% 90% at 18% 15%,var(--e-core) 0%,var(--e-left) 38%,transparent 92%),radial-gradient(ellipse 66% 100% at 100% 75%,var(--e-right) 0%,transparent 100%),var(--e-deep);}
+.event-ticket-stub{background:#fff;color:#141416;border:1px solid #1515181c;border-left:1.5px dashed #1717198c;}
+.event-ticket-stub:hover{background:#f3f3f3;}
+.event-ticket.kept .event-ticket-stub{background:#151518;color:white;border-color:#151518;}
+.event-ticket-stub .stub-type{color:inherit;opacity:.62;}
+.event-ticket-main h3{font-size:clamp(45px,5.65vw,92px);max-width:12em;}
+/* Restore the original third footer capsule's generous proportions; its copy was unchanged. */
+.outro-copy{min-height:clamp(92px,10.6vw,190px);font-size:clamp(17px,1.85vw,29px);padding:1em 8%;}
+@media(max-width:740px){.event-ticket-stub{border:1px solid #1515181c;border-top:1px dashed #1717198c;}.event-ticket-main h3{font-size:clamp(39px,10.3vw,52px);}.outro-copy{font-size:15px;min-height:84px;padding:14px 6%;}}
