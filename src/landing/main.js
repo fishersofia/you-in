@@ -14,7 +14,7 @@ const profiles=ids.map(id=>{
 const assets={'nastya-portrait':profiles[0].photos[1],'maria-second':profiles[1].photos[1]};
 const root=document.getElementById('yi-contact');
 const [hero,story,atlas,note,shows]=['.encounter','.story','.atlas','.note','.shows'].map(key=>root.querySelector(key));
-const bands=[...atlas.querySelectorAll('.orb')];
+const bands=[...atlas.querySelectorAll('[data-topic]')].sort((a,b)=>a.dataset.topic-b.dataset.topic);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const program=[
    {img:'film',head:['После','титров'],size:9.55,text:'Смотрим короткий метр вместе с режиссёром. Выбираем по одному кадру, к которому хочется вернуться. С них и начинаем разговор.'},
@@ -206,9 +206,9 @@ const setStep=(i,mode='instant')=>window.scrollTo({top:clamp(i,0,maxStep)/maxSte
 const smoothScroll=()=>reduce.matches?'instant':'smooth';
 let vx, goal=getStep(), currentStep=goal, lead=0, drag=null, over=false, syncTimer=0, pointerPos=0;
 let active=true, hasStory=false,lastFocus=stage;
-let cx=.55,cy=.48,colors=palettes[0].map(rgb),bend=0;
+let cx=.55,cy=.48,colors=palettes[0].map(rgb);
 
-let hasAtlas=false,aim=0;
+
 
 function onFrame(n){
  currentStep=n;
@@ -370,10 +370,10 @@ const io=new IntersectionObserver(entries=>{
    if(e.target===hero)active=e.isIntersecting;
 
    if(e.target===story)hasStory=e.isIntersecting;
-   if(e.target===atlas)hasAtlas=e.isIntersecting;
+
  }
 });
-[hero,story,atlas].forEach(el=>io.observe(el));
+[hero,story].forEach(el=>io.observe(el));
 function draw(ts){
  requestAnimationFrame(draw);
  if(document.hidden||ts-last<15)return;
@@ -402,10 +402,6 @@ function draw(ts){
    });
  }
 
- if(hasAtlas&&!reduce.matches){
-   bend=mix(bend,aim,.09);
-   bands.forEach((el,i)=>el.style.setProperty('--shift',(bend*36+sin(walk*.66+i*.63)*13)+'%'));
- }
  if(hasStory&&current<0&&!reduce.matches){
    const box=weave.getBoundingClientRect();
    const pos=reduce.matches?.5:clamp((innerHeight-box.top)/(innerHeight+box.height));
@@ -462,11 +458,11 @@ function setMessage(i,j,v=0){
  const item=briefs[i][j];
  clearTimeout(copying);copy.textContent='Скопировать';
  note.style.setProperty('--glow',bands[i].style.getPropertyValue('--m'));
- note.querySelector('.subject').textContent='В ответ на «'+item[0]+'»';
+ note.querySelector('.subject').textContent=ru(item[0]+' · '+item[1]);
  noteTitle.textContent='«'+ru(item[2+v])+'»';
  if(!reduce.matches)noteTitle.animate([{opacity:.1,translate:'0 12px',filter:'blur(7px)'},{opacity:1,translate:'0 0',filter:'blur(0)'}],{duration:430,easing:'ease-out'});
 }
-note.querySelector('.shuffle').onclick=()=>setMessage(topicIndex,ideaIndex,1-take);
+note.querySelector('.shuffle').onclick=()=>setMessage(topicIndex,(ideaIndex+take)%briefs[topicIndex].length,1-take);
 copy.onclick=async()=>{
  try{
    await navigator.clipboard.writeText(noteTitle.textContent.slice(1,-1).replaceAll('\u00a0',' '));
@@ -478,94 +474,29 @@ copy.onclick=async()=>{
  }
  clearTimeout(copying);copying=setTimeout(()=>copy.textContent='Скопировать',2400);
 };
-setMessage(1,0);
+setMessage(0,0);
 
 // Keep the newly opened heading visible when the previous answer collapses.
 root.querySelectorAll('#how details').forEach(item=>item.addEventListener('toggle',()=>{
  if(item.open && item.getBoundingClientRect().top<0 && item.contains(document.activeElement))
    item.scrollIntoView({block:'start',behavior:smoothScroll()});
 }));
-// Each discipline keeps its own position in the horizontal rail.
-atlas.onpointermove=e=>{const r=atlas.getBoundingClientRect();aim=(e.clientX-r.left)/r.width-.5};
-atlas.onpointerleave=()=>aim=0;
+const choices=atlas.querySelector('.topics-choices');
+const descriptions=atlas.querySelectorAll('.topics-description');
 bands.forEach((button,i)=>{
- const panel=document.getElementById(button.getAttribute('aria-controls'));
- const strip=panel.querySelector('.strip');
- const stepper=panel.querySelector('output');
- const [prev,next]=panel.querySelectorAll('.rail-tools button');
- const original=strip.querySelector('p').textContent;
- const open=()=>!panel.hidden;
- let index=0,pan=null,cancel=false;
- const slides=briefs[i].map(([title,description],j)=>{
-   const slide=document.createElement('article');
-   slide.className='brief';
-   const content=document.createElement('div');content.className='brief-copy';
-   const h=document.createElement('h4');h.textContent=title;
-   const p=document.createElement('p');p.textContent=ru(description||original);
-   const reply=document.createElement('a');reply.href='#message';reply.textContent='Как ответить';
-   reply.onclick=ev=>{
-     if(cancel){ev.preventDefault();return}
-     setMessage(i,j);
-   };
-   content.append(h,p,reply);slide.append(content);
-   return slide;
- });
- strip.replaceChildren(...slides);
- const paintIndex=()=>{
-   prev.disabled=index===0;next.disabled=index===slides.length-1;
-   stepper.textContent=(index+1)+' / '+slides.length;
- };
- const stepWidth=()=>slides[1].offsetLeft-slides[0].offsetLeft;
- const jump=(n,instant=false)=>{
-   index=clamp(n,0,slides.length-1);
-   strip.scrollTo({left:index*stepWidth(),behavior:instant?'instant':smoothScroll()});
-   paintIndex();if(open())setMessage(i,index);
- };
- paintIndex();
  button.onclick=()=>{
-   if(open())return;
-   bands.forEach(b=>{
-     b.setAttribute('aria-pressed',String(b===button));
-     document.getElementById(b.getAttribute('aria-controls')).hidden=b!==button;
+   if(button.getAttribute('aria-pressed')==='true')return;
+   bands.forEach((b,j)=>{
+     b.setAttribute('aria-pressed',String(j===i));
+     descriptions[j].setAttribute('aria-hidden',String(j!==i));
    });
-   jump(index,true);
-   if(!reduce.matches)panel.animate([{opacity:.4,translate:'0 9px'},{opacity:1,translate:'0 0'}],{duration:280});
+   setMessage(i,0);
  };
- prev.onclick=()=>jump(index-1);
- next.onclick=()=>jump(index+1);
- strip.onkeydown=e=>{
-   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();jump(index+(e.key==='ArrowLeft'?-1:1))}
- };
- strip.onscroll=()=>{
-   if(!open()||pan||stepWidth()<1)return;
-   const current=clamp(Math.round(strip.scrollLeft/stepWidth()),0,slides.length-1);
-   if(current!==index){
-     index=current;paintIndex();if(open())setMessage(i,index);
-   }
- };
- strip.onpointerdown=e=>{
-   if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('a'))return;
-   pan={x:e.clientX,start:strip.scrollLeft,base:index};
-   strip.classList.add('dragging');strip.setPointerCapture(e.pointerId);
- };
- strip.onpointermove=e=>{
-   if(!pan)return;
-   strip.scrollLeft=pan.start+pan.x-e.clientX;
- };
- const release=e=>{
-   if(!pan)return;
-   const delta=pan.x-e.clientX,base=pan.base;pan=null;
-   strip.classList.remove('dragging');
-   cancel=Math.abs(delta)>5;setTimeout(()=>cancel=false,80);
-   jump(base+(Math.abs(delta)>35?Math.sign(delta):0));
- };
- strip.onpointerup=release;
- strip.onpointercancel=()=>{pan=null;strip.classList.remove('dragging')};
- let width=strip.clientWidth;
- new ResizeObserver(()=>{
-   if(width!==strip.clientWidth){width=strip.clientWidth;if(open())jump(index,true)}
- }).observe(strip);
 });
+new IntersectionObserver(([entry])=>{
+ if(entry.intersectionRatio>=.5)choices.setAttribute('data-arrived','');
+ else if(!entry.isIntersecting)choices.removeAttribute('data-arrived');
+},{threshold:[0,.5]}).observe(choices);
 
 // Tearing a ticket only bookmarks that format on this device.
 function updateTicket(){

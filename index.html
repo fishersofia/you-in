@@ -47,65 +47,38 @@
     </div>
   </section>
 
-  <section id="directions" class="atlas" aria-labelledby="index-title">
-    <div class="section-head"><h2 id="index-title">Направления</h2><p>Выбери сферу и полистай идеи для проектов.</p></div>
-    <div class="orbits" role="group" aria-labelledby="index-title">
-      <button type="button" class="orb" style="--base:#becfeb;--m:#ff9ace;--inner:#ff5929;--cent:#ffe166" id="band0" aria-pressed="false" aria-controls="rail0">Дизайн</button>
-      <button type="button" class="orb" style="--base:#e2f795;--m:#f4b1dc;--inner:#fc8056;--cent:#ffe99c" id="band1" aria-pressed="true" aria-controls="rail1">Кино и фото</button>
-      <button type="button" class="orb" style="--base:#ffa7c2;--m:#ff693f;--inner:#daec92;--cent:#acfafe" id="band2" aria-pressed="false" aria-controls="rail2">Мода</button>
-      <button type="button" class="orb" style="--base:#85cbb3;--m:#9dbefe;--inner:#f6fcad;--cent:#fffef5" id="band3" aria-pressed="false" aria-controls="rail3">Музыка и звук</button>
-      <button type="button" class="orb" style="--base:#e6c8ff;--m:#87d5f6;--inner:#8bd798;--cent:#eeff8c" id="band4" aria-pressed="false" aria-controls="rail4">3D и моушн</button>
-      <button type="button" class="orb" style="--base:#ff9e61;--m:#f99cca;--inner:#c6bbff;--cent:#f9f8ae" id="band5" aria-pressed="false" aria-controls="rail5">Иллюстрация</button>
-      <button type="button" class="orb" style="--base:#f9c1ba;--m:#c2b2eb;--inner:#fc5c5a;--cent:#ffbf86" id="band6" aria-pressed="false" aria-controls="rail6">Блогинг</button>
-    </div>
-    <div class="ideas" id="rail0" role="region" aria-labelledby="band0" style="--base:#becfeb;--m:#ff9ace;--inner:#ff5929;--cent:#ffe166" hidden>
-      <h3>Графические, веб- и промышленные дизайнеры</h3>
-      <div class="strip" tabindex="0" aria-label="Идеи для проектов">
-            <article class="brief"><p>Делаю обложку для дебютного сингла. Есть две версии, и музыкантам нравятся обе. Хочу показать их тому, кто ещё не слышал трек. Какую музыку ты ждёшь за каждой из них?</p></article>
+  <section id="directions" class="atlas topics" aria-labelledby="topics-title">
+    <div class="topics-layout">
+      <div class="topics-stage">
+        <h2 id="topics-title">Кого здесь можно встретить</h2>
+        <div class="topics-choices" role="group" aria-label="Выбери направление">
+          <div class="topics-row">
+            <button type="button" data-order="1" data-topic="0" style="--m:#ff9ace" aria-pressed="true" aria-controls="topic-description">Design</button>
+            <button type="button" data-order="2" data-topic="2" style="--m:#ff693f" aria-pressed="false" aria-controls="topic-description">Fashion</button>
+            <button type="button" data-order="7" data-topic="6" style="--m:#c2b2eb" aria-pressed="false" aria-controls="topic-description">Blogging</button>
           </div>
-          <div class="rail-tools"><button type="button" aria-label="Предыдущая идея">←</button><output aria-live="polite"></output><button type="button" aria-label="Следующая идея">→</button></div>
-    </div>
-    <div class="ideas" id="rail1" role="region" aria-labelledby="band1" style="--base:#e2f795;--m:#f4b1dc;--inner:#fc8056;--cent:#ffe99c">
-      <h3>Режиссёры, фотографы, операторы и монтажёры</h3>
-      <div class="strip" tabindex="0" aria-label="Идеи для проектов">
-            <article class="brief"><p>Ищу кухню, в которой до сих пор 2007 год. В финале короткого метра героиня возвращается домой и видит, что с тех пор поменялись только шторы. Узнаёшь свою кухню? Покажи один кадр.</p></article>
+          <div class="topics-row">
+            <button type="button" data-order="4" data-topic="1" style="--m:#f4b1dc" aria-pressed="false" aria-controls="topic-description">Film & Photo</button>
+            <button type="button" data-order="5" data-topic="5" style="--m:#f99cca" aria-pressed="false" aria-controls="topic-description">Illustration</button>
           </div>
-          <div class="rail-tools"><button type="button" aria-label="Предыдущая идея">←</button><output aria-live="polite"></output><button type="button" aria-label="Следующая идея">→</button></div>
-    </div>
-    <div class="ideas" id="rail2" role="region" aria-labelledby="band2" style="--base:#ffa7c2;--m:#ff693f;--inner:#daec92;--cent:#acfafe" hidden>
-      <h3>Стилисты, дизайнеры одежды и костюмеры</h3>
-      <div class="strip" tabindex="0" aria-label="Идеи для проектов">
-            <article class="brief"><p>Собираю лукбук из вещей, которые друзья оставили друг у друга. На одной бирке будет имя владельца, на другой — история, как вещь там оказалась. Что у тебя в шкафу давно пора вернуть?</p></article>
+          <div class="topics-row">
+            <button type="button" data-order="6" data-topic="3" style="--m:#9dbefe" aria-pressed="false" aria-controls="topic-description">Music & Sound</button>
+            <button type="button" data-order="8" data-topic="4" style="--m:#87d5f6" aria-pressed="false" aria-controls="topic-description">3D & Motion</button>
           </div>
-          <div class="rail-tools"><button type="button" aria-label="Предыдущая идея">←</button><output aria-live="polite"></output><button type="button" aria-label="Следующая идея">→</button></div>
-    </div>
-    <div class="ideas" id="rail3" role="region" aria-labelledby="band3" style="--base:#85cbb3;--m:#9dbefe;--inner:#f6fcad;--cent:#fffef5" hidden>
-      <h3>Музыканты, продюсеры и звукорежиссёры</h3>
-      <div class="strip" tabindex="0" aria-label="Идеи для проектов">
-            <article class="brief"><p>Записываю город в пять утра. У меня под окном в это время заводится первый трамвай. Хочу собрать из таких звуков трек длиной в одну остановку. Запишешь десять секунд из своего окна?</p></article>
+        </div>
+        <div class="topics-bottom">
+          <p>Что можно делать</p>
+          <div id="topic-description" aria-live="polite">
+            <p class="topics-description" aria-hidden="false">Айдентика, интерфейсы, иллюстрация и 3D. Найди человека, с которым можно обсудить черновик, обменяться референсами или придумать новый проект.</p>
+            <p class="topics-description" aria-hidden="true">От первой раскадровки до финального монтажа. Знакомься с людьми, которые снимают, фотографируют и рассказывают истории через изображение.</p>
+            <p class="topics-description" aria-hidden="true">Стилисты, модели, фотографы и дизайнеры одежды. Собирайте команды для съёмок, делитесь находками и экспериментируйте вместе.</p>
+            <p class="topics-description" aria-hidden="true">Музыканты, саунд-дизайнеры и продюсеры. Обменивайтесь демками, ищите единомышленников и создавайте вместе то, что хочется услышать.</p>
+            <p class="topics-description" aria-hidden="true">Экспериментируй с движением, формой и светом, обменивайся опытом и находи участников для совместных работ.</p>
+            <p class="topics-description" aria-hidden="true">Обсуждай скетчи, находи новые визуальные приёмы и знакомься с людьми, которые тоже любят рисовать.</p>
+            <p class="topics-description" aria-hidden="true">Найди людей, которые ведут свои каналы, снимают видео и хотят вместе развивать авторские проекты.</p>
           </div>
-          <div class="rail-tools"><button type="button" aria-label="Предыдущая идея">←</button><output aria-live="polite"></output><button type="button" aria-label="Следующая идея">→</button></div>
-    </div>
-    <div class="ideas" id="rail4" role="region" aria-labelledby="band4" style="--base:#e6c8ff;--m:#87d5f6;--inner:#8bd798;--cent:#eeff8c" hidden>
-      <h3>3D-художники, аниматоры и моушн-дизайнеры</h3>
-      <div class="strip" tabindex="0" aria-label="Идеи для проектов">
-            <article class="brief"><p>В моей заставке буквы рассыпаются и снова собираются в слово. Движение уже есть, а на слух я всё ещё не понимаю, из чего они сделаны. Кто попробует озвучить эти три секунды?</p></article>
-          </div>
-          <div class="rail-tools"><button type="button" aria-label="Предыдущая идея">←</button><output aria-live="polite"></output><button type="button" aria-label="Следующая идея">→</button></div>
-    </div>
-    <div class="ideas" id="rail5" role="region" aria-labelledby="band5" style="--base:#ff9e61;--m:#f99cca;--inner:#c6bbff;--cent:#f9f8ae" hidden>
-      <h3>Иллюстраторы, комиксисты и авторы зинов</h3>
-      <div class="strip" tabindex="0" aria-label="Идеи для проектов">
-            <article class="brief"><p>Рисую зин про ночные автобусы. На каждом развороте будет один пассажир и короткий рассказ о том, почему он едет через весь город так поздно. Куда тебя вёз последний ночной автобус?</p></article>
-          </div>
-          <div class="rail-tools"><button type="button" aria-label="Предыдущая идея">←</button><output aria-live="polite"></output><button type="button" aria-label="Следующая идея">→</button></div>
-    </div>
-    <div class="ideas" id="rail6" role="region" aria-labelledby="band6" style="--base:#f9c1ba;--m:#c2b2eb;--inner:#fc5c5a;--cent:#ffbf86" hidden>
-      <h3>Блогеры, UGC-креаторы и видеографы</h3>
-      <div class="strip" tabindex="0" aria-label="Идеи для проектов">
-            <article class="brief"><p>Снимаю короткие экскурсии по чужим мастерским. Начинаем с одной вещи на рабочем столе. В прошлый раз из разговора про скотч вышел целый выпуск. С чего начнём у тебя?</p></article>
-          </div>
-          <div class="rail-tools"><button type="button" aria-label="Предыдущая идея">←</button><output aria-live="polite"></output><button type="button" aria-label="Следующая идея">→</button></div>
+        </div>
+      </div>
     </div>
   </section>
 
