@@ -174,11 +174,20 @@ function fitProfile(){
  if(matchMedia('(max-width:740px)').matches&&detail.dataset.look==='wave'&&!detail.classList.contains('fit-scroll')){
   // Size the card around the visible tab instead of reserving an enormous
   // blank area under a short biography. The portrait and navigation stay intact.
-  const bodyTop=profileBody.getBoundingClientRect().top;
+  const bodyRect=profileBody.getBoundingClientRect();
+  const bodyTop=bodyRect.top;
   const bottom=Math.max(...[...profileBody.children].filter(el=>getComputedStyle(el).display!=='none').map(el=>el.getBoundingClientRect().bottom),bodyTop);
-  const target=Math.ceil(bottom-bodyTop+16+profileNav.getBoundingClientRect().height);
+  // The opening animation scales profileBubble. Measure its layout height,
+  // not its transient painted size, otherwise the direct-open path falls
+  // back to the full 630px card even when a short tab fits in much less.
+  const scaleY=bodyRect.height/Math.max(1,profileBody.offsetHeight)||1;
+  const target=Math.ceil((bottom-bodyTop)/scaleY+16+profileNav.offsetHeight);
   detail.style.setProperty('--mobile-profile-height',Math.max(345,target)+'px');
-  if(over()){detail.style.removeProperty('--mobile-profile-height');}
+  if(over()){
+   const required=detail.offsetHeight+profileBody.scrollHeight-profileBody.clientHeight+3;
+   detail.style.setProperty('--mobile-profile-height',Math.max(target,required)+'px');
+   if(over())detail.style.removeProperty('--mobile-profile-height');
+  }
  }
 }
 window.addEventListener('resize',queueProfileFit,{passive:true});
@@ -528,7 +537,7 @@ function show(i,trigger=stage){
  profileBubble.getAnimations().forEach(a=>a.cancel());
  const dx=rect?.width?clamp(rect.left+rect.width/2-dst.left-dst.width/2,-64,64):0;
  const dy=rect?.height?clamp(rect.top+rect.height/2-dst.top-dst.height/2,-48,48):12;
- profileBubble.animate([{opacity:0,transform:`translate(${dx}px,${dy}px) scale(.93)`},{opacity:1,transform:'none'}],{duration:420,easing:ease});
+ profileBubble.animate([{opacity:0,transform:`translate(${dx}px,${dy}px) scale(.93)`},{opacity:1,transform:'none'}],{duration:420,easing:ease}).finished.then(queueProfileFit,()=>{});
 }
 function close(){
  if(current===-1)return;
