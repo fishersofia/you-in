@@ -890,3 +890,16 @@
   .outro .keep-touch{--keep-height:78px;margin:0;}
   .outro .keep-turn>span{font-size:clamp(15px,4.7vw,20px);}
 }
+
+/* Early access keeps the same living palette as the previous hover state. */
+:root:not([data-theme='dark']) .outro .access-toggle{
+  background:var(--button-aura);
+  background-size:135% 145%;
+  background-position:35% 45%;
+  color:#151518;
+}
+@media(prefers-reduced-motion:no-preference){
+  :root:not([data-theme='dark']) .outro .access-toggle{
+    animation:button-aura-drift 2.8s ease-in-out infinite alternate;
+  }
+}
