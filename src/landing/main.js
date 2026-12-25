@@ -1019,12 +1019,16 @@ window.addEventListener('scroll',queueGuide,{passive:true});window.addEventListe
 
 const accessPanel=document.querySelector('#join');
 const accessButton=document.querySelector('.access-toggle');
-function toggleAccess(open){
+const keepTouch=document.querySelector('.keep-touch');
+function toggleAccess(open,animateTouch=false){
  accessButton.setAttribute('aria-expanded',String(open));
+ keepTouch?.setAttribute('aria-expanded',String(open));
  accessPanel.hidden=!open;
- if(open)requestAnimationFrame(()=>accessPanel.scrollIntoView({block:'end',behavior:smoothScroll()}));
+ if(open){const scroll=()=>accessPanel.scrollIntoView({block:'end',behavior:smoothScroll()});
+ if(animateTouch&&!reduce.matches)setTimeout(scroll,330);else requestAnimationFrame(scroll);}
 }
 accessButton.onclick=()=>toggleAccess(accessPanel.hidden);
+if(keepTouch)keepTouch.onclick=()=>toggleAccess(accessPanel.hidden,true);
 document.querySelector('a[href="#join"]').addEventListener('click',e=>{e.preventDefault();toggleAccess(true);history.replaceState(null,'','#join');});
 if(location.hash==='#join')toggleAccess(true);
 window.addEventListener('hashchange',()=>{if(location.hash==='#join')toggleAccess(true)});

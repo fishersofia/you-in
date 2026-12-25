@@ -786,44 +786,94 @@
   }
 }
 
-/* A desktop dock built from three joined capsules, inspired by the
-   reference while keeping You In?'s own logo, copy and gradient hover. */
-#people .yhead .nav-links{display:contents;}
-@media(min-width:981px) and (min-height:610px){
-  #people .yhead{
-    justify-content:center;gap:8px;
-    height:clamp(72px,10svh,97px);z-index:8;
-    color:#fff;text-shadow:none;
+
+/* A tiny closing interaction: separate words join into one invitation.
+   Click and keyboard actions actually open the early-access panel. */
+.outro .keep-touch{
+  --keep-height:clamp(74px,7vw,106px);
+  display:flex;align-items:stretch;justify-content:center;position:relative;
+  isolation:isolate;width:min(100%,720px);height:var(--keep-height);
+  margin:4px auto;padding:0;border:0;border-radius:999px;
+  color:#151518;background:none;cursor:pointer;overflow:visible;
+  font-family:inherit;font-weight:600;letter-spacing:-.04em;
+  font-size:clamp(24px,3vw,44px);line-height:1;
+}
+.outro .keep-touch::before{
+  content:'';position:absolute;inset:0;border-radius:999px;
+  background:#fff;z-index:-1;opacity:0;transform:scaleX(.89);
+  transition:transform .65s cubic-bezier(.22,.62,.27,1),opacity .35s;
+}
+.outro .keep-piece{
+  position:relative;display:grid;place-items:center;min-width:0;
+  flex:0 0 44%;border-radius:999px;background:white;
+  transition:flex-basis .65s cubic-bezier(.22,.62,.27,1),background .25s,border-radius .35s;
+}
+.outro .keep-piece:nth-child(2){flex-basis:33%;margin-left:-1px;}
+.outro .keep-piece:nth-child(3){flex-basis:23%;margin-left:-1px;}
+.outro .keep-piece>span{display:block;white-space:nowrap;transition:rotate .6s cubic-bezier(.22,.62,.27,1);}
+.outro .keep-turn>span{rotate:-90deg;font-size:.84em;}
+.outro .keep-touch:is(:hover,:focus-visible,[aria-expanded=true])::before,
+.outro .keep-touch[aria-expanded=true]::before{
+  opacity:1;transform:scaleX(1);
+}
+.outro .keep-touch:is(:hover,:focus-visible,[aria-expanded=true]) .keep-piece{
+  background:transparent;flex-basis:21%;border-radius:12px;
+}
+.outro .keep-touch:is(:hover,:focus-visible,[aria-expanded=true]) .keep-piece:nth-child(2){
+  flex-basis:12%;
+}
+.outro .keep-touch:is(:hover,:focus-visible,[aria-expanded=true]) .keep-piece:nth-child(3){
+  flex-basis:26%;
+}
+.outro .keep-touch:is(:hover,:focus-visible,[aria-expanded=true]) .keep-turn>span{
+  rotate:0deg;font-size:1em;
+}
+.outro .keep-touch:focus-visible{outline:2px solid #dfff32;outline-offset:3px;}
+@media(max-width:740px){
+  .outro{--footer-radius:24px;}
+  .outro .channels a,.outro .outro-title,.outro .outro-copy{
+    border-radius:var(--footer-radius);
   }
-  #people .yhead .brand,
-  #people .yhead .nav-links,
-  #people .yhead .sign{
-    background:#171719;color:#fff;position:relative;
-    border-radius:999px;height:53px;box-sizing:border-box;
-    box-shadow:inset 0 0 0 1px #ffffff18;
-    display:flex;align-items:center;justify-content:center;
+  .outro .keep-touch{
+    --keep-height:78px;
+    font-size:clamp(20px,6.6vw,27px);width:100%;margin:1px auto;
   }
-  #people .yhead .brand{
-    gap:10px;padding:0 16px;flex:none;
+}
+@media(prefers-reduced-motion:reduce){
+  .outro .keep-touch::before,.outro .keep-piece,.outro .keep-piece>span{transition:none;}
+}
+/* The rotated word is sized by the height of the short capsule. */
+.outro .keep-turn>span{font-size:.65em;}
+.outro .keep-touch:is(:hover,:focus-visible,[aria-expanded=true]) .keep-piece{flex-basis:18%;}
+.outro .keep-touch:is(:hover,:focus-visible,[aria-expanded=true]) .keep-piece:nth-child(2){flex-basis:9%;}
+.outro .keep-touch:is(:hover,:focus-visible,[aria-expanded=true]) .keep-piece:nth-child(3){flex-basis:23%;}
+@media(max-width:740px){
+  .outro .keep-turn>span{font-size:.79em;}
+  .outro .keep-touch:is(:hover,:focus-visible,[aria-expanded=true]) .keep-piece{flex-basis:26%;}
+  .outro .keep-touch:is(:hover,:focus-visible,[aria-expanded=true]) .keep-piece:nth-child(2){flex-basis:15%;}
+  .outro .keep-touch:is(:hover,:focus-visible,[aria-expanded=true]) .keep-piece:nth-child(3){flex-basis:34%;}
+}
+/* A portrait tablet must not inherit the entire desktop gallery's enormous
+   viewport-height whitespace. This is the same archive, in a compact flow. */
+@media(min-width:741px) and (max-width:980px){
+  #yi-contact #how.process-gallery{
+    display:block;min-height:0;padding:24px var(--side);overflow:hidden;
   }
-  #people .yhead .brand b{font-size:27px;font-weight:650;padding-bottom:2px;letter-spacing:-.08em;}
-  #people .yhead .brand span{font-size:11px;line-height:1.04;font-weight:500;letter-spacing:-.015em;color:#e3e3e6;}
-  #people .yhead nav{gap:8px;display:flex;flex:none;}
-  #people .yhead .nav-links{gap:0;padding:0 9px;}
-  #people .yhead .nav-links a{
-    color:#fff;display:flex;align-items:center;justify-content:center;
-    padding:0 clamp(10px,1.05vw,16px);
-    height:26px;font-size:15px;line-height:1;font-weight:500;
-    white-space:nowrap;letter-spacing:-.025em;text-decoration:none;
-    transition:color .2s;
+  #how .archive-side{display:block;min-height:0;padding:0;}
+  #how .archive-side h2{position:static;max-width:none;margin-bottom:16px;}
+  #how .archive-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;}
+  #how .archive-filters button:first-child{margin:0;}
+  #how .archive-filters button[aria-pressed=true]{translate:none;}
+  #how .archive-side-caption{display:none;}
+  #how .process-stage{
+    --tablet-photo-height:clamp(355px,55vw,480px);
+    min-height:0;display:grid;grid-template-rows:var(--tablet-photo-height) auto;
+    margin-top:18px;gap:12px;
   }
-  #people .yhead .nav-links a+a{border-left:1px solid #ffffff25;}
-  #people .yhead .nav-links a:is(:hover,:focus-visible){color:#dfff85;text-decoration:none;}
-  #people .yhead .brand::after,#people .yhead .nav-links::after{
-    content:'';position:absolute;z-index:-1;
-    top:50%;right:-17px;width:26px;height:22px;translate:0 -50%;
-    background:#171719;border-radius:999px;pointer-events:none;
-  }
-  #people .yhead .sign{padding:0 22px;font-size:15px;border:0;white-space:nowrap;transition:background .28s,color .28s;}
-  #people .yhead .sign:is(:hover,:focus-visible){color:#151518;border:0;}
+  #how .archive-visual{position:relative;inset:auto;max-width:100%;height:100%;}
+  #how .archive-numbers{top:calc(var(--tablet-photo-height) / 2);left:50%;--archive-rail-height:280px;--archive-row:44px;}
+  #how .archive-context{position:relative;inset:auto;text-align:left;width:100%;align-items:stretch;}
+  #how .archive-current{position:static;transform:none;display:flex;flex-direction:row;align-items:center;justify-content:space-between;text-align:left;gap:16px;}
+  #how .archive-title{width:auto;}
+  #how .archive-hint{margin:0;text-align:right;}
 }
