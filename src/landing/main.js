@@ -161,6 +161,7 @@ let fitFrame=0;
 function queueProfileFit(){cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(fitProfile);}
 function fitProfile(){
  if(!overlay.open)return;
+ detail.style.removeProperty('--mobile-profile-height');
  detail.classList.remove('fit-compact','fit-tight','fit-scroll');
  if(detail.dataset.section==='project'&&!matchMedia('(max-width:740px), (max-height:600px)').matches){
   detail.dataset.section='about';tabs.forEach((t,i)=>t.setAttribute('aria-pressed',String(i===0)));
@@ -170,6 +171,15 @@ function fitProfile(){
  if(over())detail.classList.add('fit-compact');
  if(over())detail.classList.add('fit-tight');
  if(over())detail.classList.add('fit-scroll');
+ if(matchMedia('(max-width:740px)').matches&&detail.dataset.look==='wave'&&!detail.classList.contains('fit-scroll')){
+  // Size the card around the visible tab instead of reserving an enormous
+  // blank area under a short biography. The portrait and navigation stay intact.
+  const bodyTop=profileBody.getBoundingClientRect().top;
+  const bottom=Math.max(...[...profileBody.children].filter(el=>getComputedStyle(el).display!=='none').map(el=>el.getBoundingClientRect().bottom),bodyTop);
+  const target=Math.ceil(bottom-bodyTop+16+profileNav.getBoundingClientRect().height);
+  detail.style.setProperty('--mobile-profile-height',Math.max(345,target)+'px');
+  if(over()){detail.style.removeProperty('--mobile-profile-height');}
+ }
 }
 window.addEventListener('resize',queueProfileFit,{passive:true});
 function setSection(index){
@@ -207,7 +217,7 @@ function fillProfile(i,idx){
    find('.links').replaceChildren(...(p.socialLinks||[]).map(l=>link(l.label,l.url)));
    const age=p.age?p.age+(p.age===21?' год':p.age>=22&&p.age<=24?' года':' лет'):'';
    const work=p.experience&&(p.experience.endsWith('курс')||p.experience==='Начинающий дизайнер'?p.experience:p.experience+' в сфере');
-   find('.metadata').textContent=[p.city,age,work].filter(Boolean).join(' · ');
+   find('.metadata').textContent=ru([p.city,age,work].filter(Boolean).join(' · '));
    find('.about').textContent=ru(p.text);
 
    find('.intro h3').textContent=p.text?'О себе':'Проект и планы';
@@ -290,6 +300,62 @@ function fillProfile(i,idx){
  eventRail.addEventListener('pointermove',e=>{if(eventDrag?.id===e.pointerId)eventRail.scrollLeft=eventDrag.l+eventDrag.x-e.clientX;});
  const stopEventDrag=e=>{if(eventDrag?.id!==e.pointerId)return;eventDrag=null;eventRail.classList.remove('dragging');};eventRail.addEventListener('pointerup',stopEventDrag);eventRail.addEventListener('pointercancel',stopEventDrag);eventRail.addEventListener('lostpointercapture',stopEventDrag);
  eventRail.addEventListener('keydown',e=>{if(e.target!==eventRail||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();eventRail.scrollBy({left:(e.key==='ArrowRight'?1:-1)*eventRail.clientWidth*.68,behavior:smoothScroll()});});
+ // A readable, reversible carousel. It advances only while visible, pauses
+ // on any deliberate interaction and has its own accessible pause control.
+ const eventAuto=shows.querySelector('.event-auto');
+ const ticketCards=[...eventRail.querySelectorAll('.event-ticket')];
+ let ticketVisible=false,ticketPaused=reduce.matches,ticketDirection=1,ticketNextAt=Infinity,ticketTiltFrame=0,ticketTiltTimer=0;
+ function setTicketPause(value){
+  ticketPaused=value;
+  eventAuto.setAttribute('aria-pressed',String(value));
+  eventAuto.textContent=value?'▶':'Ⅱ';
+  eventAuto.setAttribute('aria-label',value?'Продолжить автоматическое листание билетов':'Приостановить автоматическое листание билетов');
+  eventAuto.title=value?'Продолжить':'Пауза';
+  ticketNextAt=performance.now()+6500;
+ }
+ setTicketPause(ticketPaused);
+ eventAuto.onclick=()=>setTicketPause(!ticketPaused);
+ const ticketObserver=new IntersectionObserver(([entry])=>{
+  ticketVisible=entry.isIntersecting&&entry.intersectionRatio>=.5;
+  ticketNextAt=ticketVisible?performance.now()+4200:Infinity;
+ },{threshold:[0,.5,1]});
+ ticketObserver.observe(eventRail);
+ for(const type of ['pointerdown','touchstart','wheel','keydown']){
+  eventRail.addEventListener(type,()=>{if(!ticketPaused)setTicketPause(true);},{passive:true});
+ }
+ reduce.addEventListener?.('change',()=>setTicketPause(reduce.matches));
+ document.addEventListener('visibilitychange',()=>{ticketNextAt=document.hidden?Infinity:performance.now()+4200;});
+ setInterval(()=>{
+  if(!ticketVisible||ticketPaused||reduce.matches||document.hidden||eventDrag||!savedPanel.hidden||document.querySelector('dialog[open]'))return;
+  if(eventRail.matches(':hover')&&matchMedia('(hover:hover)').matches||eventRail.contains(document.activeElement)){ticketNextAt=performance.now()+4200;return;}
+  if(performance.now()<ticketNextAt)return;
+  ticketNextAt=performance.now()+7400;
+  const maxScroll=eventRail.scrollWidth-eventRail.clientWidth;
+  if(maxScroll<4)return;
+  const points=[...new Set(ticketCards.map(card=>Math.min(maxScroll,Math.max(0,card.offsetLeft-ticketCards[0].offsetLeft))))].sort((a,b)=>a-b);
+  const x=eventRail.scrollLeft;
+  if(x>=maxScroll-6)ticketDirection=-1;
+  else if(x<=6)ticketDirection=1;
+  const choices=ticketDirection===1?points:points.slice().reverse();
+  const next=choices.find(point=>ticketDirection===1?point>x+6:point<x-6);
+  if(next!==undefined)eventRail.scrollTo({left:next,behavior:'smooth'});
+ },250);
+ function paintTicketTilt(){
+  ticketTiltFrame=0;
+  const center=eventRail.scrollLeft+eventRail.clientWidth/2;
+  for(const card of ticketCards){
+   const relative=(card.offsetLeft+card.offsetWidth/2-center)/eventRail.clientWidth;
+   card.style.setProperty('--ticket-turn',Math.max(-3,Math.min(3,relative*6)).toFixed(2)+'deg');
+   card.style.setProperty('--ticket-roll',Math.max(-.55,Math.min(.55,relative*1.1)).toFixed(2)+'deg');
+  }
+ }
+ eventRail.addEventListener('scroll',()=>{
+  if(reduce.matches)return;
+  if(!ticketTiltFrame)ticketTiltFrame=requestAnimationFrame(paintTicketTilt);
+  clearTimeout(ticketTiltTimer);
+  ticketTiltTimer=setTimeout(()=>{for(const card of ticketCards){card.style.setProperty('--ticket-turn','0deg');card.style.setProperty('--ticket-roll','0deg');}},180);
+ },{passive:true});
+
 const stage=hero.querySelector('.stage'), names=hero.querySelector('.names');
 const match=hero.querySelector('.match'), letter=hero.querySelector('.letter');
 const covers=[1,1,0,0,0,0,0,0,1];
@@ -972,6 +1038,43 @@ copy.onclick=async()=>{
  clearTimeout(copying);copying=setTimeout(()=>{copy.textContent='Скопировать';delete copy.dataset.copyState;},2800);
 };
 setMessage(0,0);
+
+// Reserve the envelope of every actual quote and every paper geometry.
+// During a width transition, the next quote can momentarily occupy the
+// previous, narrower shape; measuring all combinations covers that as well.
+let noteMeasureFrame=0;
+function measureMessageSpace(){
+ noteMeasureFrame=0;
+ const width=note.getBoundingClientRect().width;
+ if(!width)return;
+ const specimen=note.cloneNode(true);
+ specimen.classList.add('note-measure');
+ specimen.setAttribute('aria-hidden','true');
+ specimen.inert=true;
+ specimen.style.setProperty('--note-reserved','0px');
+ specimen.style.width=width+'px';
+ root.append(specimen);
+ const title=specimen.querySelector('.subject-title'),context=specimen.querySelector('.subject-context'),quote=specimen.querySelector('.message');
+ specimen.querySelector('.copy').textContent='Скопировано ✓';
+ let reserve=0;
+ for(const topic of briefs)for(const item of topic){
+  title.textContent=noteRu(item[0]);
+  context.textContent=noteRu(item[1].match(/^.*?[.!?](?=\s|$)/)?.[0]||item[1]);
+  for(const copyText of item.slice(2)){
+   quote.textContent='«'+noteRu(copyText)+'»';
+   for(let shape=0;shape<6;shape++){
+    specimen.dataset.paper=String(shape);
+    reserve=Math.max(reserve,specimen.getBoundingClientRect().height);
+   }
+  }
+ }
+ specimen.remove();
+ note.style.setProperty('--note-reserved',Math.ceil(reserve+2)+'px');
+}
+function queueMessageMeasure(){cancelAnimationFrame(noteMeasureFrame);noteMeasureFrame=requestAnimationFrame(measureMessageSpace);}
+measureMessageSpace();
+document.fonts?.ready.then(queueMessageMeasure);
+window.addEventListener('resize',queueMessageMeasure,{passive:true});
 
 const how=root.querySelector('#how'),howDeck=how.querySelector('.process-stage');
 if(location.hash==='#directions'){history.replaceState(null,'','#how');requestAnimationFrame(()=>how.scrollIntoView({behavior:'instant'}));}

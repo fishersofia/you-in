@@ -997,3 +997,76 @@
   }
   #how .archive-photo,#how .archive-photo[data-tall=true]{border-radius:16px;}
 }
+
+/* The note section has a fixed available envelope while the two sheets
+   keep changing their natural height and width inside it. */
+#yi-contact #message.note{
+  min-height:var(--note-reserved,0px);
+}
+#yi-contact #message.note.note-measure{
+  position:fixed!important;top:-20000px!important;left:0!important;
+  min-height:0!important;height:auto!important;visibility:hidden!important;
+  pointer-events:none;z-index:-10;
+}
+#yi-contact #message.note.note-measure,
+#yi-contact #message.note.note-measure *{
+  transition:none!important;animation:none!important;
+}
+@media(max-width:740px){
+  #profile [data-look='wave']{
+    height:min(var(--mobile-profile-height,630px),100%);
+  }
+  #profile [data-look='wave'] .work,
+  #profile [data-look='wave'][data-section='about'][data-short-bio='true'] .work{
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+  }
+  #profile [data-look='wave'] .work dd{
+    overflow-wrap:normal;word-break:normal;hyphens:auto;
+  }
+}
+
+/* Subtle depth only during movement; at rest the exact printed-ticket
+   composition remains flat, legible and easy to click. */
+#events .event-guide{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;}
+#events .event-auto{
+  display:inline-grid;place-items:center;
+  width:24px;height:24px;border:1px solid #15151855;border-radius:50%;
+  font-size:11px;line-height:1;color:#151518;padding:0;background:#fff;cursor:pointer;
+}
+#events .event-auto:is(:hover,:focus-visible){background:#151518;color:#fff;}
+@media(prefers-reduced-motion:no-preference){
+  #events .event-ticket{
+    transform:perspective(1300px) rotateY(var(--ticket-turn,0deg)) rotateZ(var(--ticket-roll,0deg));
+    transform-origin:center;
+    transition:transform .35s cubic-bezier(.22,.62,.27,1);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #events .event-auto{display:none;}
+}
+
+/* A light gallery surface, matching the rest of the website. Retain the
+   image-derived matte and stationary geometry, without a dark outer card. */
+#draft-preview,#draft-preview[data-portrait=true],
+#draft-preview .draft-lightbox{
+  color:#151518;background:#fff;
+}
+#draft-preview .draft-kind{
+  background:linear-gradient(110deg,color-mix(in srgb,var(--draft-rim) 65%,#151518),color-mix(in srgb,var(--draft-core) 55%,#151518));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+#draft-preview h2,#draft-preview[data-portrait=true] h2{color:#151518;}
+#draft-preview .draft-image{background:#f4f4f4;}
+#draft-preview .draft-image::before{
+  filter:blur(32px) saturate(.76) brightness(.93);
+  opacity:.46;
+}
+#draft-preview .draft-position{color:#151518;}
+#draft-preview :is(.draft-close,.draft-prev,.draft-next){
+  background:#fff;color:#151518;border:1px solid #15151855;
+}
+#draft-preview :is(.draft-close,.draft-prev,.draft-next):is(:hover,:focus-visible){
+  background:linear-gradient(135deg,var(--draft-core),var(--draft-rim));color:#151518;border-color:transparent;
+}
+@media(max-width:740px){#draft-preview .draft-image::before{filter:blur(25px) saturate(.76) brightness(.93);}}
