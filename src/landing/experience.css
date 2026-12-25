@@ -1026,8 +1026,7 @@
   }
 }
 
-/* Subtle depth only during movement; at rest the exact printed-ticket
-   composition remains flat, legible and easy to click. */
+/* Moving printed tickets: subtle scroll tilt and pointer-following perspective. */
 #events .event-guide{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;}
 #events .event-auto{
   display:inline-grid;place-items:center;
@@ -1037,7 +1036,7 @@
 #events .event-auto:is(:hover,:focus-visible){background:#151518;color:#fff;}
 @media(prefers-reduced-motion:no-preference){
   #events .event-ticket{
-    transform:perspective(1300px) rotateY(var(--ticket-turn,0deg)) rotateZ(var(--ticket-roll,0deg));
+    transform:perspective(1450px) translateY(var(--ticket-rise,0px)) rotateX(var(--ticket-hover-x,0deg)) rotateY(calc(var(--ticket-turn,0deg) + var(--ticket-hover-y,0deg))) rotateZ(var(--ticket-roll,0deg));
     transform-origin:center;
     transition:transform .35s cubic-bezier(.22,.62,.27,1);
   }

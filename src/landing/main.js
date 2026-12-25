@@ -300,36 +300,61 @@ function fillProfile(i,idx){
  eventRail.addEventListener('pointermove',e=>{if(eventDrag?.id===e.pointerId)eventRail.scrollLeft=eventDrag.l+eventDrag.x-e.clientX;});
  const stopEventDrag=e=>{if(eventDrag?.id!==e.pointerId)return;eventDrag=null;eventRail.classList.remove('dragging');};eventRail.addEventListener('pointerup',stopEventDrag);eventRail.addEventListener('pointercancel',stopEventDrag);eventRail.addEventListener('lostpointercapture',stopEventDrag);
  eventRail.addEventListener('keydown',e=>{if(e.target!==eventRail||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();eventRail.scrollBy({left:(e.key==='ArrowRight'?1:-1)*eventRail.clientWidth*.68,behavior:smoothScroll()});});
- // A readable, reversible carousel. It advances only while visible, pauses
- // on any deliberate interaction and has its own accessible pause control.
+ // Tickets advance automatically and respond to the pointer like a printed sheet.
+ // Vertical page scrolling never disables autoplay; deliberate rail interactions
+ // postpone it temporarily, while the pause button remains an explicit choice.
  const eventAuto=shows.querySelector('.event-auto');
  const ticketCards=[...eventRail.querySelectorAll('.event-ticket')];
  let ticketVisible=false,ticketPaused=reduce.matches,ticketDirection=1,ticketNextAt=Infinity,ticketTiltFrame=0,ticketTiltTimer=0;
+ let hoverCard=null;
+ const finePointer=matchMedia('(hover:hover) and (pointer:fine)');
+ function postponeTickets(ms=7500){ticketNextAt=Math.max(Number.isFinite(ticketNextAt)?ticketNextAt:0,performance.now()+ms);}
  function setTicketPause(value){
   ticketPaused=value;
   eventAuto.setAttribute('aria-pressed',String(value));
   eventAuto.textContent=value?'▶':'Ⅱ';
   eventAuto.setAttribute('aria-label',value?'Продолжить автоматическое листание билетов':'Приостановить автоматическое листание билетов');
   eventAuto.title=value?'Продолжить':'Пауза';
-  ticketNextAt=performance.now()+6500;
+  ticketNextAt=performance.now()+2600;
+ }
+ function resetHover(card=hoverCard){
+  if(!card)return;
+  card.style.setProperty('--ticket-hover-x','0deg');
+  card.style.setProperty('--ticket-hover-y','0deg');
+  card.style.setProperty('--ticket-rise','0px');
+  if(hoverCard===card)hoverCard=null;
  }
  setTicketPause(ticketPaused);
  eventAuto.onclick=()=>setTicketPause(!ticketPaused);
  const ticketObserver=new IntersectionObserver(([entry])=>{
-  ticketVisible=entry.isIntersecting&&entry.intersectionRatio>=.5;
-  ticketNextAt=ticketVisible?performance.now()+4200:Infinity;
- },{threshold:[0,.5,1]});
+  const visible=entry.isIntersecting&&entry.intersectionRatio>=.25;
+  if(visible!==ticketVisible){ticketVisible=visible;ticketNextAt=visible?performance.now()+2600:Infinity;}
+ },{threshold:[0,.25,.5,1]});
  ticketObserver.observe(eventRail);
- for(const type of ['pointerdown','touchstart','wheel','keydown']){
-  eventRail.addEventListener(type,()=>{if(!ticketPaused)setTicketPause(true);},{passive:true});
- }
- reduce.addEventListener?.('change',()=>setTicketPause(reduce.matches));
- document.addEventListener('visibilitychange',()=>{ticketNextAt=document.hidden?Infinity:performance.now()+4200;});
+ eventRail.addEventListener('pointerdown',()=>{postponeTickets();resetHover();},{passive:true});
+ eventRail.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey)postponeTickets();},{passive:true});
+ eventRail.addEventListener('keydown',()=>postponeTickets(),{passive:true});
+ eventRail.addEventListener('pointermove',e=>{
+  if(reduce.matches||!finePointer.matches||e.pointerType==='touch'||eventDrag)return;
+  const card=e.target.closest('.event-ticket');
+  if(!card){resetHover();return;}
+  if(hoverCard!==card){resetHover();hoverCard=card;}
+  const r=card.getBoundingClientRect();
+  const x=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1));
+  const y=Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1));
+  card.style.setProperty('--ticket-hover-x',(-y*8).toFixed(2)+'deg');
+  card.style.setProperty('--ticket-hover-y',(x*10).toFixed(2)+'deg');
+  card.style.setProperty('--ticket-rise','-3px');
+  postponeTickets(2200);
+ },{passive:true});
+ eventRail.addEventListener('pointerleave',()=>resetHover());
+ reduce.addEventListener?.('change',()=>{setTicketPause(reduce.matches);resetHover();});
+ document.addEventListener('visibilitychange',()=>{ticketNextAt=document.hidden?Infinity:performance.now()+2600;});
  setInterval(()=>{
   if(!ticketVisible||ticketPaused||reduce.matches||document.hidden||eventDrag||!savedPanel.hidden||document.querySelector('dialog[open]'))return;
-  if(eventRail.matches(':hover')&&matchMedia('(hover:hover)').matches||eventRail.contains(document.activeElement)){ticketNextAt=performance.now()+4200;return;}
+  if(eventRail.contains(document.activeElement)&&document.activeElement.matches(':focus-visible')){postponeTickets(1800);return;}
   if(performance.now()<ticketNextAt)return;
-  ticketNextAt=performance.now()+7400;
+  ticketNextAt=performance.now()+5400;
   const maxScroll=eventRail.scrollWidth-eventRail.clientWidth;
   if(maxScroll<4)return;
   const points=[...new Set(ticketCards.map(card=>Math.min(maxScroll,Math.max(0,card.offsetLeft-ticketCards[0].offsetLeft))))].sort((a,b)=>a-b);
@@ -338,8 +363,8 @@ function fillProfile(i,idx){
   else if(x<=6)ticketDirection=1;
   const choices=ticketDirection===1?points:points.slice().reverse();
   const next=choices.find(point=>ticketDirection===1?point>x+6:point<x-6);
-  if(next!==undefined)eventRail.scrollTo({left:next,behavior:'smooth'});
- },250);
+  if(next!==undefined){resetHover();eventRail.scrollTo({left:next,behavior:'smooth'});}
+ },200);
  function paintTicketTilt(){
   ticketTiltFrame=0;
   const center=eventRail.scrollLeft+eventRail.clientWidth/2;
@@ -910,8 +935,7 @@ const draftPhotos=[
  {src:new URL('../assets/draft-friend-medusa.jpg',import.meta.url).href,title:'Графический набросок',kind:'Иллюстрация'},
  {src:new URL('../assets/draft-friend-set.jpg',import.meta.url).href,title:'На съёмочной площадке',kind:'Кино'},
  {src:new URL('../assets/draft-render.jpg',import.meta.url).href,title:'Пробный рендер',kind:'3D-графика'},
- {src:new URL('../assets/draft-friend-collage.jpg',import.meta.url).href,title:'Коллаж и визуальный поиск',kind:'Дизайн'},
- {src:new URL('../assets/draft-sculpture.jpg',import.meta.url).href,title:'Незавершённые фигурки',kind:'Предметный дизайн'}
+ {src:new URL('../assets/draft-friend-collage.jpg',import.meta.url).href,title:'Коллаж и визуальный поиск',kind:'Дизайн'}
 ];
 const draftDialog=document.querySelector('#draft-preview');
 const draftViewerImage=draftDialog.querySelector('img');
