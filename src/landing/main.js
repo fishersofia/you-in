@@ -30,7 +30,7 @@ const profiles=ids.map(id=>{
 const assets={'nastya-portrait':profiles[0].photos[1],'maria-second':profiles[1].photos[1]};
 const root=document.getElementById('yi-contact');
 const middleOptions=new URLSearchParams(location.search);
-root.dataset.pairMode=['magnet','split','tape'].includes(middleOptions.get('pair'))?middleOptions.get('pair'):'tape';
+root.dataset.pairMode='tape';
 root.dataset.professionMode=middleOptions.get('profession')==='field'?'field':'type';
 const [hero,story,note,shows]=['.encounter','.story','.note','.shows'].map(key=>root.querySelector(key));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -635,11 +635,11 @@ function storyMotion(el,delay=0,x=0,y=24,duration=600){
 }
 function playStoryPair(offset=0){
  const [first,second]=weave.querySelectorAll('.couple');
- storyMotion(first.querySelector('span'),offset+0,-60,12,630);
- storyMotion(first.querySelector('picture'),offset+140,-35,38,640);
- storyMotion(storyPlus,offset+300,0,25,540);
- storyMotion(second.querySelector('picture'),offset+440,45,28,640);
- storyMotion(second.querySelector('span'),offset+590,60,12,650);
+ storyMotion(first.querySelector('span'),offset+0,0,8,450);
+ storyMotion(first.querySelector('picture'),offset+80,0,12,460);
+ storyMotion(storyPlus,offset+150,0,0,370);
+ storyMotion(second.querySelector('picture'),offset+200,0,12,460);
+ storyMotion(second.querySelector('span'),offset+280,0,8,450);
  if(typeof resetConnectionFlight==='function')resetConnectionFlight();
 }
 example(0,false);
@@ -667,7 +667,7 @@ function updateStoryScroll(){
  story.setAttribute('data-scroll-motion','');
  const vh=innerHeight;
  const positions=new Map();
- const staged=innerWidth>740&&vh>=560;
+ const staged=innerWidth>980&&vh>=610;
  const storyRect=story.getBoundingClientRect(),storyTop=storyRect.top;
  if(storyRect.top<vh&&storyRect.bottom>0){const box=weave.getBoundingClientRect();const pos=clamp((vh-box.top)/(vh+box.height));weave.style.setProperty('--sway',(pos-.5)*min(vh*.32,260)+'px');}
  const scene=clamp((vh*.96-storyTop)/(vh*.96));
@@ -696,7 +696,7 @@ function resetConnectionFlight(){flight=null;flightDirty=true;if(!flightRAF)flig
 function flyConnection(now){
  flightRAF=0;
  const r=storyPanel.getBoundingClientRect();
- const active=!isConnected&&!changingPair&&!document.hidden&&!reduce.matches&&innerWidth>980&&r.top<innerHeight*.32&&r.bottom>innerHeight*.7;
+ const active=!isConnected&&!changingPair&&!document.hidden&&!reduce.matches&&innerWidth>980&&innerHeight>=610&&r.top<innerHeight*.32&&r.bottom>innerHeight*.7;
  if(!active){connection.style.removeProperty('transform');flight=null;flightLast=0;return;}
  if(flightDirty||!flight){
   connection.style.transform='none';
