@@ -315,7 +315,7 @@ function fillProfile(i,idx){
   eventAuto.textContent=value?'▶':'Ⅱ';
   eventAuto.setAttribute('aria-label',value?'Продолжить автоматическое листание билетов':'Приостановить автоматическое листание билетов');
   eventAuto.title=value?'Продолжить':'Пауза';
-  ticketNextAt=performance.now()+2600;
+  ticketNextAt=performance.now()+1100;
  }
  function resetHover(card=hoverCard){
   if(!card)return;
@@ -328,7 +328,7 @@ function fillProfile(i,idx){
  eventAuto.onclick=()=>setTicketPause(!ticketPaused);
  const ticketObserver=new IntersectionObserver(([entry])=>{
   const visible=entry.isIntersecting&&entry.intersectionRatio>=.25;
-  if(visible!==ticketVisible){ticketVisible=visible;ticketNextAt=visible?performance.now()+2600:Infinity;}
+  if(visible!==ticketVisible){ticketVisible=visible;ticketNextAt=visible?performance.now()+1100:Infinity;}
  },{threshold:[0,.25,.5,1]});
  ticketObserver.observe(eventRail);
  eventRail.addEventListener('pointerdown',()=>{postponeTickets();resetHover();},{passive:true});
@@ -345,16 +345,16 @@ function fillProfile(i,idx){
   card.style.setProperty('--ticket-hover-x',(-y*8).toFixed(2)+'deg');
   card.style.setProperty('--ticket-hover-y',(x*10).toFixed(2)+'deg');
   card.style.setProperty('--ticket-rise','-3px');
-  postponeTickets(2200);
+  postponeTickets(1500);
  },{passive:true});
  eventRail.addEventListener('pointerleave',()=>resetHover());
  reduce.addEventListener?.('change',()=>{setTicketPause(reduce.matches);resetHover();});
- document.addEventListener('visibilitychange',()=>{ticketNextAt=document.hidden?Infinity:performance.now()+2600;});
+ document.addEventListener('visibilitychange',()=>{ticketNextAt=document.hidden?Infinity:performance.now()+1100;});
  setInterval(()=>{
   if(!ticketVisible||ticketPaused||reduce.matches||document.hidden||eventDrag||!savedPanel.hidden||document.querySelector('dialog[open]'))return;
   if(eventRail.contains(document.activeElement)&&document.activeElement.matches(':focus-visible')){postponeTickets(1800);return;}
   if(performance.now()<ticketNextAt)return;
-  ticketNextAt=performance.now()+5400;
+  ticketNextAt=performance.now()+3000;
   const maxScroll=eventRail.scrollWidth-eventRail.clientWidth;
   if(maxScroll<4)return;
   const points=[...new Set(ticketCards.map(card=>Math.min(maxScroll,Math.max(0,card.offsetLeft-ticketCards[0].offsetLeft))))].sort((a,b)=>a-b);
