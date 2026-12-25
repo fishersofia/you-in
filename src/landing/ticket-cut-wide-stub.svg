@@ -1,0 +1,2 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 360" preserveAspectRatio="none"><defs><mask id="m"><rect width="180" height="360" rx="17" fill="white"/>
+<g fill="black"><circle cx="0" cy="0" r="13"/><circle cx="0" cy="360" r="13"/><circle cx="180" cy="55" r="9"/><circle cx="180" cy="105" r="9"/><circle cx="180" cy="155" r="9"/><circle cx="180" cy="205" r="9"/><circle cx="180" cy="255" r="9"/><circle cx="180" cy="305" r="9"/></g></mask></defs><rect width="180" height="360" fill="white" mask="url(#m)"/></svg>

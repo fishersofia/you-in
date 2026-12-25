@@ -48,3 +48,5 @@
 :root[data-colorway='acid'][data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='vasilisa']{--sheet:#9c9bf3;--sheet-hot:#fba1e9;--sheet-hi:#fac4ed;--sheet-accent:#d9acff;--sheet-depth:#5ccbe9;--sheet-lo:#a6b5f3;--fg:#171521;}
 :root[data-colorway='acid'][data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='nastya-sim']{--sheet:#6dd4e7;--sheet-hot:#fc9ddc;--sheet-hi:#ffc2f0;--sheet-accent:#b3b0f9;--sheet-depth:#51cbdc;--sheet-lo:#9bbcf4;--fg:#161723;}
 :root[data-colorway='acid'][data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='olga']{--sheet:#ff9b70;--sheet-hot:#ffeb3f;--sheet-hi:#ffce7c;--sheet-accent:#ff7862;--sheet-depth:#ef62ab;--sheet-lo:#ffa477;--fg:#21140e;}
+
+:root[data-colorway='acid'][data-gradient='live']:not([data-theme='dark']) [data-look='wave'][data-person='veronika']{--sheet:#80c8ff;--sheet-hot:#dbff4a;--sheet-hi:#e2ff96;--sheet-accent:#7ce6ee;--sheet-depth:#4494f8;--sheet-lo:#83b7ff;--fg:#101c2c;}

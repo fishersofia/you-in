@@ -151,14 +151,14 @@
    marks a meaningful link between two interests throughout the page. */
 .story{--intersection-surface:radial-gradient(ellipse 82% 148% at 18% 29%,var(--pair-a),transparent 78%),radial-gradient(ellipse 79% 145% at 88% 77%,var(--pair-c),transparent 83%),var(--pair-b);}
 .story .story-connection{width:max-content;max-width:33vw;top:auto;bottom:50%;right:clamp(45px,12vw,225px);gap:8px;z-index:2;transform-origin:left center;}
-.story .story-connection strong{display:block;background:var(--intersection-surface);padding:.38em .65em .4em;color:#141416;border-radius:99px;font-size:clamp(22px,2.9vw,45px);line-height:1.05;letter-spacing:-.035em;white-space:nowrap;}
+
 .story .story-connection>span{padding-left:.25em;color:#323238;}
 .story .couple b{opacity:.8;}
 .story .person{transition:rotate .55s var(--ease),translate .55s var(--ease);}
 .story .person:hover,.story .person:focus-visible{rotate:0deg;translate:0 -7px;}
 .story .person picture{border-radius:12%;}
 @media(prefers-reduced-motion:no-preference){
- .story .story-connection strong{background-size:135% 145%;animation:button-aura-drift 5s ease-in-out infinite alternate;}
+
  .story .couple:first-child .person{rotate:calc(-4deg + (1 - var(--reveal,1))*-8deg);}
  .story .couple:nth-child(2) .person{rotate:calc(4deg + (1 - var(--reveal,1))*8deg);}
 }
@@ -166,7 +166,7 @@
  .story .story-connection{max-width:100%;position:relative;bottom:auto;right:auto;top:auto;width:max-content;justify-self:end;}
  .story .story-connection strong{font-size:clamp(20px,3vw,32px);}
 }
-@media(max-width:740px){.story .story-connection{justify-self:start;gap:6px;align-items:center;}.story .story-connection strong{font-size:20px;padding:.35em .55em;}}
+@media(max-width:740px){.story .story-connection{justify-self:start;gap:6px;align-items:center;}.story .story-connection strong{font-size:20px;}}
 
 /* Give the directions an actual next discovery: select a related discipline and see a
    plausible collaboration. The active sticker and its match share their colour. */
@@ -178,9 +178,9 @@
 #directions[data-current-topic='5']{--topic-accent:radial-gradient(ellipse 74% 190% at 50% 48%,#f5b9d8,#bcbff1 92%);}
 #directions[data-current-topic='6']{--topic-accent:radial-gradient(ellipse 74% 190% at 50% 48%,#afeaf2,#c9b8ef 92%);}
 #directions .topics-stage{gap:clamp(30px,4.5vw,75px);}
-#directions .topics-bottom{grid-template-columns:minmax(0,.34fr) minmax(0,.97fr) minmax(0,.9fr);gap:clamp(12px,2.1vw,30px);align-items:start;}
-#directions .topics-bottom>p{font-size:clamp(14px,1.15vw,18px);font-weight:600;}
-#directions .topics-description{font-size:clamp(15px,1.35vw,23px);font-weight:400;line-height:1.38;}
+#directions .topics-bottom{grid-template-columns:minmax(0,.35fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start;}
+#directions .topics-bottom>p{font-size:clamp(17px,1.52vw,30px);font-weight:700;}
+#directions .topics-description{font-size:clamp(17px,1.52vw,30px);font-weight:500;line-height:1.38;}
 .topic-crossing{display:grid;justify-items:start;gap:9px;min-width:0;}
 .topic-crossing>span{font-size:clamp(13px,1.05vw,17px);color:var(--soft);}
 .topic-link{display:flex;align-items:center;justify-content:space-between;gap:1.5em;padding:.5em .8em;background:var(--topic-accent);border-radius:99px;font-weight:650;line-height:1.2;color:#151518;max-width:100%;text-align:left;font-size:clamp(14px,1.25vw,20px);}
@@ -297,3 +297,15 @@
 #directions .topic-link:hover{filter:none;text-decoration:none;border-bottom-width:2px;}
 @media(max-width:980px){#yi-contact .story .story-connection{right:auto;top:auto;bottom:auto;}}
 @media(max-width:740px){#yi-contact .story .story-connection strong{font-size:20px;}}
+
+/* White → chromatic paper → white. One scroll-linked background behind the existing
+   second screen, not another block that appears at a section boundary. */
+.story-panel{position:relative;isolation:isolate;}
+.story-panel::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--story-wash,0);
+ background:radial-gradient(ellipse 77% 83% at var(--story-wash-x,38%) 5%,#e4ff35 0%,#cafb6f 26%,transparent 86%),radial-gradient(ellipse 82% 115% at 100% 69%,#6bd5e2 0%,#74ebc3 46%,transparent 94%),radial-gradient(ellipse 75% 100% at 0 100%,#cbfe71 0%,#a5f0b8 50%,transparent 96%),#c4f4bc;
+ mask-image:linear-gradient(180deg,transparent 0%,#000 9%,#000 89%,transparent 100%);
+}
+@media(min-width:741px) and (min-height:560px){.story-panel{position:sticky;top:0;}}
+@media(prefers-reduced-motion:reduce){.story-panel::before{display:none;}}
+/* The prompt is plain type, including on the coloured background. */
+#yi-contact .story .story-connection strong{display:block;padding:0;border:0;border-radius:0;background:none;box-shadow:none;animation:none;}
