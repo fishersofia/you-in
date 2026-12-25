@@ -958,3 +958,13 @@
   #draft-preview .draft-close{top:12px;right:12px;width:34px;height:34px;}
   #draft-preview h2,#draft-preview[data-portrait=true] h2{font-size:clamp(19px,5.25vw,24px);}
 }
+
+/* The copy action stays neutral so the changing paper is the colour accent. */
+:root #yi-contact #message .copy,
+:root #yi-contact #message .copy:is(:hover,:focus-visible,:active){
+  background:#151518;color:white;animation:none;border-color:transparent;
+}
+:root #yi-contact #message .copy::before,
+:root #yi-contact #message .copy:is(:hover,:focus-visible)::before{
+  opacity:0!important;
+}
