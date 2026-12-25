@@ -201,7 +201,7 @@
   -webkit-text-fill-color:#151518;
 }
 #yi-contact #about .story-magnetic .story-plus:is(:hover,:focus-visible){
-  scale:1.10;
+  scale:1;
 }
 #how .archive-open{
   display:inline-flex;align-items:center;gap:8px;
@@ -1095,3 +1095,11 @@
   background:linear-gradient(135deg,var(--draft-core),var(--draft-rim));color:#151518;border-color:transparent;
 }
 @media(max-width:740px){#draft-preview .draft-image::before{filter:blur(25px) saturate(.76) brightness(.93);}}
+
+/* These short ticket titles form a single nonbreaking phrase in Russian.
+   Keep the full phrase readable inside the desktop title column. */
+@media(min-width:741px){
+ .event-rail[data-ticket-style=foil] .event-ticket:is([data-event=film],[data-event=draft]) .event-ticket-main h3{
+   font-size:clamp(24px,4.7cqw,63px);
+ }
+}

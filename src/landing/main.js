@@ -61,7 +61,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const shared=gradient([[0,'#080914'],[.32,'#1b163d'],[.47,'#45367f'],[.55,'#9d7dda'],[.69,'#e6adfc'],[.75,'#eaff95'],[.89,'#a4d099'],[1,'#99b3dd']]);
  const idle=gradient([[0,'#f7ebcb'],[.26,'#ffe0ce'],[.44,'#ffb2d4'],[.58,'#baabff'],[.73,'#99c5ff'],[.84,'#b8e8dc'],[1,'#e9ffad']]);
  let blend=0, painted=-100;
- const ru=t=>t.replace(/(?<![\p{L}\p{N}-])((?:а|без|в|во|для|до|за|и|из|к|на|над|не|ни|но|о|об|от|по|под|при|про|с|со|у))[ \t]+(?=[\p{L}\p{N}«„"(])/giu,'$1\u00a0');
+ const ru=t=>t.replace(/(?<![\p{L}\p{N}-])((?:а|без|в|во|для|до|за|и|из|к|ко|на|над|не|ни|но|о|об|обо|от|по|под|при|про|с|со|у|же|или|либо|через|перед|после|между|среди|около|вокруг|возле|кроме|ради|сквозь|сверх|вместо|из-за|из-под))[ \t]+(?=[\p{L}\p{N}«„"(])/giu,'$1\u00a0');
  function swipe(el,fn){
    let at=null;
    el.addEventListener('pointerdown',e=>{
@@ -689,7 +689,6 @@ function renderIntersection(value,animate=false){
 function setConnected(value){
  isConnected=value;story.dataset.connected=String(value);storyPlus.setAttribute('aria-pressed',String(value));storyPlus.setAttribute('aria-label',value?'Скрыть точку пересечения':'Показать общий интерес');storyPlus.title=value?'Скрыть совпадение':'Найти общее';story.querySelector('.magnet-hint').textContent=value?'Точка найдена · листай вбок ↔':'Листай вбок ↔';
  renderIntersection(value,true);
- if(value&&!reduce.matches)storyPlus.animate([{scale:1},{scale:1.16,offset:.34},{scale:1}],{duration:420,easing:'cubic-bezier(.22,.62,.27,1)'});
  if(typeof resetConnectionFlight==='function')resetConnectionFlight();
 }
 storyPlus.onclick=()=>{pairTouched=true;setConnected(!isConnected);schedulePair(isConnected?9600:7000);};
@@ -1185,3 +1184,24 @@ form.onsubmit=async e=>{
 if(['wave','index','press'].includes(concept)){
  show(0);
 }
+
+// Apply nonbreaking spaces to static and newly rendered Russian copy without
+// touching markup, SVG, inputs, or machine-readable values.
+function polishCopy(node){
+ if(node.nodeType===Node.TEXT_NODE){
+   if(!node.parentElement||node.parentElement.closest('script,style,textarea,input,svg,canvas,[contenteditable=true]'))return;
+   const text=ru(node.data);
+   if(text!==node.data)node.data=text;
+   return;
+ }
+ if(node.nodeType!==Node.ELEMENT_NODE||node.matches('script,style,textarea,input,svg,canvas,[contenteditable=true]'))return;
+ const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+ let text;while((text=walker.nextNode()))polishCopy(text);
+}
+polishCopy(document.body);
+new MutationObserver(records=>{
+ for(const record of records){
+   if(record.type==='characterData')polishCopy(record.target);
+   else for(const node of record.addedNodes)polishCopy(node);
+ }
+}).observe(document.body,{subtree:true,childList:true,characterData:true});
