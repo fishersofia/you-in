@@ -875,7 +875,7 @@ const archiveKinds=draftPhotos.map(photo=>photo.kind);
 const archiveCategories=['Все','Дизайн','Фотография','Мода','Моделинг','Кино','3D-графика','Иллюстрация'];
 let archiveCategory='Все',archiveSelected=0,archiveItems=[];
 const archivePreload=draftPhotos.map(photo=>{const im=new Image();im.src=photo.src;return im;});
-function sizeArchivePhoto(im){archivePhoto.dataset.tall=String(Boolean(im.naturalHeight&&im.naturalWidth/im.naturalHeight<.7));}
+function sizeArchivePhoto(im){if(!im.naturalHeight)return;const ratio=im.naturalWidth/im.naturalHeight;archivePhoto.dataset.tall=String(ratio<.7);archivePhoto.style.setProperty('--archive-ratio',ratio);}
 const archivePalette={'Дизайн':1,'Фотография':5,'Мода':0,'Моделинг':7,'Кино':3,'3D-графика':6,'Иллюстрация':4};
 archivePhoto.addEventListener('load',()=>sizeArchivePhoto(archivePhoto));
 function showArchive(index,animate=true){

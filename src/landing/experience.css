@@ -979,3 +979,21 @@
 @media(max-width:350px){
   :root #yi-contact #message .copy{min-width:139px;padding-inline:12px;}
 }
+
+/* Radius belongs to the actual photograph, not its invisible contain box. */
+#how .archive-photo{border-radius:clamp(12px,1.35vw,22px);}
+@media(min-width:741px){
+  #how .archive-photo:not([data-tall=true]){
+    inset:auto;top:50%;left:50%;translate:-50% -50%;
+    width:min(100cqw,calc(100cqh * var(--archive-ratio,1.33333)));
+    height:min(100cqh,calc(100cqw / var(--archive-ratio,1.33333)));
+    object-fit:cover;object-position:center;
+  }
+}
+@media(max-width:740px){
+  #how .archive-visual{
+    width:calc(100% + 16px);margin-inline:-8px;
+    border-radius:16px;
+  }
+  #how .archive-photo,#how .archive-photo[data-tall=true]{border-radius:16px;}
+}
