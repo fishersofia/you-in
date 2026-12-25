@@ -877,3 +877,16 @@
   #how .archive-title{width:auto;}
   #how .archive-hint{margin:0;text-align:right;}
 }
+/* Replace the old descriptive pill rather than adding an extra footer row. */
+.outro .keep-touch{
+  --keep-height:clamp(96px,9vw,135px);
+  width:100%;margin:0;
+}
+.outro .keep-turn>span{
+  font-size:clamp(19px,2.1vw,29px);
+  line-height:1;
+}
+@media(max-width:740px){
+  .outro .keep-touch{--keep-height:78px;margin:0;}
+  .outro .keep-turn>span{font-size:clamp(15px,4.7vw,20px);}
+}
