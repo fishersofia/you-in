@@ -73,7 +73,7 @@
 #draft-preview .draft-lightbox-info{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:clamp(20px,3vw,42px);position:relative;}
 #draft-preview .draft-lightbox-top{display:grid;gap:12px;align-content:center;min-width:0;}
 #draft-preview .draft-kind{font-size:clamp(14px,1.35vw,22px);font-weight:500;line-height:1.15;letter-spacing:-.02em;}
-#draft-preview h2{font-size:clamp(29px,3.8vw,56px);font-weight:590;line-height:1.02;letter-spacing:-.065em;overflow-wrap:normal;text-wrap:balance;margin:0;}
+#draft-preview h2{font-size:clamp(29px,3.8vw,56px);font-weight:590;line-height:1.02;letter-spacing:-.065em;overflow-wrap:normal;word-break:normal;hyphens:none;text-wrap:balance;margin:0;}
 #draft-preview nav{margin-top:clamp(25px,6svh,55px);display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;}
 #draft-preview .draft-position{font-size:16px;font-weight:550;}
 #draft-preview :is(.draft-close,.draft-prev,.draft-next){display:grid;place-items:center;flex:none;border:0;border-radius:50%;width:44px;height:44px;min-height:0;background:#151518;color:white;font:500 24px/1 Arial;padding:0;cursor:pointer;transition:background .2s,color .2s;}
@@ -230,7 +230,7 @@
 #yi-contact #how .archive-title{
   width:100%;min-width:0;max-width:100%;
   font-size:clamp(17px,1.75vw,28px);
-  overflow-wrap:anywhere;hyphens:auto;text-wrap:pretty;
+  overflow-wrap:normal;word-break:normal;hyphens:none;text-wrap:pretty;
 }
 @media(max-width:740px){
   #yi-contact #how .archive-title{font-size:21px;}
