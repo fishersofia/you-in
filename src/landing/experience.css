@@ -1002,6 +1002,32 @@
    keep changing their natural height and width inside it. */
 #yi-contact #message.note{
   min-height:var(--note-reserved,0px);
+  padding-bottom:22px;
+}
+#yi-contact #message .paper-stage{
+  align-self:stretch;
+  align-items:stretch;
+}
+#yi-contact #message .paper-stage .post{
+  justify-content:space-between;
+  width:max(80%,var(--front-w));
+}
+/* Let the quote occupy the centre of the paired sheets instead of leaving
+   a large dead patch between the text and the bottom actions. */
+#yi-contact #message .paper-stage .post .message{margin-block:auto;}
+#yi-contact #events .shows{padding-top:26px;}
+@media(max-width:740px){
+  #yi-contact #message.note{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr);
+    gap:0;
+    padding-bottom:12px;
+  }
+  #yi-contact #message .paper-stage .post{
+    width:clamp(91%,var(--front-w),96%);
+  }
+  #yi-contact #events .shows{padding-top:24px;}
 }
 #yi-contact #message.note.note-measure{
   position:fixed!important;top:-20000px!important;left:0!important;
