@@ -968,3 +968,14 @@
 :root #yi-contact #message .copy:is(:hover,:focus-visible)::before{
   opacity:0!important;
 }
+/* Explicit, accessible feedback only after a successful copy or selection. */
+:root #yi-contact #message .copy{
+  min-width:155px;border:1px solid #151518;
+}
+:root #yi-contact #message .copy:is([data-copy-state=copied],[data-copy-state=selected]),
+:root #yi-contact #message .copy:is([data-copy-state=copied],[data-copy-state=selected]):is(:hover,:focus-visible,:active){
+  background:#fff;color:#151518;border:1px solid #151518;animation:none;
+}
+@media(max-width:350px){
+  :root #yi-contact #message .copy{min-width:139px;padding-inline:12px;}
+}

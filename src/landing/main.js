@@ -949,7 +949,7 @@ function noteRu(t){
 function setMessage(i,j,v=0){
  topicIndex=i;ideaIndex=j;take=v;
  const item=briefs[i][j];
- clearTimeout(copying);copy.textContent='Скопировать';
+ clearTimeout(copying);copy.textContent='Скопировать';delete copy.dataset.copyState;
  note.querySelector('.subject-title').textContent=noteRu(item[0]);
  note.querySelector('.subject-context').textContent=noteRu(item[1].match(/^.*?[.!?](?=\s|$)/)?.[0]||item[1]);
  note.dataset.paper=String((i*3+j*2+v)%6);
@@ -963,13 +963,13 @@ note.querySelector('.shuffle').onclick=()=>setMessage(topicIndex,(ideaIndex+take
 copy.onclick=async()=>{
  try{
    await navigator.clipboard.writeText(noteTitle.textContent.slice(1,-1).replaceAll('\u00a0',' '));
-   copy.textContent='Скопировано';
+   copy.textContent='Скопировано ✓';copy.dataset.copyState='copied';
  }catch{
    const range=document.createRange();range.setStart(noteTitle.firstChild,1);range.setEnd(noteTitle.firstChild,noteTitle.textContent.length-1);
    const sel=getSelection();sel.removeAllRanges();sel.addRange(range);
-   copy.textContent='Текст выделен';
+   copy.textContent='Текст выделен';copy.dataset.copyState='selected';
  }
- clearTimeout(copying);copying=setTimeout(()=>copy.textContent='Скопировать',2400);
+ clearTimeout(copying);copying=setTimeout(()=>{copy.textContent='Скопировать';delete copy.dataset.copyState;},2800);
 };
 setMessage(0,0);
 
